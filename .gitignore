@@ -13,8 +13,8 @@ __pycache__/
 *.sqlite
 *.csv
 
-# Environments
-.env
+# 설정
+.python-version
 .venv
 
 
