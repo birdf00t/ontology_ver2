@@ -12,7 +12,7 @@ RIGOR itself has no R2RML export; this is new code. Works for both databases: --
 generate - Rules
   1. One rr:TriplesMap per table: rr:tableName, subject IRI template <BASE><table>/{pk1}/{pk2}..., rr:class = the
      table's class. Class / property names come from app.py's own naming functions (to_class_name,
-     data_property_name, object_property_name_for_fk), i.e. the Direct Mapping IRIs that the current app.py merges
+     data_property_name, fk_property_names), i.e. the Direct Mapping IRIs that the current app.py merges
      into the core ontology before any LLM step - so they exist in the ontology (checked; missing ones are reported).
   2. Non-FK column -> rr:predicate <DM data property>, rr:column, rr:datatype = the ontology's rdfs:range
      (taken from the ontology as published, even when it does not fit the stored values - see the validate step below).
@@ -55,7 +55,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import app  # noqa: E402  (naming functions only, unmodified)
 
-DBS = ("movie_3", "synthea")
+DBS = ("movie_3", "synthea", "university", "tpch")
 PROV = Namespace("http://www.w3.org/ns/prov#")
 ONT = app.ONTOLOGY_IRI + "#"
 RES = "http://example.org/{db}/resource/"
@@ -108,6 +108,8 @@ def build(schema_path: Path, onto_path: Path, db: str) -> tuple[str, dict]:
 
     report = {"triples_maps": 0, "dm_predicates": 0, "missing_in_ontology": [], "llm_alias": [], "llm_inverse": [],
               "llm_not_mapped": [], "datatypes": {}, "iso_datetime_columns": []}
+    # [CHANGED composite FK] "composite_fk" / "composite_fk_not_mapped" are added only when used, so the report of a
+    # database without composite FKs is unchanged
     out = ["@prefix rr: <http://www.w3.org/ns/r2rml#> .", "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .",
            f"@prefix : <{ONT}> .", f"@prefix map: <{mapns}> .", ""]
 
@@ -126,12 +128,13 @@ def build(schema_path: Path, onto_path: Path, db: str) -> tuple[str, dict]:
         if cls not in classes:
             report["missing_in_ontology"].append(cls)
         fks = {fk.column: fk for fk in tb.foreign_keys}
+        fk_names = app.fk_property_names(t, sch)   # [CHANGED FK name collision] same names as app.py's Direct Mapping
         poms, extra_maps, iso = [], [], []
         for col in tb.columns.values():
             c = col.name
             if c in fks:
                 fk = fks[c]
-                dm = str(app.uri(app.object_property_name_for_fk(fk, t)))
+                dm = str(app.uri(fk_names[fk]))
                 obj = f'[ rr:template "{esc(tmpl(fk.references_table, [c]))}" ; rr:termType rr:IRI ]'
             else:
                 dm = str(app.uri(app.data_property_name(t, c)))
@@ -174,6 +177,32 @@ def build(schema_path: Path, onto_path: Path, db: str) -> tuple[str, dict]:
                         report["llm_not_mapped"].append(f"{t}.{c} -> {p.split('#')[-1]} (domain/range do not fit the FK)")
                 else:
                     report["llm_not_mapped"].append(f"{t}.{c} -> {p.split('#')[-1]} ({'ObjectProperty on non-FK' if kind_op else 'DatatypeProperty on FK'})")
+        # [CHANGED composite FK] one ObjectProperty per composite FK. The object IRI is the PARENT's subject template
+        # filled with the child's columns, so the child columns are put in the parent's PK order. Only FKs whose
+        # referenced columns are exactly the parent's PK (same types) can be built this way; others are reported.
+        for cfk, name in app.composite_fk_property_names(t, sch).items():
+            parent = cfk.references_table
+            dm = str(app.uri(name))
+            label = f"{t}{list(cfk.columns)} -> {parent}{list(cfk.references_columns)}"
+            if parent not in sch:
+                report.setdefault("composite_fk_not_mapped", []).append(f"{label} (parent table not in the schema)")
+                continue
+            if set(cfk.references_columns) != set(pk[parent]) or len(cfk.references_columns) != len(pk[parent]):
+                report.setdefault("composite_fk_not_mapped", []).append(f"{label} (referenced columns are not the parent's PK)")
+                continue
+            child_of = dict(zip(cfk.references_columns, cfk.columns))
+            if any(tb.columns[child_of[k]].xsd_type != sch[parent].columns[k].xsd_type for k in pk[parent]):
+                report.setdefault("composite_fk_not_mapped", []).append(f"{label} (child/parent column types differ: IRIs would not match)")
+                continue
+            if dm not in props:
+                report["missing_in_ontology"].append(dm)
+            obj = f'[ rr:template "{esc(tmpl(parent, [child_of[k] for k in pk[parent]]))}" ; rr:termType rr:IRI ]'
+            poms.append(f"    rr:predicateObjectMap [ rr:predicate <{dm}> ; rr:objectMap {obj} ]")
+            report.setdefault("composite_fk", []).append(f"{label} as {name}")
+            src = URIRef(app.composite_fk_provenance(t, cfk))   # LLM properties derived from this FK: not mapped yet
+            for p in sorted(p for p in props if p != dm and (URIRef(p), PROV.wasDerivedFrom, src) in g):
+                report["llm_not_mapped"].append(f"{t}{list(cfk.columns)} -> {p.split('#')[-1]} (derived from a composite FK)")
+            report["dm_predicates"] += 1
         for c, dm, dt in iso:
             sel = ", ".join(f'\\"{k}\\"' for k in pk[t]) if t not in keyless else f'{esc(rowid_expr(sch[t].columns))} AS \\"_rowid\\"'
             sql = f'SELECT {sel}, replace(\\"{c}\\", \' \', \'T\') AS \\"{c}__iso\\" FROM \\"{t}\\" WHERE \\"{c}\\" IS NOT NULL'
@@ -221,7 +250,9 @@ def generate(db: str, onto_path: Path, out_p: Path, schema_path: Path) -> None:
     (out_p.with_suffix(".report.json")).write_text(json.dumps(rep, indent=2), encoding="utf-8")
     print(f"-> {out_p}: {rep['triples_maps']} TriplesMaps, {rep['dm_predicates']} DM predicate maps, "
           f"{len(rep['llm_alias'])} LLM aliases, {len(rep['llm_inverse'])} LLM inverse maps, {len(rep.get('llm_link_table', []))} LLM link-table maps, "
-          f"{len(rep['llm_not_mapped'])} LLM properties not mapped, {len(rep['missing_in_ontology'])} DM IRIs missing in ontology")
+          f"{len(rep['llm_not_mapped'])} LLM properties not mapped, {len(rep['missing_in_ontology'])} DM IRIs missing in ontology"
+          + (f", {len(rep.get('composite_fk', []))} composite FK maps" if "composite_fk" in rep or "composite_fk_not_mapped" in rep else "")
+          + (f", {len(rep['composite_fk_not_mapped'])} composite FKs NOT mapped: {rep['composite_fk_not_mapped']}" if "composite_fk_not_mapped" in rep else ""))
 
 
 # ---------------------------------------------------------------------------------------------------- validate
