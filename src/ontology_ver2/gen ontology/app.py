@@ -12,11 +12,8 @@ This implementation is designed to match the RIGOR algorithm as described in the
 6. Parsed graph is validated deterministically after parsing so the final OWL matches the checked artifact.
 7. Required RIGOR constructs are represented/preserved where practical in RDFLib.
 
-Set ANTHROPIC_API_KEY before running (the LLM calls go to the Anthropic API directly):   # [CHANGED] was OPENROUTER_API_KEY
-    Windows PowerShell: $env:ANTHROPIC_API_KEY="your_key_here"
-    Linux/macOS       : export ANTHROPIC_API_KEY="your_key_here"
+실행 : 
 """
-
 
 from __future__ import annotations
 import os
@@ -59,7 +56,6 @@ warnings.filterwarnings("ignore")
 
 BASE_PATH = Path("YOUR_BASE_PATH")
 
-SCHEMA_PATH = "/sql_schema/schema_chinook.json"
 DOCS_PATH = "/documents_chinook"
 ONTOLOGY_PATH = "/external_ontologies_chinook"
 CORE_OWL_PATH = BASE_PATH / "core_ontology" / "core.owl"
@@ -259,10 +255,8 @@ def normalize_column(col_name: str, col_value: Any) -> Column:
     )
 
 
-def load_schema_from_json(path: Path | str) -> Schema:
-    with open(path, "r", encoding="utf-8") as f:
-        raw = json.load(f)
-
+def schema_from_raw(raw: dict) -> Schema:
+    """raw: connector.oracle.build_schema() 가 돌려주는 dict (테이블 -> columns/foreign_keys/composite_foreign_keys)."""
     schema: Schema = {}
     for table_name, table_value in raw.items():
         if isinstance(table_value, dict) and "columns" in table_value:
@@ -300,6 +294,12 @@ def load_schema_from_json(path: Path | str) -> Schema:
     #infer_missing_primary_keys(schema) 
     #infer_missing_foreign_keys(schema)
     return schema
+
+
+def load_schema_from_db(dbname: str, service: Optional[str] = None) -> Schema:
+    """Oracle 에 직접 붙어 스키마를 읽는다 (JSON 파일을 거치지 않음) - connector.oracle.build_schema()."""
+    from ontology_ver2.connector.oracle import build_schema
+    return schema_from_raw(build_schema(dbname, service=service))
 
 
 def infer_missing_primary_keys(schema: Schema) -> None:
@@ -1752,7 +1752,7 @@ def merge_graph_strict(core: Graph, delta: Graph) -> None:
 # =========================================================
 
 def run_semantic_enrichment(
-    schema_path: Path | str = SCHEMA_PATH,
+    schema: Schema,
     docs_path: Path | str = DOCS_PATH,
     ontology_path: Path | str = ONTOLOGY_PATH,
     core_owl_path: Path | str = CORE_OWL_PATH,
@@ -1771,7 +1771,6 @@ def run_semantic_enrichment(
     direct_mappings_dir.mkdir(parents=True, exist_ok=True)
 
     print("\n1. Loading and cleaning schema...")
-    schema = load_schema_from_json(schema_path)
     print(f"   {len(schema)} tables after schema load")
 
     print("\n2. Initialising local embedding model...")
@@ -2027,11 +2026,8 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     here = Path(__file__).resolve().parent
     db = cfg.get("db")
     if not db:
-        sys.exit("config: 'db' is required (movie_3 | synthea)")
-    schema_path = Path(cfg.get("schema") or here / "config" / db / f"schema_{db}.json")
-    if not schema_path.is_absolute():
-        schema_path = here / schema_path
-    log_path = here.parent.parent / "log" / db / "rigor.log"   # [CHANGED] everything printed is also written to <project>/log/<db>/rigor.log (overwritten each run)
+        sys.exit("config: 'db' is required (e.g. works_cycles)")
+    log_path = here.parent.parent.parent / "log" / db / "rigor.log"   # [CHANGED] everything printed is also written to <project>/log/<db>/rigor.log (overwritten each run)
     log_path.parent.mkdir(parents=True, exist_ok=True)
     log_file = open(log_path, "w", encoding="utf-8")
 
@@ -2051,33 +2047,36 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
             return False
 
     sys.stdout, sys.stderr = Tee(sys.stdout), Tee(sys.stderr)
-    data_dir = here.parent                       # [CHANGED] results go straight to <project>/data/<db>.owl and <db>.r2rml (no run folder)
+    data_dir = here   # [CHANGED] results go straight into the "gen ontology" folder (no run folder)
     owl_out, ttl_out = data_dir / f"{db}.owl", data_dir / f"{db}.r2rml"
     model = cfg.get("model", DEFAULT_MODEL)
-    r2rml_mode = cfg.get("r2rml") or "off"   # YAML reads an unquoted off as False
-    if r2rml_mode not in ("off", "generate", "all"):
-        sys.exit("config: 'r2rml' must be off | generate | all")
+    r2rml_mode = cfg.get("r2rml") or "generate"   # [CHANGED] R2RML is always generated (no 'off'); 'all' also validates it
+    if r2rml_mode not in ("generate", "all"):
+        sys.exit("config: 'r2rml' must be generate | all")
     try:   # [CHANGED] take ANTHROPIC_API_KEY from the project's .env (<project>/.env = two folders above this file); a real env var wins
         from dotenv import load_dotenv
-        load_dotenv(here.parent.parent / ".env")
+        load_dotenv(here.parent.parent.parent / ".env")
     except ImportError:
         pass
     if not os.environ.get("ANTHROPIC_API_KEY"):
         sys.exit("ANTHROPIC_API_KEY is not set - nothing was created (put ANTHROPIC_API_KEY=... in the project's .env or export it)")
-    for f in (owl_out, ttl_out if r2rml_mode != "off" else None):
-        if f is not None and f.exists():
+    for f in (owl_out, ttl_out):
+        if f.exists():
             sys.exit(f"{f} already exists - delete or rename it first (results are never overwritten)")
-    out = Path(tempfile.mkdtemp(prefix=f"rigor_{db}_"))   # intermediate files only (direct_mappings/, no_seed.owl, schema subset); removed at the end
+    out = Path(tempfile.mkdtemp(prefix=f"rigor_{db}_"))   # intermediate files only (direct_mappings/, no_seed.owl); removed at the end
+
+    print(f"\nReading schema for '{db}' from Oracle...")
+    from ontology_ver2.connector.oracle import build_schema as oracle_build_schema
+    raw = oracle_build_schema(db, service=cfg.get("oracle_service"))
 
     if cfg.get("tables"):   # optional FK-closed subset of tables
-        raw = json.loads(schema_path.read_text(encoding="utf-8"))
         sub = {t: raw[t] for t in cfg["tables"]}
         missing = {fk["references_table"] for t in sub.values()
                    for fk in t.get("foreign_keys", []) + t.get("composite_foreign_keys", [])} - set(sub)   # [CHANGED composite FK]
         if missing:
             sys.exit(f"'tables' is not FK-closed, add: {sorted(missing)}")
-        schema_path = out / "schema.json"
-        schema_path.write_text(json.dumps(sub, indent=2), encoding="utf-8")
+        raw = sub
+    schema = schema_from_raw(raw)
 
     global MAX_JUDGE_RETRIES, EFFORT
     MAX_JUDGE_RETRIES = int(cfg.get("max_judge_retries", MAX_JUDGE_RETRIES))
@@ -2089,22 +2088,38 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
 
     try:
         run_semantic_enrichment(
-            schema_path=schema_path, docs_path=docs_path, ontology_path=str(onto_path),
+            schema=schema, docs_path=docs_path, ontology_path=str(onto_path),
             core_owl_path=out / "no_seed.owl", output_path=owl_out,
             direct_mappings_dir=out / "direct_mappings", model=model, use_llm=True)
     finally:
         shutil.rmtree(empty, ignore_errors=True)
 
     try:
-        if r2rml_mode != "off":   # after RIGOR finished, so the OWL is kept even if this step fails
-            import r2rml
-            r2rml.generate(db, owl_out, ttl_out, schema_path)
-            if r2rml_mode == "all":
-                r2rml.validate(owl_out, ttl_out, out / "data.nt", schema_path, cfg.get("db_url") or r2rml.default_db_url(db))
+        import r2rml   # after RIGOR finished, so the OWL is kept even if this step fails
+        r2rml.generate(db, owl_out, ttl_out, schema, raw)
+        if r2rml_mode == "all":
+            r2rml.validate(owl_out, ttl_out, out / "data.nt", raw, cfg.get("db_url") or r2rml.default_db_url(db))
     finally:
         (ttl_out.with_suffix(".report.json")).unlink(missing_ok=True)   # r2rml.generate also writes a report json; not kept
         shutil.rmtree(out, ignore_errors=True)
-    print(f"\nOWL -> {owl_out}" + (f"\nR2RML -> {ttl_out}" if r2rml_mode != "off" else ""))
+    print(f"\nOWL -> {owl_out}\nR2RML -> {ttl_out}")
+
+    if cfg.get("check"):   # [CHANGED] optional: check_ontology.py 를 바로 이어서 돌린다
+        print(f"\nChecking OWL/R2RML coverage for '{db}'...")
+        import check_ontology
+        problems = check_ontology.main(db, owl_out, ttl_out)
+        print(f"\ncheck_ontology: {len(problems)}건 문제" if problems else "\ncheck_ontology: 문제 없음")
+
+    # [CHANGED] last step: load the OWL (real triples) and the R2RML (RDF view) into Oracle's RDF graph.
+    # "save RDF oracle.py" has spaces in its name, so it is loaded by path. Existing graphs are dropped and reloaded.
+    print(f"\nLoading into Oracle RDF graph for '{db}'...")
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("save_rdf_oracle", here / "save RDF oracle.py")
+    save_rdf_oracle = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(save_rdf_oracle)
+    save_rdf_oracle.load(db, owl_out, ttl_out, service=cfg.get("oracle_service"),
+                         network_name=cfg.get("rdf_network") or save_rdf_oracle.DEFAULT_NETWORK,
+                         tablespace=cfg.get("rdf_tablespace") or save_rdf_oracle.DEFAULT_TABLESPACE)
 
 
 if __name__ == "__main__":
