@@ -1,0 +1,15 @@
+# RIGOR run configuration: python app.py --config config/works_cycles.yaml
+db: works_cycles                              # schema is read live from Oracle (connector.oracle.build_schema), no JSON file
+oracle_service: null                         # optional; default .env ORACLE_SERVICE
+model: claude-opus-5-5                        # Anthropic API model ID; needs ANTHROPIC_API_KEY in the environment
+docs: null                                   # RAG documents folder (null = none)
+ontologies: null                             # external ontologies folder (null = none)
+effort: null                                 # optional: low | medium | high | xhigh | max (null = model default)
+max_judge_retries: 2
+tables: null                                 # optional FK-closed subset, e.g. [patients, encounters]
+r2rml: "generate"                            # generate | all   (R2RML 은 항상 생성. all = 생성 + morph-kgc 검증)
+# db_url: oracle+oracledb://user:pw@localhost:1521/?service_name=FREEPDB1   # only for r2rml: all (기본: .env 의 Oracle)
+check: true                                  # check_ontology.py 를 자동으로 돌림 (OWL/R2RML 커버리지 점검)
+rdf_network: RDFNET                          # 마지막에 OWL·R2RML 을 적재할 Oracle RDF 네트워크 (소유자 = .env 의 ORACLE_USER)
+rdf_tablespace: USERS                        # 네트워크를 새로 만들 때 쓸 테이블스페이스
+

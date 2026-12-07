@@ -1,13 +1,19 @@
 """
-RIGOR ontology + schema JSON -> W3C R2RML mapping (Turtle), and execution / validation of that mapping on PostgreSQL.
-RIGOR itself has no R2RML export; this is new code. Works for both databases: --db movie_3 | synthea.
+RIGOR ontology + live Oracle schema -> W3C R2RML mapping (Turtle), and execution / validation of that mapping.
+RIGOR itself has no R2RML export; this is new code. The schema is read directly from Oracle via
+ontology_ver2.connector.oracle.build_schema() - no schema JSON file involved.
 
-    python r2rml.py generate --db movie_3 ONTOLOGY_OWL OUT_TTL [--schema SCHEMA_JSON]
-    python r2rml.py validate --db movie_3 ONTOLOGY_OWL MAPPING_TTL OUT_NT [--schema SCHEMA_JSON] [--db-url URL]
-    python r2rml.py all      --db synthea ONTOLOGY_OWL OUT_TTL OUT_NT      (generate, then validate that mapping)
+    python r2rml.py generate --db works_cycles ONTOLOGY_OWL OUT_TTL [--service NAME]
+    python r2rml.py validate --db works_cycles ONTOLOGY_OWL MAPPING_TTL OUT_NT [--service NAME] [--db-url URL]
+    python r2rml.py all      --db works_cycles ONTOLOGY_OWL OUT_TTL OUT_NT      (generate, then validate that mapping)
 
---schema defaults to config/<db>/schema_<db>.json. --db-url defaults to the local server
-(postgresql+psycopg2://@/<db>?host=/tmp&port=5432) and is used both by morph-kgc and for the row counts.
+--service defaults to .env's ORACLE_SERVICE. --db-url (validate/all; morph-kgc + row counts) is a SQLAlchemy URL and
+defaults to the same Oracle database (oracle+oracledb, .env's ORACLE_* credentials).
+
+The mapping is written for Oracle (loaded by "save RDF oracle.py" as an Oracle RDF view):
+  - every table / column name is double-quoted. Oracle folds unquoted names to UPPER case, and the tables here
+    have mixed-case names ("ProductVendor", "rowguid"), so an unquoted name is not found (ORA-00942 / ORA-13199).
+  - SQL inside rr:sqlQuery is Oracle SQL (STANDARD_HASH, TO_CHAR, t.*).
 
 generate - Rules
   1. One rr:TriplesMap per table: rr:tableName, subject IRI template <BASE><table>/{pk1}/{pk2}..., rr:class = the
@@ -18,7 +24,7 @@ generate - Rules
      (taken from the ontology as published, even when it does not fit the stored values - see the validate step below).
   3. FK column -> rr:predicate <DM object property>, object = IRI template of the referenced table's row
      (every FK in this schema references the parent's primary key; a NULL FK produces no triple).
-  5. Text column whose ontology range is xsd:dateTime (set by db_to_schema.py value typing): mapped by its OWN TriplesMap
+  5. Text column whose ontology range is xsd:dateTime (set by connector.oracle.build_schema value typing): mapped by its OWN TriplesMap
      whose rr:sqlQuery selects only the key columns and replace(col, ' ', 'T') AS col__iso WHERE col IS NOT NULL,
      so "2005-05-24 22:53:30.0" becomes a valid xsd:dateTime lexical form; the subject template is the table's,
      so the triples attach to the same instances. The table's main TriplesMap keeps rr:tableName: morph-kgc turns
@@ -55,19 +61,18 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import app  # noqa: E402  (naming functions only, unmodified)
 
-DBS = ("movie_3", "synthea", "university", "tpch")
 PROV = Namespace("http://www.w3.org/ns/prov#")
 ONT = app.ONTOLOGY_IRI + "#"
 RES = "http://example.org/{db}/resource/"
 MAP = "http://example.org/{db}/mapping#"
 
 
-def default_schema(db: str) -> Path:
-    return HERE / "config" / db / f"schema_{db}.json"
-
-
 def default_db_url(db: str) -> str:
-    return f"postgresql+psycopg2://@/{db}?host=/tmp&port=5432"
+    # the same database the schema is read from (.env ORACLE_*); db is unused (one Oracle schema)
+    from urllib.parse import quote_plus
+    from ontology_ver2.connector.oracle import ORACLE_HOST, ORACLE_PASSWORD, ORACLE_PORT, ORACLE_SERVICE, ORACLE_USER
+    return (f"oracle+oracledb://{quote_plus(ORACLE_USER)}:{quote_plus(ORACLE_PASSWORD)}@{ORACLE_HOST}:{ORACLE_PORT}"
+            f"/?service_name={ORACLE_SERVICE}")
 
 
 # ---------------------------------------------------------------------------------------------------- generate
@@ -76,35 +81,36 @@ def esc(s: str) -> str:
     return s.replace("\\", "\\\\").replace('"', '\\"')
 
 
-# [CHANGED for Ontop] PostgreSQL identifiers with capitals / spaces (synthea: "PATIENT") must be double-quoted inside rr:column and {templates};
-# tables without a primary key get a row id = md5 of all values (Ontop does not know ctid), served through an rr:sqlQuery.
+# Every table / column name is double-quoted in rr:tableName, rr:column and {templates}: Oracle folds unquoted names
+# to UPPER case, so an unquoted "rowguid" would be looked up as ROWGUID. A quoted name is matched exactly.
+# Tables without a primary key get a row id = md5 of all values, served through an rr:sqlQuery (see rowid_expr).
 def q(name: str) -> str:
-    return name if name.islower() and name.replace("_", "").isalnum() else f'"{name}"'
+    return f'"{name}"'
 
 
 def rowid_expr(cols) -> str:
-    h = "md5(concat_ws('|', " + ", ".join(f"COALESCE(\"{c}\"::text, '')" for c in cols) + "))"
-    return f"{h} || '_' || (row_number() OVER (PARTITION BY {h}))::text"   # + counter: identical rows must stay separate individuals
+    # md5 of all values as hex + counter. STANDARD_HASH gives RAW -> RAWTOHEX; in Oracle NULL || 'x' = 'x'
+    h = "STANDARD_HASH(" + " || '|' || ".join(f'TO_CHAR(\"{c}\")' for c in cols) + ", 'MD5')"
+    return f"RAWTOHEX({h}) || '_' || TO_CHAR(ROW_NUMBER() OVER (PARTITION BY {h} ORDER BY NULL))"   # identical rows stay separate
 
 
-def build(schema_path: Path, onto_path: Path, db: str) -> tuple[str, dict]:
+def build(schema: dict, raw: dict, onto_path: Path, db: str) -> tuple[str, dict]:
     res, mapns = RES.format(db=db), MAP.format(db=db)
-    sch = app.load_schema_from_json(schema_path)
-    raw = json.loads(Path(schema_path).read_text(encoding="utf-8"))
+    sch = schema
     g = Graph()
     g.parse(str(onto_path), format="xml")
     props = {str(p) for p in g.subjects(RDF.type, OWL.DatatypeProperty)} | {str(p) for p in g.subjects(RDF.type, OWL.ObjectProperty)}
     classes = {str(c) for c in g.subjects(RDF.type, OWL.Class)}
     rng = lambda p: next((str(o) for o in g.objects(URIRef(p), RDFS.range)), None)
     pk = {t: [c.name for c in tb.columns.values() if c.primary_key] for t, tb in sch.items()}
-    keyless = {t for t in sch if not pk[t]}                       # [CHANGED for Ontop] no PK -> row id column "_rowid"
+    keyless = {t for t in sch if not pk[t]}                       # no PK -> row id column "_rowid"
     keys = lambda t: pk[t] or ["_rowid"]
     tmpl = lambda t, cols=None: res + t + "/" + "/".join("{%s}" % q(c) for c in (cols or keys(t)))
 
     def logical(t: str) -> str:
         if t not in keyless:
-            return f'[ rr:tableName "{esc(t)}" ]'
-        return f'[ rr:sqlQuery "SELECT *, {esc(rowid_expr(sch[t].columns))} AS \\"_rowid\\" FROM \\"{esc(t)}\\"" ]'
+            return f'[ rr:tableName "{esc(q(t))}" ]'   # quoted, see q()
+        return f'[ rr:sqlQuery "SELECT t.*, {esc(rowid_expr(sch[t].columns))} AS \\"_rowid\\" FROM \\"{esc(t)}\\" t" ]'   # t.*: Oracle needs the alias with other columns
 
     report = {"triples_maps": 0, "dm_predicates": 0, "missing_in_ontology": [], "llm_alias": [], "llm_inverse": [],
               "llm_not_mapped": [], "datatypes": {}, "iso_datetime_columns": []}
@@ -140,7 +146,7 @@ def build(schema_path: Path, onto_path: Path, db: str) -> tuple[str, dict]:
                 dm = str(app.uri(app.data_property_name(t, c)))
                 dt = rng(dm) or str(col.xsd_type)
                 report["datatypes"][f"{t}.{c}"] = dt.split("#")[-1]
-                if dt == str(XSD.dateTime) and raw[t]["columns"][c]["raw_type"] == "TEXT":
+                if dt == str(XSD.dateTime) and "type_inferred" in raw[t]["columns"][c]:
                     iso.append((c, dm, dt))
                     report["iso_datetime_columns"].append(f"{t}.{c}")
                     if dm not in props:
@@ -210,14 +216,14 @@ def build(schema_path: Path, onto_path: Path, db: str) -> tuple[str, dict]:
                 f"map:TM_{t}__datetime__{c} a rr:TriplesMap ;\n"
                 f"    rr:logicalTable [ rr:sqlQuery \"{sql}\" ] ;\n"
                 f"    rr:subjectMap [ rr:template \"{esc(tmpl(t))}\" ] ;\n"
-                f"    rr:predicateObjectMap [ rr:predicate <{dm}> ; rr:objectMap [ rr:column \"{c}__iso\" ; rr:datatype <{dt}> ] ] .\n")
+                f"    rr:predicateObjectMap [ rr:predicate <{dm}> ; rr:objectMap [ rr:column \"{esc(q(c + '__iso'))}\" ; rr:datatype <{dt}> ] ] .\n")
         logical_t = logical(t)
         out.append(f"map:TM_{t} a rr:TriplesMap ;\n    rr:logicalTable {logical_t} ;\n"
                    f"    rr:subjectMap [ rr:template \"{esc(tmpl(t))}\" ; rr:class <{cls}> ] ;\n" + " ;\n".join(poms) + " .\n")
         out += extra_maps
         report["triples_maps"] += 1 + len(extra_maps)
 
-    # [CHANGED for Ontop] LLM object property whose provenance is a whole table (e.g. film -> category via film_category):
+    # LLM object property whose provenance is a whole table (e.g. film -> category via film_category):
     # the table is a link table with one FK to the domain's table and one to the range's table -> one TriplesMap from that table.
     cls_table = {str(app.uri(app.to_class_name(t))): t for t in sch}
     for p in sorted(p for p in props if (URIRef(p), RDF.type, OWL.ObjectProperty) in g):
@@ -243,8 +249,8 @@ def build(schema_path: Path, onto_path: Path, db: str) -> tuple[str, dict]:
     return "\n".join(out), report
 
 
-def generate(db: str, onto_path: Path, out_p: Path, schema_path: Path) -> None:
-    ttl, rep = build(schema_path, onto_path, db)
+def generate(db: str, onto_path: Path, out_p: Path, schema: dict, raw: dict) -> None:
+    ttl, rep = build(schema, raw, onto_path, db)
     Graph().parse(data=ttl, format="turtle")  # syntax check
     out_p.write_text(ttl, encoding="utf-8")
     (out_p.with_suffix(".report.json")).write_text(json.dumps(rep, indent=2), encoding="utf-8")
@@ -257,7 +263,7 @@ def generate(db: str, onto_path: Path, out_p: Path, schema_path: Path) -> None:
 
 # ---------------------------------------------------------------------------------------------------- validate
 
-def validate(onto_path: Path, mapping: Path, out_nt: Path, schema_path: Path, db_url: str) -> None:
+def validate(onto_path: Path, mapping: Path, out_nt: Path, raw: dict, db_url: str) -> None:
     import morph_kgc  # imported here so that `generate` works without morph-kgc / SQLAlchemy (morph-kgc needs Python >= 3.10)
     import sqlalchemy
     cfg = f"[CONFIGURATION]\nnumber_of_processes=1\n\n[DataSource1]\nmappings={mapping}\ndb_url={db_url}\n"
@@ -267,7 +273,7 @@ def validate(onto_path: Path, mapping: Path, out_nt: Path, schema_path: Path, db
     onto = Graph(); onto.parse(str(onto_path), format="xml")
     o_props = set(onto.subjects(RDF.type, OWL.DatatypeProperty)) | set(onto.subjects(RDF.type, OWL.ObjectProperty))
     o_cls = set(onto.subjects(RDF.type, OWL.Class))
-    schema = json.loads(Path(schema_path).read_text())
+    schema = raw
 
     engine = sqlalchemy.create_engine(db_url)
     with engine.connect() as conn:
@@ -321,28 +327,30 @@ def validate(onto_path: Path, mapping: Path, out_nt: Path, schema_path: Path, db
 # ---------------------------------------------------------------------------------------------------- CLI
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="RIGOR ontology -> R2RML mapping, and validation of the mapping on PostgreSQL")
+    ap = argparse.ArgumentParser(description="RIGOR ontology -> R2RML mapping (Oracle), and validation of the mapping")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def common(p):
-        p.add_argument("--db", choices=DBS, required=True, help="which database / schema to use")
-        p.add_argument("--schema", type=Path, help="schema JSON (default: config/<db>/schema_<db>.json)")
+        p.add_argument("--db", required=True, help="which database to use (reads it live from Oracle, no schema JSON)")
+        p.add_argument("--service", help="Oracle service name (default: .env ORACLE_SERVICE)")
 
-    g = sub.add_parser("generate", help="ontology + schema -> R2RML mapping (.ttl)")
+    g = sub.add_parser("generate", help="ontology + live DB schema -> R2RML mapping (.ttl)")
     common(g); g.add_argument("ontology", type=Path); g.add_argument("out_ttl", type=Path)
-    v = sub.add_parser("validate", help="run a mapping with morph-kgc on PostgreSQL and check the result")
+    v = sub.add_parser("validate", help="run a mapping with morph-kgc on Oracle and check the result")
     common(v); v.add_argument("ontology", type=Path); v.add_argument("mapping", type=Path); v.add_argument("out_nt", type=Path)
-    v.add_argument("--db-url", help="SQLAlchemy URL (default: local server, database <db>)")
+    v.add_argument("--db-url", help="SQLAlchemy URL (default: the .env Oracle database)")
     al = sub.add_parser("all", help="generate, then validate that mapping")
     common(al); al.add_argument("ontology", type=Path); al.add_argument("out_ttl", type=Path); al.add_argument("out_nt", type=Path)
-    al.add_argument("--db-url", help="SQLAlchemy URL (default: local server, database <db>)")
+    al.add_argument("--db-url", help="SQLAlchemy URL (default: the .env Oracle database)")
     a = ap.parse_args()
 
-    schema = a.schema or default_schema(a.db)
+    from ontology_ver2.connector.oracle import build_schema
+    raw = build_schema(a.db, service=a.service)
+    schema = app.schema_from_raw(raw)
     if a.cmd in ("generate", "all"):
-        generate(a.db, a.ontology, a.out_ttl, schema)
+        generate(a.db, a.ontology, a.out_ttl, schema, raw)
     if a.cmd in ("validate", "all"):
-        validate(a.ontology, a.mapping if a.cmd == "validate" else a.out_ttl, a.out_nt, schema,
+        validate(a.ontology, a.mapping if a.cmd == "validate" else a.out_ttl, a.out_nt, raw,
                  a.db_url or default_db_url(a.db))
 
 
