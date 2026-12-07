@@ -1,10 +1,12 @@
 #mac
 .DS_Store
 
-# folders
-tools/
-log/
+# defalut
+.python-version
+.venv
+.env
 __pycache__/
+
 
 # 확장자
 *.jsonl
@@ -13,10 +15,5 @@ __pycache__/
 *.sqlite
 *.csv
 
-# 설정
-.python-version
-.venv
 
 
-# 예외
-!data/2. query_filter/train.json
