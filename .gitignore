@@ -20,3 +20,9 @@ __pycache__/
 
 # 예외
 !data/2. query_filter/train.json
+
+.env
+
+# 이전 실행 결과 백업 (data/<db>.old.owl, .old2.r2rml ...)
+data/*.old*.owl
+data/*.old*.r2rml

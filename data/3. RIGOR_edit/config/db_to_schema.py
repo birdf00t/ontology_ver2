@@ -100,12 +100,18 @@ def extract(conn, pg_schema: str, skip_composite: bool = False, skipped: list = 
                     schema[table]["columns"][c]["nullable"] = False
         else:
             if len(cols) != 1:
-                if skip_composite:   # RIGOR 스키마 형식은 컬럼 하나짜리 FK 만 표현한다: 건너뛰고 목록을 남긴다
+                if skip_composite:   # 예전 동작: 복합 FK 를 건너뛰고 목록만 남긴다
                     if skipped is not None:
                         skipped.append(f"{table}{list(cols)} -> {ref_table}{list(ref_cols)}")
                     continue
-                raise SystemExit(f"composite foreign key on {table}{cols} is not supported by the RIGOR schema format "
-                                 "(use --skip-composite-fk to leave composite FKs out and list them)")
+                # [CHANGED composite FK] 단일 FK 목록(foreign_keys)은 그대로 두고 별도 키에 담는다.
+                # 키는 복합 FK 가 있는 테이블에만 생기므로, 복합 FK 가 없는 DB 의 출력은 이전과 똑같다.
+                cfk = {"columns": list(cols), "references_table": ref_table, "references_columns": list(ref_cols),
+                       "on_update": FK_ACTION[upd], "on_delete": FK_ACTION[dele]}
+                if not validated:
+                    cfk["not_valid"] = True
+                schema[table].setdefault("composite_foreign_keys", []).append(cfk)
+                continue
             fk = {"column": cols[0], "references_table": ref_table, "references_column": ref_cols[0],
                   "on_update": FK_ACTION[upd], "on_delete": FK_ACTION[dele]}
             if not validated:
@@ -119,6 +125,7 @@ def infer_date_types(conn, schema: dict) -> list:
     done = []
     for t, tb in schema.items():
         fk_cols = {fk["column"] for fk in tb["foreign_keys"]}
+        fk_cols |= {c for cfk in tb.get("composite_foreign_keys", []) for c in cfk["columns"]}   # [CHANGED composite FK]
         for c, col in tb["columns"].items():
             if col["type"] not in TEXT_TYPES or col["primary_key"] or c in fk_cols:
                 continue
@@ -140,7 +147,7 @@ def main() -> None:
     ap.add_argument("--host"); ap.add_argument("--port"); ap.add_argument("--user")
     ap.add_argument("--schema", default="public", help="PostgreSQL schema to read (default public)")
     ap.add_argument("--skip-composite-fk", action="store_true",
-                    help="leave out composite (multi-column) foreign keys, which the RIGOR schema format cannot express, and print them")
+                    help="old behaviour: leave out composite (multi-column) foreign keys instead of writing them to \"composite_foreign_keys\", and print them")
     a = ap.parse_args()
     out = a.out or HERE / a.dbname / f"schema_{a.dbname}.json"
     conn = psycopg2.connect(dbname=a.dbname, host=a.host, port=a.port, user=a.user)
@@ -153,7 +160,13 @@ def main() -> None:
     n_col = sum(len(t["columns"]) for t in s.values())
     n_pk = sum(c["primary_key"] for t in s.values() for c in t["columns"].values())
     n_fk = sum(len(t["foreign_keys"]) for t in s.values())
+    n_cfk = sum(len(t.get("composite_foreign_keys", [])) for t in s.values())
     print(f"{len(s)} tables, {n_col} columns, {n_pk} PK columns, {n_fk} FKs -> {out}")
+    if n_cfk:
+        print(f"{n_cfk} composite FKs (in \"composite_foreign_keys\"):")
+        for t, tb in s.items():
+            for c in tb.get("composite_foreign_keys", []):
+                print(f"  {t}{c['columns']} -> {c['references_table']}{c['references_columns']}")
     if skipped:
         print(f"{len(skipped)} composite FKs left out (not expressible in the RIGOR schema format):")
         for line in skipped:
