@@ -1,0 +1,1106 @@
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <http://example.org/ontology#> .
+@prefix map: <http://example.org/works_cycles/mapping#> .
+
+map:TM_Address a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"Address\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Address/{\"AddressID\"}" ; rr:class <http://example.org/ontology#Address> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Address_AddressID> ; rr:objectMap [ rr:column "\"AddressID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Address_AddressLine1> ; rr:objectMap [ rr:column "\"AddressLine1\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Address_AddressLine2> ; rr:objectMap [ rr:column "\"AddressLine2\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Address_City> ; rr:objectMap [ rr:column "\"City\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Address_hasStateProvince> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/StateProvince/{\"StateProvinceID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Address_PostalCode> ; rr:objectMap [ rr:column "\"PostalCode\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Address_SpatialLocation> ; rr:objectMap [ rr:column "\"SpatialLocation\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Address_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_Address__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"AddressID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"Address\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Address/{\"AddressID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Address_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_AddressType a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"AddressType\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/AddressType/{\"AddressTypeID\"}" ; rr:class <http://example.org/ontology#AddressType> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AddressType_AddressTypeID> ; rr:objectMap [ rr:column "\"AddressTypeID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AddressType_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AddressType_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_AddressType__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"AddressTypeID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"AddressType\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/AddressType/{\"AddressTypeID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#AddressType_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_BillOfMaterials a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"BillOfMaterials\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/BillOfMaterials/{\"BillOfMaterialsID\"}" ; rr:class <http://example.org/ontology#BillOfMaterials> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BillOfMaterials_BillOfMaterialsID> ; rr:objectMap [ rr:column "\"BillOfMaterialsID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BillOfMaterials_hasProductAssembly> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Product/{\"ProductAssemblyID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BillOfMaterials_hasComponent> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Product/{\"ComponentID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BillOfMaterials_hasUnitMeasure> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/UnitMeasure/{\"UnitMeasureCode\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BillOfMaterials_BOMLevel> ; rr:objectMap [ rr:column "\"BOMLevel\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BillOfMaterials_PerAssemblyQty> ; rr:objectMap [ rr:column "\"PerAssemblyQty\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_BillOfMaterials__datetime__StartDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"BillOfMaterialsID\", replace(\"StartDate\", ' ', 'T') AS \"StartDate__iso\" FROM \"BillOfMaterials\" WHERE \"StartDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/BillOfMaterials/{\"BillOfMaterialsID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BillOfMaterials_StartDate> ; rr:objectMap [ rr:column "\"StartDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_BillOfMaterials__datetime__EndDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"BillOfMaterialsID\", replace(\"EndDate\", ' ', 'T') AS \"EndDate__iso\" FROM \"BillOfMaterials\" WHERE \"EndDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/BillOfMaterials/{\"BillOfMaterialsID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BillOfMaterials_EndDate> ; rr:objectMap [ rr:column "\"EndDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_BillOfMaterials__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"BillOfMaterialsID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"BillOfMaterials\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/BillOfMaterials/{\"BillOfMaterialsID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BillOfMaterials_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_BusinessEntity a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"BusinessEntity\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/BusinessEntity/{\"BusinessEntityID\"}" ; rr:class <http://example.org/ontology#BusinessEntity> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BusinessEntity_BusinessEntityID> ; rr:objectMap [ rr:column "\"BusinessEntityID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BusinessEntity_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_BusinessEntity__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"BusinessEntityID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"BusinessEntity\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/BusinessEntity/{\"BusinessEntityID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BusinessEntity_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_BusinessEntityAddress a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"BusinessEntityAddress\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/BusinessEntityAddress/{\"BusinessEntityID\"}/{\"AddressID\"}/{\"AddressTypeID\"}" ; rr:class <http://example.org/ontology#BusinessEntityAddress> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BusinessEntityAddress_hasBusinessEntity> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/BusinessEntity/{\"BusinessEntityID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BusinessEntityAddress_hasAddress> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Address/{\"AddressID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BusinessEntityAddress_hasAddressType> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/AddressType/{\"AddressTypeID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BusinessEntityAddress_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_BusinessEntityAddress__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"BusinessEntityID\", \"AddressID\", \"AddressTypeID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"BusinessEntityAddress\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/BusinessEntityAddress/{\"BusinessEntityID\"}/{\"AddressID\"}/{\"AddressTypeID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BusinessEntityAddress_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_BusinessEntityContact a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"BusinessEntityContact\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/BusinessEntityContact/{\"BusinessEntityID\"}/{\"PersonID\"}/{\"ContactTypeID\"}" ; rr:class <http://example.org/ontology#BusinessEntityContact> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BusinessEntityContact_hasBusinessEntity> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/BusinessEntity/{\"BusinessEntityID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BusinessEntityContact_hasPerson> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Person/{\"PersonID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BusinessEntityContact_hasContactType> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/ContactType/{\"ContactTypeID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BusinessEntityContact_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_BusinessEntityContact__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"BusinessEntityID\", \"PersonID\", \"ContactTypeID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"BusinessEntityContact\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/BusinessEntityContact/{\"BusinessEntityID\"}/{\"PersonID\"}/{\"ContactTypeID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#BusinessEntityContact_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ContactType a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"ContactType\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ContactType/{\"ContactTypeID\"}" ; rr:class <http://example.org/ontology#ContactType> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ContactType_ContactTypeID> ; rr:objectMap [ rr:column "\"ContactTypeID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ContactType_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_ContactType__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ContactTypeID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"ContactType\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ContactType/{\"ContactTypeID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ContactType_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_CountryRegion a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"CountryRegion\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/CountryRegion/{\"CountryRegionCode\"}" ; rr:class <http://example.org/ontology#CountryRegion> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CountryRegion_CountryRegionCode> ; rr:objectMap [ rr:column "\"CountryRegionCode\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CountryRegion_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CountryRegion_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#date> ] ] .
+
+map:TM_CountryRegionCurrency a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"CountryRegionCurrency\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/CountryRegionCurrency/{\"CountryRegionCode\"}/{\"CurrencyCode\"}" ; rr:class <http://example.org/ontology#CountryRegionCurrency> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CountryRegionCurrency_hasCountryRegion> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/CountryRegion/{\"CountryRegionCode\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CountryRegionCurrency_hasCurrency> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Currency/{\"CurrencyCode\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_CountryRegionCurrency__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"CountryRegionCode\", \"CurrencyCode\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"CountryRegionCurrency\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/CountryRegionCurrency/{\"CountryRegionCode\"}/{\"CurrencyCode\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CountryRegionCurrency_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_CreditCard a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"CreditCard\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/CreditCard/{\"CreditCardID\"}" ; rr:class <http://example.org/ontology#CreditCard> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CreditCard_CreditCardID> ; rr:objectMap [ rr:column "\"CreditCardID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CreditCard_CardType> ; rr:objectMap [ rr:column "\"CardType\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CreditCard_CardNumber> ; rr:objectMap [ rr:column "\"CardNumber\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CreditCard_ExpMonth> ; rr:objectMap [ rr:column "\"ExpMonth\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CreditCard_ExpYear> ; rr:objectMap [ rr:column "\"ExpYear\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] .
+
+map:TM_CreditCard__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"CreditCardID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"CreditCard\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/CreditCard/{\"CreditCardID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CreditCard_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_Culture a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"Culture\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Culture/{\"CultureID\"}" ; rr:class <http://example.org/ontology#Culture> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Culture_CultureID> ; rr:objectMap [ rr:column "\"CultureID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Culture_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_Culture__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"CultureID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"Culture\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Culture/{\"CultureID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Culture_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_Currency a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"Currency\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Currency/{\"CurrencyCode\"}" ; rr:class <http://example.org/ontology#Currency> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Currency_CurrencyCode> ; rr:objectMap [ rr:column "\"CurrencyCode\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Currency_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_Currency__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"CurrencyCode\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"Currency\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Currency/{\"CurrencyCode\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Currency_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_CurrencyRate a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"CurrencyRate\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/CurrencyRate/{\"CurrencyRateID\"}" ; rr:class <http://example.org/ontology#CurrencyRate> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CurrencyRate_CurrencyRateID> ; rr:objectMap [ rr:column "\"CurrencyRateID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CurrencyRate_hasCurrency_by_FromCurrencyCode> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Currency/{\"FromCurrencyCode\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CurrencyRate_hasCurrency> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Currency/{\"FromCurrencyCode\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CurrencyRate_hasCurrency_by_ToCurrencyCode> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Currency/{\"ToCurrencyCode\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CurrencyRate_hasCurrency> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Currency/{\"ToCurrencyCode\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CurrencyRate_AverageRate> ; rr:objectMap [ rr:column "\"AverageRate\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CurrencyRate_EndOfDayRate> ; rr:objectMap [ rr:column "\"EndOfDayRate\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_CurrencyRate__datetime__CurrencyRateDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"CurrencyRateID\", replace(\"CurrencyRateDate\", ' ', 'T') AS \"CurrencyRateDate__iso\" FROM \"CurrencyRate\" WHERE \"CurrencyRateDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/CurrencyRate/{\"CurrencyRateID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CurrencyRate_CurrencyRateDate> ; rr:objectMap [ rr:column "\"CurrencyRateDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_CurrencyRate__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"CurrencyRateID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"CurrencyRate\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/CurrencyRate/{\"CurrencyRateID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CurrencyRate_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_Customer a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"Customer\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Customer/{\"CustomerID\"}" ; rr:class <http://example.org/ontology#Customer> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Customer_CustomerID> ; rr:objectMap [ rr:column "\"CustomerID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Customer_hasPerson> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Person/{\"PersonID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Customer_hasStore> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Store/{\"StoreID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Customer_hasTerritory> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/SalesTerritory/{\"TerritoryID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Customer_AccountNumber> ; rr:objectMap [ rr:column "\"AccountNumber\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Customer_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Customer_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#date> ] ] .
+
+map:TM_Department a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"Department\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Department/{\"DepartmentID\"}" ; rr:class <http://example.org/ontology#Department> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Department_DepartmentID> ; rr:objectMap [ rr:column "\"DepartmentID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Department_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Department_GroupName> ; rr:objectMap [ rr:column "\"GroupName\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_Department__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"DepartmentID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"Department\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Department/{\"DepartmentID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Department_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_Document a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"Document\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Document/{\"DocumentNode\"}" ; rr:class <http://example.org/ontology#Document> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Document_DocumentNode> ; rr:objectMap [ rr:column "\"DocumentNode\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Document_DocumentLevel> ; rr:objectMap [ rr:column "\"DocumentLevel\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Document_Title> ; rr:objectMap [ rr:column "\"Title\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Document_hasEmployee> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Employee/{\"Owner\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Document_FolderFlag> ; rr:objectMap [ rr:column "\"FolderFlag\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Document_FileName> ; rr:objectMap [ rr:column "\"FileName\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Document_FileExtension> ; rr:objectMap [ rr:column "\"FileExtension\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Document_Revision> ; rr:objectMap [ rr:column "\"Revision\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Document_ChangeNumber> ; rr:objectMap [ rr:column "\"ChangeNumber\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Document_Status> ; rr:objectMap [ rr:column "\"Status\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Document_DocumentSummary> ; rr:objectMap [ rr:column "\"DocumentSummary\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Document_Document> ; rr:objectMap [ rr:column "\"Document\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Document_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_Document__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"DocumentNode\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"Document\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Document/{\"DocumentNode\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Document_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_EmailAddress a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"EmailAddress\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/EmailAddress/{\"BusinessEntityID\"}/{\"EmailAddressID\"}" ; rr:class <http://example.org/ontology#EmailAddress> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#EmailAddress_hasBusinessEntity> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Person/{\"BusinessEntityID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#EmailAddress_EmailAddressID> ; rr:objectMap [ rr:column "\"EmailAddressID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#EmailAddress_EmailAddress> ; rr:objectMap [ rr:column "\"EmailAddress\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#EmailAddress_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_EmailAddress__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"BusinessEntityID\", \"EmailAddressID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"EmailAddress\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/EmailAddress/{\"BusinessEntityID\"}/{\"EmailAddressID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#EmailAddress_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_Employee a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"Employee\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Employee/{\"BusinessEntityID\"}" ; rr:class <http://example.org/ontology#Employee> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Employee_hasBusinessEntity> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Person/{\"BusinessEntityID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Employee_NationalIDNumber> ; rr:objectMap [ rr:column "\"NationalIDNumber\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Employee_LoginID> ; rr:objectMap [ rr:column "\"LoginID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Employee_OrganizationNode> ; rr:objectMap [ rr:column "\"OrganizationNode\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Employee_OrganizationLevel> ; rr:objectMap [ rr:column "\"OrganizationLevel\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Employee_JobTitle> ; rr:objectMap [ rr:column "\"JobTitle\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Employee_BirthDate> ; rr:objectMap [ rr:column "\"BirthDate\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#date> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Employee_MaritalStatus> ; rr:objectMap [ rr:column "\"MaritalStatus\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Employee_Gender> ; rr:objectMap [ rr:column "\"Gender\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Employee_HireDate> ; rr:objectMap [ rr:column "\"HireDate\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#date> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Employee_SalariedFlag> ; rr:objectMap [ rr:column "\"SalariedFlag\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Employee_VacationHours> ; rr:objectMap [ rr:column "\"VacationHours\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Employee_SickLeaveHours> ; rr:objectMap [ rr:column "\"SickLeaveHours\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Employee_CurrentFlag> ; rr:objectMap [ rr:column "\"CurrentFlag\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Employee_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_Employee__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"BusinessEntityID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"Employee\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Employee/{\"BusinessEntityID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Employee_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_EmployeeDepartmentHistory a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"EmployeeDepartmentHistory\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/EmployeeDepartmentHistory/{\"BusinessEntityID\"}/{\"DepartmentID\"}/{\"ShiftID\"}/{\"StartDate\"}" ; rr:class <http://example.org/ontology#EmployeeDepartmentHistory> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#EmployeeDepartmentHistory_hasBusinessEntity> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Employee/{\"BusinessEntityID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#EmployeeDepartmentHistory_hasDepartment> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Department/{\"DepartmentID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#EmployeeDepartmentHistory_hasShift> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Shift/{\"ShiftID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#EmployeeDepartmentHistory_StartDate> ; rr:objectMap [ rr:column "\"StartDate\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#date> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#EmployeeDepartmentHistory_EndDate> ; rr:objectMap [ rr:column "\"EndDate\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#date> ] ] .
+
+map:TM_EmployeeDepartmentHistory__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"BusinessEntityID\", \"DepartmentID\", \"ShiftID\", \"StartDate\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"EmployeeDepartmentHistory\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/EmployeeDepartmentHistory/{\"BusinessEntityID\"}/{\"DepartmentID\"}/{\"ShiftID\"}/{\"StartDate\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#EmployeeDepartmentHistory_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_EmployeePayHistory a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"EmployeePayHistory\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/EmployeePayHistory/{\"BusinessEntityID\"}/{\"RateChangeDate\"}" ; rr:class <http://example.org/ontology#EmployeePayHistory> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#EmployeePayHistory_hasBusinessEntity> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Employee/{\"BusinessEntityID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#EmployeePayHistory_RateChangeDate> ; rr:objectMap [ rr:column "\"RateChangeDate\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#date> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#EmployeePayHistory_Rate> ; rr:objectMap [ rr:column "\"Rate\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#EmployeePayHistory_PayFrequency> ; rr:objectMap [ rr:column "\"PayFrequency\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] .
+
+map:TM_EmployeePayHistory__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"BusinessEntityID\", \"RateChangeDate\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"EmployeePayHistory\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/EmployeePayHistory/{\"BusinessEntityID\"}/{\"RateChangeDate\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#EmployeePayHistory_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_JobCandidate a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"JobCandidate\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/JobCandidate/{\"JobCandidateID\"}" ; rr:class <http://example.org/ontology#JobCandidate> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#JobCandidate_JobCandidateID> ; rr:objectMap [ rr:column "\"JobCandidateID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#JobCandidate_hasBusinessEntity> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Employee/{\"BusinessEntityID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#JobCandidate_Resume> ; rr:objectMap [ rr:column "\"Resume\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_JobCandidate__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"JobCandidateID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"JobCandidate\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/JobCandidate/{\"JobCandidateID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#JobCandidate_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_Location a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"Location\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Location/{\"LocationID\"}" ; rr:class <http://example.org/ontology#Location> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Location_LocationID> ; rr:objectMap [ rr:column "\"LocationID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Location_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Location_CostRate> ; rr:objectMap [ rr:column "\"CostRate\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Location_Availability> ; rr:objectMap [ rr:column "\"Availability\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_Location__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"LocationID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"Location\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Location/{\"LocationID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Location_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_Password a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"Password\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Password/{\"BusinessEntityID\"}" ; rr:class <http://example.org/ontology#Password> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Password_hasBusinessEntity> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Person/{\"BusinessEntityID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Password_PasswordHash> ; rr:objectMap [ rr:column "\"PasswordHash\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Password_PasswordSalt> ; rr:objectMap [ rr:column "\"PasswordSalt\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Password_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_Password__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"BusinessEntityID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"Password\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Password/{\"BusinessEntityID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Password_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_Person a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"Person\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Person/{\"BusinessEntityID\"}" ; rr:class <http://example.org/ontology#Person> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Person_hasBusinessEntity> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/BusinessEntity/{\"BusinessEntityID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Person_PersonType> ; rr:objectMap [ rr:column "\"PersonType\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Person_NameStyle> ; rr:objectMap [ rr:column "\"NameStyle\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Person_Title> ; rr:objectMap [ rr:column "\"Title\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Person_FirstName> ; rr:objectMap [ rr:column "\"FirstName\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Person_MiddleName> ; rr:objectMap [ rr:column "\"MiddleName\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Person_LastName> ; rr:objectMap [ rr:column "\"LastName\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Person_Suffix> ; rr:objectMap [ rr:column "\"Suffix\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Person_EmailPromotion> ; rr:objectMap [ rr:column "\"EmailPromotion\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Person_AdditionalContactInfo> ; rr:objectMap [ rr:column "\"AdditionalContactInfo\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Person_Demographics> ; rr:objectMap [ rr:column "\"Demographics\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Person_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_Person__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"BusinessEntityID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"Person\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Person/{\"BusinessEntityID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Person_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_PersonCreditCard a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"PersonCreditCard\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/PersonCreditCard/{\"BusinessEntityID\"}/{\"CreditCardID\"}" ; rr:class <http://example.org/ontology#PersonCreditCard> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PersonCreditCard_hasBusinessEntity> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Person/{\"BusinessEntityID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PersonCreditCard_hasCreditCard> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/CreditCard/{\"CreditCardID\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_PersonCreditCard__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"BusinessEntityID\", \"CreditCardID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"PersonCreditCard\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/PersonCreditCard/{\"BusinessEntityID\"}/{\"CreditCardID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PersonCreditCard_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_PhoneNumberType a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"PhoneNumberType\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/PhoneNumberType/{\"PhoneNumberTypeID\"}" ; rr:class <http://example.org/ontology#PhoneNumberType> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PhoneNumberType_PhoneNumberTypeID> ; rr:objectMap [ rr:column "\"PhoneNumberTypeID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PhoneNumberType_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_PhoneNumberType__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"PhoneNumberTypeID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"PhoneNumberType\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/PhoneNumberType/{\"PhoneNumberTypeID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PhoneNumberType_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_Product a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"Product\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Product/{\"ProductID\"}" ; rr:class <http://example.org/ontology#Product> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_ProductID> ; rr:objectMap [ rr:column "\"ProductID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_ProductNumber> ; rr:objectMap [ rr:column "\"ProductNumber\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_MakeFlag> ; rr:objectMap [ rr:column "\"MakeFlag\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_FinishedGoodsFlag> ; rr:objectMap [ rr:column "\"FinishedGoodsFlag\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_Color> ; rr:objectMap [ rr:column "\"Color\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_SafetyStockLevel> ; rr:objectMap [ rr:column "\"SafetyStockLevel\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_ReorderPoint> ; rr:objectMap [ rr:column "\"ReorderPoint\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_StandardCost> ; rr:objectMap [ rr:column "\"StandardCost\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_ListPrice> ; rr:objectMap [ rr:column "\"ListPrice\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_Size> ; rr:objectMap [ rr:column "\"Size\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_hasUnitMeasure_by_SizeUnitMeasureCode> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/UnitMeasure/{\"SizeUnitMeasureCode\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_hasUnitMeasure_by_WeightUnitMeasureCode> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/UnitMeasure/{\"WeightUnitMeasureCode\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_Weight> ; rr:objectMap [ rr:column "\"Weight\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_DaysToManufacture> ; rr:objectMap [ rr:column "\"DaysToManufacture\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_ProductLine> ; rr:objectMap [ rr:column "\"ProductLine\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_Class> ; rr:objectMap [ rr:column "\"Class\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_Style> ; rr:objectMap [ rr:column "\"Style\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_hasProductSubcategory> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/ProductSubcategory/{\"ProductSubcategoryID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_hasProductModel> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/ProductModel/{\"ProductModelID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_DiscontinuedDate> ; rr:objectMap [ rr:column "\"DiscontinuedDate\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#date> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_Product__datetime__SellStartDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ProductID\", replace(\"SellStartDate\", ' ', 'T') AS \"SellStartDate__iso\" FROM \"Product\" WHERE \"SellStartDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Product/{\"ProductID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_SellStartDate> ; rr:objectMap [ rr:column "\"SellStartDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_Product__datetime__SellEndDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ProductID\", replace(\"SellEndDate\", ' ', 'T') AS \"SellEndDate__iso\" FROM \"Product\" WHERE \"SellEndDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Product/{\"ProductID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_SellEndDate> ; rr:objectMap [ rr:column "\"SellEndDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_Product__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ProductID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"Product\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Product/{\"ProductID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ProductCategory a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"ProductCategory\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductCategory/{\"ProductCategoryID\"}" ; rr:class <http://example.org/ontology#ProductCategory> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductCategory_ProductCategoryID> ; rr:objectMap [ rr:column "\"ProductCategoryID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductCategory_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductCategory_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_ProductCategory__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ProductCategoryID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"ProductCategory\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductCategory/{\"ProductCategoryID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductCategory_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ProductCostHistory a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"ProductCostHistory\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductCostHistory/{\"ProductID\"}/{\"StartDate\"}" ; rr:class <http://example.org/ontology#ProductCostHistory> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductCostHistory_hasProduct> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Product/{\"ProductID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductCostHistory_StartDate> ; rr:objectMap [ rr:column "\"StartDate\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#date> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductCostHistory_StandardCost> ; rr:objectMap [ rr:column "\"StandardCost\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_ProductCostHistory__datetime__EndDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ProductID\", \"StartDate\", replace(\"EndDate\", ' ', 'T') AS \"EndDate__iso\" FROM \"ProductCostHistory\" WHERE \"EndDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductCostHistory/{\"ProductID\"}/{\"StartDate\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductCostHistory_EndDate> ; rr:objectMap [ rr:column "\"EndDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ProductCostHistory__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ProductID\", \"StartDate\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"ProductCostHistory\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductCostHistory/{\"ProductID\"}/{\"StartDate\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductCostHistory_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ProductDescription a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"ProductDescription\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductDescription/{\"ProductDescriptionID\"}" ; rr:class <http://example.org/ontology#ProductDescription> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductDescription_ProductDescriptionID> ; rr:objectMap [ rr:column "\"ProductDescriptionID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductDescription_Description> ; rr:objectMap [ rr:column "\"Description\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductDescription_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_ProductDescription__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ProductDescriptionID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"ProductDescription\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductDescription/{\"ProductDescriptionID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductDescription_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ProductDocument a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"ProductDocument\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductDocument/{\"ProductID\"}/{\"DocumentNode\"}" ; rr:class <http://example.org/ontology#ProductDocument> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductDocument_hasProduct> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Product/{\"ProductID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductDocument_hasDocument> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Document/{\"DocumentNode\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_ProductDocument__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ProductID\", \"DocumentNode\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"ProductDocument\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductDocument/{\"ProductID\"}/{\"DocumentNode\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductDocument_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ProductInventory a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"ProductInventory\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductInventory/{\"ProductID\"}/{\"LocationID\"}" ; rr:class <http://example.org/ontology#ProductInventory> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductInventory_hasProduct> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Product/{\"ProductID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductInventory_hasLocation> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Location/{\"LocationID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductInventory_Shelf> ; rr:objectMap [ rr:column "\"Shelf\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductInventory_Bin> ; rr:objectMap [ rr:column "\"Bin\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductInventory_Quantity> ; rr:objectMap [ rr:column "\"Quantity\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductInventory_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_ProductInventory__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ProductID\", \"LocationID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"ProductInventory\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductInventory/{\"ProductID\"}/{\"LocationID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductInventory_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ProductListPriceHistory a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"ProductListPriceHistory\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductListPriceHistory/{\"ProductID\"}/{\"StartDate\"}" ; rr:class <http://example.org/ontology#ProductListPriceHistory> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductListPriceHistory_hasProduct> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Product/{\"ProductID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductListPriceHistory_StartDate> ; rr:objectMap [ rr:column "\"StartDate\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#date> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductListPriceHistory_ListPrice> ; rr:objectMap [ rr:column "\"ListPrice\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_ProductListPriceHistory__datetime__EndDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ProductID\", \"StartDate\", replace(\"EndDate\", ' ', 'T') AS \"EndDate__iso\" FROM \"ProductListPriceHistory\" WHERE \"EndDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductListPriceHistory/{\"ProductID\"}/{\"StartDate\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductListPriceHistory_EndDate> ; rr:objectMap [ rr:column "\"EndDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ProductListPriceHistory__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ProductID\", \"StartDate\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"ProductListPriceHistory\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductListPriceHistory/{\"ProductID\"}/{\"StartDate\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductListPriceHistory_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ProductModel a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"ProductModel\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductModel/{\"ProductModelID\"}" ; rr:class <http://example.org/ontology#ProductModel> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductModel_ProductModelID> ; rr:objectMap [ rr:column "\"ProductModelID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductModel_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductModel_CatalogDescription> ; rr:objectMap [ rr:column "\"CatalogDescription\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductModel_Instructions> ; rr:objectMap [ rr:column "\"Instructions\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductModel_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_ProductModel__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ProductModelID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"ProductModel\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductModel/{\"ProductModelID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductModel_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ProductModelProductDescriptionCulture a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"ProductModelProductDescriptionCulture\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductModelProductDescriptionCulture/{\"ProductModelID\"}/{\"ProductDescriptionID\"}/{\"CultureID\"}" ; rr:class <http://example.org/ontology#ProductModelProductDescriptionCulture> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductModelProductDescriptionCulture_hasProductModel> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/ProductModel/{\"ProductModelID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductModelProductDescriptionCulture_hasProductDescription> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/ProductDescription/{\"ProductDescriptionID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductModelProductDescriptionCulture_hasCulture> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Culture/{\"CultureID\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_ProductModelProductDescriptionCulture__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ProductModelID\", \"ProductDescriptionID\", \"CultureID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"ProductModelProductDescriptionCulture\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductModelProductDescriptionCulture/{\"ProductModelID\"}/{\"ProductDescriptionID\"}/{\"CultureID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductModelProductDescriptionCulture_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ProductPhoto a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"ProductPhoto\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductPhoto/{\"ProductPhotoID\"}" ; rr:class <http://example.org/ontology#ProductPhoto> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductPhoto_ProductPhotoID> ; rr:objectMap [ rr:column "\"ProductPhotoID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductPhoto_ThumbNailPhoto> ; rr:objectMap [ rr:column "\"ThumbNailPhoto\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductPhoto_ThumbnailPhotoFileName> ; rr:objectMap [ rr:column "\"ThumbnailPhotoFileName\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductPhoto_LargePhoto> ; rr:objectMap [ rr:column "\"LargePhoto\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductPhoto_LargePhotoFileName> ; rr:objectMap [ rr:column "\"LargePhotoFileName\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_ProductPhoto__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ProductPhotoID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"ProductPhoto\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductPhoto/{\"ProductPhotoID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductPhoto_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ProductProductPhoto a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"ProductProductPhoto\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductProductPhoto/{\"ProductID\"}/{\"ProductPhotoID\"}" ; rr:class <http://example.org/ontology#ProductProductPhoto> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductProductPhoto_hasProduct> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Product/{\"ProductID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductProductPhoto_hasProductPhoto> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/ProductPhoto/{\"ProductPhotoID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductProductPhoto_Primary> ; rr:objectMap [ rr:column "\"Primary\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] .
+
+map:TM_ProductProductPhoto__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ProductID\", \"ProductPhotoID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"ProductProductPhoto\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductProductPhoto/{\"ProductID\"}/{\"ProductPhotoID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductProductPhoto_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ProductReview a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"ProductReview\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductReview/{\"ProductReviewID\"}" ; rr:class <http://example.org/ontology#ProductReview> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductReview_ProductReviewID> ; rr:objectMap [ rr:column "\"ProductReviewID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductReview_hasProduct> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Product/{\"ProductID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductReview_ReviewerName> ; rr:objectMap [ rr:column "\"ReviewerName\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductReview_EmailAddress> ; rr:objectMap [ rr:column "\"EmailAddress\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductReview_Rating> ; rr:objectMap [ rr:column "\"Rating\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductReview_Comments> ; rr:objectMap [ rr:column "\"Comments\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_ProductReview__datetime__ReviewDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ProductReviewID\", replace(\"ReviewDate\", ' ', 'T') AS \"ReviewDate__iso\" FROM \"ProductReview\" WHERE \"ReviewDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductReview/{\"ProductReviewID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductReview_ReviewDate> ; rr:objectMap [ rr:column "\"ReviewDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ProductReview__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ProductReviewID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"ProductReview\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductReview/{\"ProductReviewID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductReview_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ProductSubcategory a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"ProductSubcategory\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductSubcategory/{\"ProductSubcategoryID\"}" ; rr:class <http://example.org/ontology#ProductSubcategory> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductSubcategory_ProductSubcategoryID> ; rr:objectMap [ rr:column "\"ProductSubcategoryID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductSubcategory_hasProductCategory> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/ProductCategory/{\"ProductCategoryID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductSubcategory_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductSubcategory_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_ProductSubcategory__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ProductSubcategoryID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"ProductSubcategory\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductSubcategory/{\"ProductSubcategoryID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductSubcategory_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ProductVendor a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"ProductVendor\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductVendor/{\"ProductID\"}/{\"BusinessEntityID\"}" ; rr:class <http://example.org/ontology#ProductVendor> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductVendor_hasProduct> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Product/{\"ProductID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductVendor_hasBusinessEntity> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Vendor/{\"BusinessEntityID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductVendor_AverageLeadTime> ; rr:objectMap [ rr:column "\"AverageLeadTime\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductVendor_StandardPrice> ; rr:objectMap [ rr:column "\"StandardPrice\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductVendor_LastReceiptCost> ; rr:objectMap [ rr:column "\"LastReceiptCost\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductVendor_MinOrderQty> ; rr:objectMap [ rr:column "\"MinOrderQty\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductVendor_MaxOrderQty> ; rr:objectMap [ rr:column "\"MaxOrderQty\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductVendor_OnOrderQty> ; rr:objectMap [ rr:column "\"OnOrderQty\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductVendor_hasUnitMeasure> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/UnitMeasure/{\"UnitMeasureCode\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_ProductVendor__datetime__LastReceiptDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ProductID\", \"BusinessEntityID\", replace(\"LastReceiptDate\", ' ', 'T') AS \"LastReceiptDate__iso\" FROM \"ProductVendor\" WHERE \"LastReceiptDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductVendor/{\"ProductID\"}/{\"BusinessEntityID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductVendor_LastReceiptDate> ; rr:objectMap [ rr:column "\"LastReceiptDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ProductVendor__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ProductID\", \"BusinessEntityID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"ProductVendor\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ProductVendor/{\"ProductID\"}/{\"BusinessEntityID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ProductVendor_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_PurchaseOrderDetail a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"PurchaseOrderDetail\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/PurchaseOrderDetail/{\"PurchaseOrderDetailID\"}" ; rr:class <http://example.org/ontology#PurchaseOrderDetail> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderDetail_hasPurchaseOrder> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/PurchaseOrderHeader/{\"PurchaseOrderID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderDetail_PurchaseOrderDetailID> ; rr:objectMap [ rr:column "\"PurchaseOrderDetailID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderDetail_OrderQty> ; rr:objectMap [ rr:column "\"OrderQty\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderDetail_hasProduct> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Product/{\"ProductID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderDetail_UnitPrice> ; rr:objectMap [ rr:column "\"UnitPrice\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderDetail_LineTotal> ; rr:objectMap [ rr:column "\"LineTotal\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderDetail_ReceivedQty> ; rr:objectMap [ rr:column "\"ReceivedQty\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderDetail_RejectedQty> ; rr:objectMap [ rr:column "\"RejectedQty\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderDetail_StockedQty> ; rr:objectMap [ rr:column "\"StockedQty\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_PurchaseOrderDetail__datetime__DueDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"PurchaseOrderDetailID\", replace(\"DueDate\", ' ', 'T') AS \"DueDate__iso\" FROM \"PurchaseOrderDetail\" WHERE \"DueDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/PurchaseOrderDetail/{\"PurchaseOrderDetailID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderDetail_DueDate> ; rr:objectMap [ rr:column "\"DueDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_PurchaseOrderDetail__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"PurchaseOrderDetailID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"PurchaseOrderDetail\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/PurchaseOrderDetail/{\"PurchaseOrderDetailID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderDetail_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_PurchaseOrderHeader a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"PurchaseOrderHeader\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/PurchaseOrderHeader/{\"PurchaseOrderID\"}" ; rr:class <http://example.org/ontology#PurchaseOrderHeader> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderHeader_PurchaseOrderID> ; rr:objectMap [ rr:column "\"PurchaseOrderID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderHeader_RevisionNumber> ; rr:objectMap [ rr:column "\"RevisionNumber\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderHeader_Status> ; rr:objectMap [ rr:column "\"Status\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderHeader_hasEmployee> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Employee/{\"EmployeeID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderHeader_hasVendor> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Vendor/{\"VendorID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderHeader_hasShipMethod> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/ShipMethod/{\"ShipMethodID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderHeader_SubTotal> ; rr:objectMap [ rr:column "\"SubTotal\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderHeader_TaxAmt> ; rr:objectMap [ rr:column "\"TaxAmt\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderHeader_Freight> ; rr:objectMap [ rr:column "\"Freight\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderHeader_TotalDue> ; rr:objectMap [ rr:column "\"TotalDue\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_PurchaseOrderHeader__datetime__OrderDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"PurchaseOrderID\", replace(\"OrderDate\", ' ', 'T') AS \"OrderDate__iso\" FROM \"PurchaseOrderHeader\" WHERE \"OrderDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/PurchaseOrderHeader/{\"PurchaseOrderID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderHeader_OrderDate> ; rr:objectMap [ rr:column "\"OrderDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_PurchaseOrderHeader__datetime__ShipDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"PurchaseOrderID\", replace(\"ShipDate\", ' ', 'T') AS \"ShipDate__iso\" FROM \"PurchaseOrderHeader\" WHERE \"ShipDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/PurchaseOrderHeader/{\"PurchaseOrderID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderHeader_ShipDate> ; rr:objectMap [ rr:column "\"ShipDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_PurchaseOrderHeader__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"PurchaseOrderID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"PurchaseOrderHeader\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/PurchaseOrderHeader/{\"PurchaseOrderID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#PurchaseOrderHeader_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_SalesOrderDetail a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"SalesOrderDetail\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesOrderDetail/{\"SalesOrderDetailID\"}" ; rr:class <http://example.org/ontology#SalesOrderDetail> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderDetail_hasSalesOrder> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/SalesOrderHeader/{\"SalesOrderID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderDetail_SalesOrderDetailID> ; rr:objectMap [ rr:column "\"SalesOrderDetailID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderDetail_CarrierTrackingNumber> ; rr:objectMap [ rr:column "\"CarrierTrackingNumber\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderDetail_OrderQty> ; rr:objectMap [ rr:column "\"OrderQty\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderDetail_ProductID> ; rr:objectMap [ rr:column "\"ProductID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderDetail_SpecialOfferID> ; rr:objectMap [ rr:column "\"SpecialOfferID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderDetail_UnitPrice> ; rr:objectMap [ rr:column "\"UnitPrice\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderDetail_UnitPriceDiscount> ; rr:objectMap [ rr:column "\"UnitPriceDiscount\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderDetail_LineTotal> ; rr:objectMap [ rr:column "\"LineTotal\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderDetail_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderDetail_hasSpecialOfferProduct> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/SpecialOfferProduct/{\"SpecialOfferID\"}/{\"ProductID\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_SalesOrderDetail__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"SalesOrderDetailID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"SalesOrderDetail\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesOrderDetail/{\"SalesOrderDetailID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderDetail_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_SalesOrderHeader a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"SalesOrderHeader\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesOrderHeader/{\"SalesOrderID\"}" ; rr:class <http://example.org/ontology#SalesOrderHeader> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_SalesOrderID> ; rr:objectMap [ rr:column "\"SalesOrderID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_RevisionNumber> ; rr:objectMap [ rr:column "\"RevisionNumber\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_Status> ; rr:objectMap [ rr:column "\"Status\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_OnlineOrderFlag> ; rr:objectMap [ rr:column "\"OnlineOrderFlag\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_SalesOrderNumber> ; rr:objectMap [ rr:column "\"SalesOrderNumber\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_PurchaseOrderNumber> ; rr:objectMap [ rr:column "\"PurchaseOrderNumber\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_AccountNumber> ; rr:objectMap [ rr:column "\"AccountNumber\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_hasCustomer> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Customer/{\"CustomerID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_hasSalesPerson> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/SalesPerson/{\"SalesPersonID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_hasTerritory> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/SalesTerritory/{\"TerritoryID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_hasBillToAddress> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Address/{\"BillToAddressID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_hasShipToAddress> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Address/{\"ShipToAddressID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_hasShipMethod> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Address/{\"ShipMethodID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_hasCreditCard> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/CreditCard/{\"CreditCardID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_CreditCardApprovalCode> ; rr:objectMap [ rr:column "\"CreditCardApprovalCode\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_hasCurrencyRate> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/CurrencyRate/{\"CurrencyRateID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_SubTotal> ; rr:objectMap [ rr:column "\"SubTotal\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_TaxAmt> ; rr:objectMap [ rr:column "\"TaxAmt\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_Freight> ; rr:objectMap [ rr:column "\"Freight\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_TotalDue> ; rr:objectMap [ rr:column "\"TotalDue\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_Comment> ; rr:objectMap [ rr:column "\"Comment\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_SalesOrderHeader__datetime__OrderDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"SalesOrderID\", replace(\"OrderDate\", ' ', 'T') AS \"OrderDate__iso\" FROM \"SalesOrderHeader\" WHERE \"OrderDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesOrderHeader/{\"SalesOrderID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_OrderDate> ; rr:objectMap [ rr:column "\"OrderDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_SalesOrderHeader__datetime__DueDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"SalesOrderID\", replace(\"DueDate\", ' ', 'T') AS \"DueDate__iso\" FROM \"SalesOrderHeader\" WHERE \"DueDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesOrderHeader/{\"SalesOrderID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_DueDate> ; rr:objectMap [ rr:column "\"DueDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_SalesOrderHeader__datetime__ShipDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"SalesOrderID\", replace(\"ShipDate\", ' ', 'T') AS \"ShipDate__iso\" FROM \"SalesOrderHeader\" WHERE \"ShipDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesOrderHeader/{\"SalesOrderID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_ShipDate> ; rr:objectMap [ rr:column "\"ShipDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_SalesOrderHeader__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"SalesOrderID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"SalesOrderHeader\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesOrderHeader/{\"SalesOrderID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_SalesOrderHeaderSalesReason a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"SalesOrderHeaderSalesReason\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesOrderHeaderSalesReason/{\"SalesOrderID\"}/{\"SalesReasonID\"}" ; rr:class <http://example.org/ontology#SalesOrderHeaderSalesReason> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeaderSalesReason_hasSalesOrder> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/SalesOrderHeader/{\"SalesOrderID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeaderSalesReason_hasSalesReason> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/SalesReason/{\"SalesReasonID\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_SalesOrderHeaderSalesReason__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"SalesOrderID\", \"SalesReasonID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"SalesOrderHeaderSalesReason\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesOrderHeaderSalesReason/{\"SalesOrderID\"}/{\"SalesReasonID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeaderSalesReason_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_SalesPerson a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"SalesPerson\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesPerson/{\"BusinessEntityID\"}" ; rr:class <http://example.org/ontology#SalesPerson> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesPerson_hasBusinessEntity> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Employee/{\"BusinessEntityID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesPerson_hasTerritory> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/SalesTerritory/{\"TerritoryID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesPerson_SalesQuota> ; rr:objectMap [ rr:column "\"SalesQuota\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesPerson_Bonus> ; rr:objectMap [ rr:column "\"Bonus\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesPerson_CommissionPct> ; rr:objectMap [ rr:column "\"CommissionPct\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesPerson_SalesYTD> ; rr:objectMap [ rr:column "\"SalesYTD\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesPerson_SalesLastYear> ; rr:objectMap [ rr:column "\"SalesLastYear\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesPerson_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_SalesPerson__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"BusinessEntityID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"SalesPerson\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesPerson/{\"BusinessEntityID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesPerson_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_SalesPersonQuotaHistory a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"SalesPersonQuotaHistory\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesPersonQuotaHistory/{\"BusinessEntityID\"}/{\"QuotaDate\"}" ; rr:class <http://example.org/ontology#SalesPersonQuotaHistory> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesPersonQuotaHistory_hasBusinessEntity> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/SalesPerson/{\"BusinessEntityID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesPersonQuotaHistory_QuotaDate> ; rr:objectMap [ rr:column "\"QuotaDate\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#date> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesPersonQuotaHistory_SalesQuota> ; rr:objectMap [ rr:column "\"SalesQuota\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesPersonQuotaHistory_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_SalesPersonQuotaHistory__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"BusinessEntityID\", \"QuotaDate\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"SalesPersonQuotaHistory\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesPersonQuotaHistory/{\"BusinessEntityID\"}/{\"QuotaDate\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesPersonQuotaHistory_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_SalesReason a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"SalesReason\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesReason/{\"SalesReasonID\"}" ; rr:class <http://example.org/ontology#SalesReason> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesReason_SalesReasonID> ; rr:objectMap [ rr:column "\"SalesReasonID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesReason_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesReason_ReasonType> ; rr:objectMap [ rr:column "\"ReasonType\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_SalesReason__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"SalesReasonID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"SalesReason\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesReason/{\"SalesReasonID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesReason_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_SalesTaxRate a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"SalesTaxRate\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesTaxRate/{\"SalesTaxRateID\"}" ; rr:class <http://example.org/ontology#SalesTaxRate> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTaxRate_SalesTaxRateID> ; rr:objectMap [ rr:column "\"SalesTaxRateID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTaxRate_hasStateProvince> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/StateProvince/{\"StateProvinceID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTaxRate_TaxType> ; rr:objectMap [ rr:column "\"TaxType\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTaxRate_TaxRate> ; rr:objectMap [ rr:column "\"TaxRate\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTaxRate_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTaxRate_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_SalesTaxRate__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"SalesTaxRateID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"SalesTaxRate\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesTaxRate/{\"SalesTaxRateID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTaxRate_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_SalesTerritory a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"SalesTerritory\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesTerritory/{\"TerritoryID\"}" ; rr:class <http://example.org/ontology#SalesTerritory> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTerritory_TerritoryID> ; rr:objectMap [ rr:column "\"TerritoryID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTerritory_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTerritory_hasCountryRegion> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/CountryRegion/{\"CountryRegionCode\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTerritory_Group> ; rr:objectMap [ rr:column "\"Group\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTerritory_SalesYTD> ; rr:objectMap [ rr:column "\"SalesYTD\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTerritory_SalesLastYear> ; rr:objectMap [ rr:column "\"SalesLastYear\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTerritory_CostYTD> ; rr:objectMap [ rr:column "\"CostYTD\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTerritory_CostLastYear> ; rr:objectMap [ rr:column "\"CostLastYear\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTerritory_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_SalesTerritory__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"TerritoryID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"SalesTerritory\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesTerritory/{\"TerritoryID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTerritory_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_SalesTerritoryHistory a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"SalesTerritoryHistory\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesTerritoryHistory/{\"BusinessEntityID\"}/{\"TerritoryID\"}/{\"StartDate\"}" ; rr:class <http://example.org/ontology#SalesTerritoryHistory> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTerritoryHistory_hasBusinessEntity> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/SalesPerson/{\"BusinessEntityID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTerritoryHistory_hasTerritory> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/SalesTerritory/{\"TerritoryID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTerritoryHistory_StartDate> ; rr:objectMap [ rr:column "\"StartDate\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#date> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTerritoryHistory_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_SalesTerritoryHistory__datetime__EndDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"BusinessEntityID\", \"TerritoryID\", \"StartDate\", replace(\"EndDate\", ' ', 'T') AS \"EndDate__iso\" FROM \"SalesTerritoryHistory\" WHERE \"EndDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesTerritoryHistory/{\"BusinessEntityID\"}/{\"TerritoryID\"}/{\"StartDate\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTerritoryHistory_EndDate> ; rr:objectMap [ rr:column "\"EndDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_SalesTerritoryHistory__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"BusinessEntityID\", \"TerritoryID\", \"StartDate\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"SalesTerritoryHistory\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesTerritoryHistory/{\"BusinessEntityID\"}/{\"TerritoryID\"}/{\"StartDate\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesTerritoryHistory_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ScrapReason a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"ScrapReason\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ScrapReason/{\"ScrapReasonID\"}" ; rr:class <http://example.org/ontology#ScrapReason> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScrapReason_ScrapReasonID> ; rr:objectMap [ rr:column "\"ScrapReasonID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScrapReason_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_ScrapReason__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ScrapReasonID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"ScrapReason\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ScrapReason/{\"ScrapReasonID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ScrapReason_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_Shift a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"Shift\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Shift/{\"ShiftID\"}" ; rr:class <http://example.org/ontology#Shift> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Shift_ShiftID> ; rr:objectMap [ rr:column "\"ShiftID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Shift_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Shift_StartTime> ; rr:objectMap [ rr:column "\"StartTime\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#time> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Shift_EndTime> ; rr:objectMap [ rr:column "\"EndTime\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#time> ] ] .
+
+map:TM_Shift__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ShiftID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"Shift\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Shift/{\"ShiftID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Shift_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ShipMethod a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"ShipMethod\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ShipMethod/{\"ShipMethodID\"}" ; rr:class <http://example.org/ontology#ShipMethod> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ShipMethod_ShipMethodID> ; rr:objectMap [ rr:column "\"ShipMethodID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ShipMethod_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ShipMethod_ShipBase> ; rr:objectMap [ rr:column "\"ShipBase\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ShipMethod_ShipRate> ; rr:objectMap [ rr:column "\"ShipRate\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ShipMethod_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_ShipMethod__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ShipMethodID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"ShipMethod\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ShipMethod/{\"ShipMethodID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ShipMethod_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ShoppingCartItem a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"ShoppingCartItem\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ShoppingCartItem/{\"ShoppingCartItemID\"}" ; rr:class <http://example.org/ontology#ShoppingCartItem> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ShoppingCartItem_ShoppingCartItemID> ; rr:objectMap [ rr:column "\"ShoppingCartItemID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ShoppingCartItem_ShoppingCartID> ; rr:objectMap [ rr:column "\"ShoppingCartID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ShoppingCartItem_Quantity> ; rr:objectMap [ rr:column "\"Quantity\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ShoppingCartItem_hasProduct> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Product/{\"ProductID\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_ShoppingCartItem__datetime__DateCreated a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ShoppingCartItemID\", replace(\"DateCreated\", ' ', 'T') AS \"DateCreated__iso\" FROM \"ShoppingCartItem\" WHERE \"DateCreated\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ShoppingCartItem/{\"ShoppingCartItemID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ShoppingCartItem_DateCreated> ; rr:objectMap [ rr:column "\"DateCreated__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_ShoppingCartItem__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"ShoppingCartItemID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"ShoppingCartItem\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/ShoppingCartItem/{\"ShoppingCartItemID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#ShoppingCartItem_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_SpecialOffer a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"SpecialOffer\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SpecialOffer/{\"SpecialOfferID\"}" ; rr:class <http://example.org/ontology#SpecialOffer> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SpecialOffer_SpecialOfferID> ; rr:objectMap [ rr:column "\"SpecialOfferID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SpecialOffer_Description> ; rr:objectMap [ rr:column "\"Description\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SpecialOffer_DiscountPct> ; rr:objectMap [ rr:column "\"DiscountPct\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SpecialOffer_Type> ; rr:objectMap [ rr:column "\"Type\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SpecialOffer_Category> ; rr:objectMap [ rr:column "\"Category\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SpecialOffer_MinQty> ; rr:objectMap [ rr:column "\"MinQty\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SpecialOffer_MaxQty> ; rr:objectMap [ rr:column "\"MaxQty\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SpecialOffer_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_SpecialOffer__datetime__StartDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"SpecialOfferID\", replace(\"StartDate\", ' ', 'T') AS \"StartDate__iso\" FROM \"SpecialOffer\" WHERE \"StartDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SpecialOffer/{\"SpecialOfferID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SpecialOffer_StartDate> ; rr:objectMap [ rr:column "\"StartDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_SpecialOffer__datetime__EndDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"SpecialOfferID\", replace(\"EndDate\", ' ', 'T') AS \"EndDate__iso\" FROM \"SpecialOffer\" WHERE \"EndDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SpecialOffer/{\"SpecialOfferID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SpecialOffer_EndDate> ; rr:objectMap [ rr:column "\"EndDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_SpecialOffer__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"SpecialOfferID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"SpecialOffer\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SpecialOffer/{\"SpecialOfferID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SpecialOffer_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_SpecialOfferProduct a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"SpecialOfferProduct\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SpecialOfferProduct/{\"SpecialOfferID\"}/{\"ProductID\"}" ; rr:class <http://example.org/ontology#SpecialOfferProduct> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SpecialOfferProduct_hasSpecialOffer> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/SpecialOffer/{\"SpecialOfferID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SpecialOfferProduct_hasProduct> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Product/{\"ProductID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SpecialOfferProduct_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_SpecialOfferProduct__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"SpecialOfferID\", \"ProductID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"SpecialOfferProduct\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SpecialOfferProduct/{\"SpecialOfferID\"}/{\"ProductID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SpecialOfferProduct_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_StateProvince a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"StateProvince\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/StateProvince/{\"StateProvinceID\"}" ; rr:class <http://example.org/ontology#StateProvince> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#StateProvince_StateProvinceID> ; rr:objectMap [ rr:column "\"StateProvinceID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#StateProvince_StateProvinceCode> ; rr:objectMap [ rr:column "\"StateProvinceCode\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#StateProvince_hasCountryRegion> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/CountryRegion/{\"CountryRegionCode\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#StateProvince_IsOnlyStateProvinceFlag> ; rr:objectMap [ rr:column "\"IsOnlyStateProvinceFlag\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#StateProvince_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#StateProvince_hasTerritory> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/SalesTerritory/{\"TerritoryID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#StateProvince_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_StateProvince__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"StateProvinceID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"StateProvince\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/StateProvince/{\"StateProvinceID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#StateProvince_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_Store a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"Store\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Store/{\"BusinessEntityID\"}" ; rr:class <http://example.org/ontology#Store> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Store_hasBusinessEntity> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/BusinessEntity/{\"BusinessEntityID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Store_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Store_hasSalesPerson> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/SalesPerson/{\"SalesPersonID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Store_Demographics> ; rr:objectMap [ rr:column "\"Demographics\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Store_rowguid> ; rr:objectMap [ rr:column "\"rowguid\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_Store__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"BusinessEntityID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"Store\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Store/{\"BusinessEntityID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Store_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_TransactionHistory a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"TransactionHistory\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/TransactionHistory/{\"TransactionID\"}" ; rr:class <http://example.org/ontology#TransactionHistory> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TransactionHistory_TransactionID> ; rr:objectMap [ rr:column "\"TransactionID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TransactionHistory_hasProduct> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Product/{\"ProductID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TransactionHistory_ReferenceOrderID> ; rr:objectMap [ rr:column "\"ReferenceOrderID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TransactionHistory_ReferenceOrderLineID> ; rr:objectMap [ rr:column "\"ReferenceOrderLineID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TransactionHistory_TransactionType> ; rr:objectMap [ rr:column "\"TransactionType\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TransactionHistory_Quantity> ; rr:objectMap [ rr:column "\"Quantity\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TransactionHistory_ActualCost> ; rr:objectMap [ rr:column "\"ActualCost\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_TransactionHistory__datetime__TransactionDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"TransactionID\", replace(\"TransactionDate\", ' ', 'T') AS \"TransactionDate__iso\" FROM \"TransactionHistory\" WHERE \"TransactionDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/TransactionHistory/{\"TransactionID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TransactionHistory_TransactionDate> ; rr:objectMap [ rr:column "\"TransactionDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_TransactionHistory__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"TransactionID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"TransactionHistory\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/TransactionHistory/{\"TransactionID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TransactionHistory_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_TransactionHistoryArchive a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"TransactionHistoryArchive\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/TransactionHistoryArchive/{\"TransactionID\"}" ; rr:class <http://example.org/ontology#TransactionHistoryArchive> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TransactionHistoryArchive_TransactionID> ; rr:objectMap [ rr:column "\"TransactionID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TransactionHistoryArchive_ProductID> ; rr:objectMap [ rr:column "\"ProductID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TransactionHistoryArchive_ReferenceOrderID> ; rr:objectMap [ rr:column "\"ReferenceOrderID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TransactionHistoryArchive_ReferenceOrderLineID> ; rr:objectMap [ rr:column "\"ReferenceOrderLineID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TransactionHistoryArchive_TransactionType> ; rr:objectMap [ rr:column "\"TransactionType\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TransactionHistoryArchive_Quantity> ; rr:objectMap [ rr:column "\"Quantity\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TransactionHistoryArchive_ActualCost> ; rr:objectMap [ rr:column "\"ActualCost\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_TransactionHistoryArchive__datetime__TransactionDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"TransactionID\", replace(\"TransactionDate\", ' ', 'T') AS \"TransactionDate__iso\" FROM \"TransactionHistoryArchive\" WHERE \"TransactionDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/TransactionHistoryArchive/{\"TransactionID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TransactionHistoryArchive_TransactionDate> ; rr:objectMap [ rr:column "\"TransactionDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_TransactionHistoryArchive__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"TransactionID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"TransactionHistoryArchive\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/TransactionHistoryArchive/{\"TransactionID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#TransactionHistoryArchive_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_UnitMeasure a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"UnitMeasure\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/UnitMeasure/{\"UnitMeasureCode\"}" ; rr:class <http://example.org/ontology#UnitMeasure> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#UnitMeasure_UnitMeasureCode> ; rr:objectMap [ rr:column "\"UnitMeasureCode\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#UnitMeasure_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_UnitMeasure__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"UnitMeasureCode\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"UnitMeasure\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/UnitMeasure/{\"UnitMeasureCode\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#UnitMeasure_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_Vendor a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"Vendor\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Vendor/{\"BusinessEntityID\"}" ; rr:class <http://example.org/ontology#Vendor> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Vendor_hasBusinessEntity> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/BusinessEntity/{\"BusinessEntityID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Vendor_AccountNumber> ; rr:objectMap [ rr:column "\"AccountNumber\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Vendor_Name> ; rr:objectMap [ rr:column "\"Name\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Vendor_CreditRating> ; rr:objectMap [ rr:column "\"CreditRating\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Vendor_PreferredVendorStatus> ; rr:objectMap [ rr:column "\"PreferredVendorStatus\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Vendor_ActiveFlag> ; rr:objectMap [ rr:column "\"ActiveFlag\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Vendor_PurchasingWebServiceURL> ; rr:objectMap [ rr:column "\"PurchasingWebServiceURL\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#string> ] ] .
+
+map:TM_Vendor__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"BusinessEntityID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"Vendor\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Vendor/{\"BusinessEntityID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Vendor_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_WorkOrder a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"WorkOrder\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/WorkOrder/{\"WorkOrderID\"}" ; rr:class <http://example.org/ontology#WorkOrder> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrder_WorkOrderID> ; rr:objectMap [ rr:column "\"WorkOrderID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrder_hasProduct> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Product/{\"ProductID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrder_OrderQty> ; rr:objectMap [ rr:column "\"OrderQty\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrder_StockedQty> ; rr:objectMap [ rr:column "\"StockedQty\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrder_ScrappedQty> ; rr:objectMap [ rr:column "\"ScrappedQty\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrder_hasScrapReason> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/ScrapReason/{\"ScrapReasonID\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_WorkOrder__datetime__StartDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"WorkOrderID\", replace(\"StartDate\", ' ', 'T') AS \"StartDate__iso\" FROM \"WorkOrder\" WHERE \"StartDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/WorkOrder/{\"WorkOrderID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrder_StartDate> ; rr:objectMap [ rr:column "\"StartDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_WorkOrder__datetime__EndDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"WorkOrderID\", replace(\"EndDate\", ' ', 'T') AS \"EndDate__iso\" FROM \"WorkOrder\" WHERE \"EndDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/WorkOrder/{\"WorkOrderID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrder_EndDate> ; rr:objectMap [ rr:column "\"EndDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_WorkOrder__datetime__DueDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"WorkOrderID\", replace(\"DueDate\", ' ', 'T') AS \"DueDate__iso\" FROM \"WorkOrder\" WHERE \"DueDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/WorkOrder/{\"WorkOrderID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrder_DueDate> ; rr:objectMap [ rr:column "\"DueDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_WorkOrder__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"WorkOrderID\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"WorkOrder\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/WorkOrder/{\"WorkOrderID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrder_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_WorkOrderRouting a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"WorkOrderRouting\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/WorkOrderRouting/{\"WorkOrderID\"}/{\"ProductID\"}/{\"OperationSequence\"}" ; rr:class <http://example.org/ontology#WorkOrderRouting> ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrderRouting_hasWorkOrder> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/WorkOrder/{\"WorkOrderID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrderRouting_ProductID> ; rr:objectMap [ rr:column "\"ProductID\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrderRouting_OperationSequence> ; rr:objectMap [ rr:column "\"OperationSequence\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#integer> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrderRouting_hasLocation> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Location/{\"LocationID\"}" ; rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrderRouting_ActualResourceHrs> ; rr:objectMap [ rr:column "\"ActualResourceHrs\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrderRouting_PlannedCost> ; rr:objectMap [ rr:column "\"PlannedCost\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrderRouting_ActualCost> ; rr:objectMap [ rr:column "\"ActualCost\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#double> ] ] .
+
+map:TM_WorkOrderRouting__datetime__ScheduledStartDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"WorkOrderID\", \"ProductID\", \"OperationSequence\", replace(\"ScheduledStartDate\", ' ', 'T') AS \"ScheduledStartDate__iso\" FROM \"WorkOrderRouting\" WHERE \"ScheduledStartDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/WorkOrderRouting/{\"WorkOrderID\"}/{\"ProductID\"}/{\"OperationSequence\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrderRouting_ScheduledStartDate> ; rr:objectMap [ rr:column "\"ScheduledStartDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_WorkOrderRouting__datetime__ScheduledEndDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"WorkOrderID\", \"ProductID\", \"OperationSequence\", replace(\"ScheduledEndDate\", ' ', 'T') AS \"ScheduledEndDate__iso\" FROM \"WorkOrderRouting\" WHERE \"ScheduledEndDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/WorkOrderRouting/{\"WorkOrderID\"}/{\"ProductID\"}/{\"OperationSequence\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrderRouting_ScheduledEndDate> ; rr:objectMap [ rr:column "\"ScheduledEndDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_WorkOrderRouting__datetime__ActualStartDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"WorkOrderID\", \"ProductID\", \"OperationSequence\", replace(\"ActualStartDate\", ' ', 'T') AS \"ActualStartDate__iso\" FROM \"WorkOrderRouting\" WHERE \"ActualStartDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/WorkOrderRouting/{\"WorkOrderID\"}/{\"ProductID\"}/{\"OperationSequence\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrderRouting_ActualStartDate> ; rr:objectMap [ rr:column "\"ActualStartDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_WorkOrderRouting__datetime__ActualEndDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"WorkOrderID\", \"ProductID\", \"OperationSequence\", replace(\"ActualEndDate\", ' ', 'T') AS \"ActualEndDate__iso\" FROM \"WorkOrderRouting\" WHERE \"ActualEndDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/WorkOrderRouting/{\"WorkOrderID\"}/{\"ProductID\"}/{\"OperationSequence\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrderRouting_ActualEndDate> ; rr:objectMap [ rr:column "\"ActualEndDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_WorkOrderRouting__datetime__ModifiedDate a rr:TriplesMap ;
+    rr:logicalTable [ rr:sqlQuery "SELECT \"WorkOrderID\", \"ProductID\", \"OperationSequence\", replace(\"ModifiedDate\", ' ', 'T') AS \"ModifiedDate__iso\" FROM \"WorkOrderRouting\" WHERE \"ModifiedDate\" IS NOT NULL" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/WorkOrderRouting/{\"WorkOrderID\"}/{\"ProductID\"}/{\"OperationSequence\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#WorkOrderRouting_ModifiedDate> ; rr:objectMap [ rr:column "\"ModifiedDate__iso\"" ; rr:datatype <http://www.w3.org/2001/XMLSchema#dateTime> ] ] .
+
+map:TM_CountryRegionCurrency__link__CountryRegion_usesCurrency a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"CountryRegionCurrency\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/CountryRegion/{\"CountryRegionCode\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#CountryRegion_usesCurrency> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Currency/{\"CurrencyCode\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_PersonCreditCard__link__Person_holdsCreditCard a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"PersonCreditCard\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Person/{\"BusinessEntityID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Person_holdsCreditCard> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/CreditCard/{\"CreditCardID\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_ProductDocument__link__Product_hasDocument a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"ProductDocument\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/Product/{\"ProductID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#Product_hasDocument> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/Document/{\"DocumentNode\"}" ; rr:termType rr:IRI ] ] .
+
+map:TM_SalesOrderHeaderSalesReason__link__SalesOrderHeader_hasSalesReason a rr:TriplesMap ;
+    rr:logicalTable [ rr:tableName "\"SalesOrderHeaderSalesReason\"" ] ;
+    rr:subjectMap [ rr:template "http://example.org/works_cycles/resource/SalesOrderHeader/{\"SalesOrderID\"}" ] ;
+    rr:predicateObjectMap [ rr:predicate <http://example.org/ontology#SalesOrderHeader_hasSalesReason> ; rr:objectMap [ rr:template "http://example.org/works_cycles/resource/SalesReason/{\"SalesReasonID\"}" ; rr:termType rr:IRI ] ] .
