@@ -4,6 +4,7 @@
 import os
 import re
 import sqlite3
+import warnings
 from pathlib import Path
 
 import oracledb
@@ -11,31 +12,53 @@ from dotenv import load_dotenv
 
 from ontology_ver2.connector.utils import format_result, require_env
 
-ROOT = Path(__file__).resolve().parents[3]   # 프로젝트 루트 (src/ontology_ver2/connector/oracle.py 기준)
+ROOT = Path(__file__).resolve().parents[3]
 DATA_DIR = ROOT / "data"
-load_dotenv(ROOT / ".env")   # 이 모듈을 누가 먼저 import 하든 ORACLE_* 가 채워져 있게
-
-ORACLE_HOST = require_env("ORACLE_HOST")
-ORACLE_PORT = int(require_env("ORACLE_PORT"))
-ORACLE_USER = require_env("ORACLE_USER")
-ORACLE_PASSWORD = require_env("ORACLE_PASSWORD")
-ORACLE_SERVICE = require_env("ORACLE_SERVICE")
 
 
-def connect(service_name: str | None = None):
-    dsn = oracledb.makedsn(ORACLE_HOST, ORACLE_PORT, service_name=service_name or ORACLE_SERVICE)
-    con = oracledb.connect(user=ORACLE_USER, password=ORACLE_PASSWORD, dsn=dsn)
-    with con.cursor() as cur:
-        cur.execute("SET TRANSACTION READ ONLY")
+def connection_settings(service_name=None, *, write=False):
+    load_dotenv(ROOT / ".env")
+    prefix = "ORACLE_RDF_" if write and (os.getenv("ORACLE_RDF_USER") or os.getenv("ORACLE_RDF_PASSWORD")) else "ORACLE_"
+    return {
+        "host": require_env("ORACLE_HOST"),
+        "port": int(require_env("ORACLE_PORT")),
+        "user": require_env(prefix + "USER"),
+        "password": require_env(prefix + "PASSWORD"),
+        "service_name": service_name or require_env("ORACLE_SERVICE"),
+    }
+
+
+def connect(service_name: str | None = None, *, write=False, timeout_sec=120):
+    settings = connection_settings(service_name, write=write)
+    dsn = oracledb.makedsn(settings["host"], settings["port"], service_name=settings["service_name"])
+    con = oracledb.connect(user=settings["user"], password=settings["password"], dsn=dsn)
+    try:
+        con.call_timeout = timeout_sec * 1000
+        if not write:
+            # All schema queries share this transaction until the connection closes.
+            with con.cursor() as cur:
+                cur.execute("SET TRANSACTION READ ONLY")
+    except Exception:
+        con.close()
+        raise
     return con
+
+
+def quote_identifier(name):
+    return '"' + name.replace('"', '""') + '"'
+
+
+def qualified_table(name, table):
+    actual = table.get("oracle_name", name)
+    owner = table.get("oracle_owner")
+    return ".".join(quote_identifier(part) for part in (owner, actual) if part is not None)
 
 
 def run_sql(query: str, *, service_name: str | None = None, max_rows: int = 50, timeout_sec: int = 120) -> str:
     try:
-        con = connect(service_name)
+        con = connect(service_name, timeout_sec=timeout_sec)
         try:
             with con.cursor() as cur:
-                cur.callTimeout = timeout_sec * 1000  # ms 단위
                 cur.execute(query)
                 if cur.description is None:
                     return "ERROR: 결과 행이 없는 문장입니다. SELECT 문만 사용하세요."
@@ -48,14 +71,6 @@ def run_sql(query: str, *, service_name: str | None = None, max_rows: int = 50, 
         return f"ERROR: {e}"
 
 
-# ======================================================================================
-# 스키마 읽기: Oracle 데이터 딕셔너리 -> RIGOR 스키마 dict
-#
-# RIGOR(gen ontology/app.py, r2rml.py)는 이 build_schema() 를 직접 불러써서 매번 Oracle 에서 스키마를 읽는다.
-# 파일로 캐싱하지 않는다. system 처럼 여러 DB 가 한 계정에 섞여 있을 수 있어, Oracle 의 모든 테이블이 아니라
-# <DB>.sqlite (sqlite_to_oracle.py 가 옮긴 원본)에 있는 테이블 이름만 골라서 읽는다.
-# ======================================================================================
-
 TEXT_TYPES = {"TEXT", "VARCHAR", "CHAR"}
 DATE_RULES = [  # (RIGOR type, value pattern); first rule whose pattern matches every value wins
     ("TIMESTAMP", r"^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]+)?$"),
@@ -66,22 +81,13 @@ ORA_TO_RIGOR = {
     "CLOB": "TEXT", "NCLOB": "TEXT",
     "FLOAT": "FLOAT", "BINARY_FLOAT": "FLOAT", "BINARY_DOUBLE": "DOUBLE",
     "BLOB": "BLOB", "RAW": "BLOB", "LONG RAW": "BLOB", "BFILE": "BLOB",
-    "DATE": "DATE", "TIMESTAMP": "TIMESTAMP",
+    "DATE": "ORACLE_DATE", "TIMESTAMP": "TIMESTAMP",
+    "TIMESTAMP WITH TIME ZONE": "TIMESTAMP WITH TIME ZONE",
+    "TIMESTAMP WITH LOCAL TIME ZONE": "TIMESTAMP WITH LOCAL TIME ZONE",
+    "INTERVAL YEAR TO MONTH": "TEXT",
+    "INTERVAL DAY TO SECOND": "TEXT",
+    "LONG": "TEXT", "XMLTYPE": "TEXT", "ROWID": "VARCHAR", "UROWID": "VARCHAR",
 }
-
-
-def resolve_sqlite(dbname: str, given: str | None) -> Path:
-    if given:
-        p = Path(given)
-        if not p.is_file():
-            raise SystemExit(f"--sqlite로 준 파일이 없습니다: {p}")
-        return p
-    for cand in (DATA_DIR / dbname / f"{dbname}.sqlite", DATA_DIR / "sqlite to translate" / f"{dbname}.sqlite",
-                 DATA_DIR / f"{dbname}.sqlite"):
-        if cand.is_file():
-            return cand
-    raise SystemExit(f"{dbname}.sqlite 를 찾지 못했습니다 (--sqlite로 경로를 직접 주세요). 찾아본 위치: "
-                     f"{DATA_DIR / dbname / (dbname + '.sqlite')}, {DATA_DIR / 'sqlite to translate' / (dbname + '.sqlite')}")
 
 
 def sqlite_table_names(path: Path) -> list[str]:
@@ -93,66 +99,63 @@ def sqlite_table_names(path: Path) -> list[str]:
         con.close()
 
 
-def resolve_table_map(cur, names: list[str]) -> dict:
-    """SQLite 테이블 이름 -> Oracle에 실제로 있는 이름 (원래 대소문자 그대로, 안 되면 대문자로 옮겼다고 보고 재시도)."""
-    existing = {r[0] for r in cur.execute("SELECT table_name FROM user_tables")}
-    tmap = {}
-    missing = []
-    for n in names:
-        if n in existing:
-            tmap[n] = n
-        elif n.upper() in existing:
-            tmap[n] = n.upper()
-        else:
-            missing.append(n)
-    if missing:
-        raise SystemExit(f"Oracle에 없는 테이블이 있습니다 (sqlite_to_oracle.py로 먼저 옮겨야 함): {missing}")
-    return tmap
+def resolve_table_map(cur, owner, names):
+    existing = {r[0] for r in cur.execute(
+        "SELECT table_name FROM all_tables WHERE owner = :owner AND nested = 'NO'", owner=owner
+    ) if not re.search(r"#(?:RDF|SEM)_", r[0], re.IGNORECASE)}
+    if names is None:
+        return {name: name for name in sorted(existing)}
+    mapping = {}
+    for name in names:
+        actual = name if name in existing else name.upper()
+        if actual not in existing:
+            raise ValueError(f"Oracle 테이블을 찾을 수 없습니다: {owner}.{name}")
+        mapping[name] = actual
+    if len(set(mapping.values())) != len(mapping):
+        raise ValueError("둘 이상의 테이블 이름이 같은 Oracle 테이블을 가리킵니다.")
+    return mapping
 
 
-def cols_of(cur, cnames: list) -> dict:
-    if not cnames:
-        return {}
-    cnames = sorted(set(cnames))
-    placeholders = ", ".join(f":{i + 1}" for i in range(len(cnames)))
-    rows = cur.execute(
-        f"SELECT constraint_name, column_name FROM user_cons_columns "
-        f"WHERE constraint_name IN ({placeholders}) ORDER BY constraint_name, position", cnames).fetchall()
-    out = {}
-    for cname, col in rows:
-        out.setdefault(cname, []).append(col)
-    return out
-
-
-def extract(cur, tmap: dict) -> dict:
-    oranames = list(tmap.values())
-    placeholders = ", ".join(f":{i + 1}" for i in range(len(oranames)))
-    schema = {}
+def extract(cur, tmap: dict, owner: str) -> dict:
+    schema = {
+        name: {"columns": {}, "foreign_keys": [], "oracle_owner": owner, "oracle_name": actual}
+        for name, actual in tmap.items()
+    }
     oname_to_sname = {v: k for k, v in tmap.items()}
-
     rows = cur.execute(
-        f"SELECT table_name, column_name, data_type, data_precision, data_scale, nullable, column_id "
-        f"FROM user_tab_columns WHERE table_name IN ({placeholders}) ORDER BY table_name, column_id", oranames).fetchall()
+        "SELECT table_name, column_name, data_type, data_precision, data_scale, nullable, column_id "
+        "FROM all_tab_columns WHERE owner = :owner ORDER BY table_name, column_id", owner=owner
+    ).fetchall()
     for otab, col, dtype, prec, scale, nullable, _cid in rows:
+        if otab not in oname_to_sname:
+            continue
         table = oname_to_sname[otab]
-        base = re.sub(r"\(.*\)", "", dtype).strip().upper()
+        base = re.sub(r"\(\d+\)", "", dtype).strip().upper()
         if base == "NUMBER":
             rigor_type = "DECIMAL" if (scale is not None and scale > 0) else "INTEGER"
         else:
             rigor_type = ORA_TO_RIGOR.get(base, base)
-        schema.setdefault(table, {"columns": {}, "foreign_keys": []})["columns"][col] = {
-            "type": rigor_type, "raw_type": dtype.upper(),
-            "nullable": nullable == "Y", "primary_key": False, "unique": False, "default": None}
+        schema[table]["columns"][col] = {
+            "type": rigor_type, "raw_type": dtype.upper(), "oracle_type": base,
+            "data_scale": scale, "nullable": nullable == "Y", "primary_key": False,
+            "unique": False, "default": None,
+        }
 
-    cons = cur.execute(
-        f"SELECT table_name, constraint_type, constraint_name, r_constraint_name, delete_rule, validated "
-        f"FROM user_constraints WHERE table_name IN ({placeholders}) AND constraint_type IN ('P','U','R')",
-        oranames).fetchall()
-    cnames = [r[2] for r in cons] + [r[3] for r in cons if r[3]]
-    cc = cols_of(cur, cnames)
-    cons_table = {r[2]: r[0] for r in cons}  # constraint_name -> owning Oracle table_name (부모 PK/UNIQUE도 전부 이 안에 있음)
+    cons = [row for row in cur.execute(
+        "SELECT table_name, constraint_type, constraint_name, r_owner, r_constraint_name, delete_rule, validated "
+        "FROM all_constraints WHERE owner = :owner AND constraint_type IN ('P','U','R') AND status = 'ENABLED'",
+        owner=owner,
+    ) if row[0] in oname_to_sname]
+    cons_table = {row[2]: row[0] for row in cons}
+    cc = {}
+    for name, column in cur.execute(
+        "SELECT constraint_name, column_name FROM all_cons_columns WHERE owner = :owner "
+        "ORDER BY constraint_name, position", owner=owner,
+    ):
+        if name in cons_table:
+            cc.setdefault(name, []).append(column)
 
-    for otab, kind, cname, r_cname, delete_rule, validated in cons:
+    for otab, kind, cname, r_owner, r_cname, delete_rule, validated in cons:
         table = oname_to_sname[otab]
         cols = cc.get(cname, [])
         if kind in ("P", "U"):
@@ -162,16 +165,20 @@ def extract(cur, tmap: dict) -> dict:
                 if kind == "P":
                     schema[table]["columns"][c]["nullable"] = False
         else:  # FK
-            if r_cname not in cons_table:
-                raise SystemExit(f"{table}: FK {cname}이 이 DB 밖의 테이블을 참조합니다 (sqlite_to_oracle.py로 "
-                                 "옮긴 테이블만 지원). --sqlite로 정확한 원본을 지정했는지 확인하세요.")
+            if r_owner != owner or r_cname not in cons_table:
+                warnings.warn(f"{owner}.{table}: 선택 범위 밖의 FK {cname} ({r_owner}.{r_cname})", stacklevel=2)
+                continue
             ref_otab = cons_table[r_cname]
             ref_table = oname_to_sname[ref_otab]
             ref_cols = cc.get(r_cname, [])
+            if not cols or len(cols) != len(ref_cols):
+                warnings.warn(f"{owner}.{table}: FK {cname}의 컬럼 정보를 확인할 수 없습니다.", stacklevel=2)
+                continue
             if len(cols) != 1:
                 # [CHANGED composite FK] app.py/r2rml.py 가 "composite_foreign_keys" 를 읽어 객체 속성 하나로 매핑한다.
                 schema[table].setdefault("composite_foreign_keys", []).append(
-                    {"columns": cols, "references_table": ref_table, "references_columns": ref_cols})
+                    {"columns": cols, "references_table": ref_table, "references_columns": ref_cols,
+                     "not_valid": validated != "VALIDATED"})
                 continue
             fk = {"column": cols[0], "references_table": ref_table, "references_column": ref_cols[0],
                   "on_update": "NO ACTION", "on_delete": delete_rule or "NO ACTION"}  # Oracle은 FK에 ON UPDATE가 없음
@@ -181,40 +188,111 @@ def extract(cur, tmap: dict) -> dict:
     return schema
 
 
-def infer_date_types(cur, schema: dict) -> list:
-    """값으로 날짜 타입 추론: sqlite_to_oracle.py 가 날짜/시각 컬럼을 텍스트(VARCHAR2)로 그대로 옮겨서, Oracle
-    타입만 보면 전부 VARCHAR -> xsd:string 이 된다. PK/FK 가 아닌 TEXT 계열 컬럼 중 NULL 이 아닌 값이 전부 한
-    패턴에 맞으면 TIMESTAMP/DATE 로 바꾸고 "type_inferred" 를 남긴다."""
-    done = []
-    for t, tb in schema.items():
-        fk_cols = {fk["column"] for fk in tb["foreign_keys"]}
-        for c, col in tb["columns"].items():
-            if col["type"] not in TEXT_TYPES or col["primary_key"] or c in fk_cols:
-                continue
-            for new, pattern in DATE_RULES:
-                # COUNT(lob_column)은 Oracle이 막아놔서(ORA-22849) SUM(CASE...)로 센다
+def foreign_key_columns(table):
+    for fk in table["foreign_keys"]:
+        yield fk["column"], fk["references_table"], fk["references_column"]
+    for fk in table.get("composite_foreign_keys", []):
+        for child, parent in zip(fk["columns"], fk["references_columns"]):
+            yield child, fk["references_table"], parent
+
+
+def infer_number_types(cur, schema):
+    targets = {}
+    for name, table in schema.items():
+        for child, parent, target in foreign_key_columns(table):
+            targets.setdefault((name, child), set()).add((parent, target))
+
+    pending = set()
+    for name, table in schema.items():
+        for column, meta in table["columns"].items():
+            if meta["oracle_type"] == "NUMBER" and meta["data_scale"] is None:
+                sql_column = quote_identifier(column)
                 cur.execute(
-                    f'SELECT SUM(CASE WHEN "{c}" IS NOT NULL AND NOT REGEXP_LIKE("{c}", :1) THEN 1 ELSE 0 END), '
-                    f'SUM(CASE WHEN "{c}" IS NOT NULL THEN 1 ELSE 0 END) FROM "{t}"', [pattern])
-                bad, n = cur.fetchone()
-                bad, n = bad or 0, n or 0
-                if n and not bad:
-                    col["type"], col["type_inferred"] = new, f"{n} values"
-                    done.append(f"{t}.{c}: {col['raw_type']} -> {new} ({n} values)")
+                    f"SELECT 1 FROM {qualified_table(name, table)} "
+                    f"WHERE {sql_column} <> TRUNC({sql_column}) AND ROWNUM = 1"
+                )
+                if cur.fetchone():
+                    meta["type"] = "DECIMAL"
+                else:
+                    pending.add((name, column))
+
+    for name, column in sorted(pending):
+        seen = {(name, column)}
+        parents = set(targets.get((name, column), ()))
+        types = set()
+        while parents:
+            parent = parents.pop()
+            if parent in seen:
+                continue
+            seen.add(parent)
+            meta = schema[parent[0]]["columns"][parent[1]]
+            if parent in pending and targets.get(parent):
+                parents.update(targets[parent] - seen)
+            else:
+                types.add(meta["type"])
+        if types == {"DECIMAL"}:
+            schema[name]["columns"][column]["type"] = "DECIMAL"
+
+    for (name, column), parents in sorted(targets.items()):
+        column_meta = schema[name]["columns"][column]
+        if column_meta["oracle_type"] != "NUMBER":
+            continue
+        for parent, target in sorted(parents):
+            ref_meta = schema[parent]["columns"][target]
+            if column_meta["type"] != ref_meta["type"]:
+                warnings.warn(
+                    f"{name}.{column} ({column_meta['type']})와 참조 키 "
+                    f"{parent}.{target} ({ref_meta['type']})의 타입이 다릅니다.", stacklevel=2,
+                )
+
+
+def infer_date_types(cur, schema):
+    """Infer text date types from non-NULL values, excluding all FK members and primary keys."""
+    for name, table in schema.items():
+        fk_cols = {column for column, _, _ in foreign_key_columns(table)}
+        for column, meta in table["columns"].items():
+            if (meta["type"] not in TEXT_TYPES or meta["oracle_type"] in {"LONG", "XMLTYPE"}
+                    or meta["primary_key"] or column in fk_cols):
+                continue
+            sql_column = quote_identifier(column)
+            source = qualified_table(name, table)
+            cur.execute(f"SELECT 1 FROM {source} WHERE {sql_column} IS NOT NULL AND ROWNUM = 1")
+            if cur.fetchone() is None:
+                continue
+            for new_type, pattern in DATE_RULES:
+                cur.execute(
+                    f"SELECT 1 FROM {source} WHERE {sql_column} IS NOT NULL "
+                    f"AND NOT REGEXP_LIKE({sql_column}, :pattern) AND ROWNUM = 1",
+                    pattern=pattern,
+                )
+                if cur.fetchone() is None:
+                    meta["type"] = new_type
+                    meta["type_inferred"] = True
                     break
-    return done
 
 
-def build_schema(dbname: str, service: str | None = None, sqlite_path: str | None = None) -> dict:
-    """Oracle 에 붙어 RIGOR 스키마 dict 를 만들어 돌려준다 (파일을 쓰지 않음). app.py/r2rml.py/check_ontology.py 가 쓴다."""
-    sqlite_file = resolve_sqlite(dbname, sqlite_path)
-    names = sqlite_table_names(sqlite_file)
-    con = connect(service_name=service)
+def build_schema(dbname: str, service: str | None = None, sqlite_path: str | None = None,
+                 *, owner: str | None = None, tables=None, timeout_sec: int = 120) -> dict:
+    """Read live Oracle metadata. An explicit SQLite file can supply the table selection."""
+    names = list(tables) if tables else None
+    if sqlite_path:
+        sqlite_file = Path(sqlite_path).resolve()
+        if not sqlite_file.is_file():
+            raise FileNotFoundError(f"SQLite 파일이 없습니다: {sqlite_file}")
+        if names is None:
+            names = sqlite_table_names(sqlite_file)
+    con = connect(service_name=service, timeout_sec=timeout_sec)
     try:
-        cur = con.cursor()
-        tmap = resolve_table_map(cur, names)
-        schema = extract(cur, tmap)
-        infer_date_types(cur, schema)
+        with con.cursor() as cur:
+            if owner is None:
+                cur.execute("SELECT SYS_CONTEXT('USERENV', 'CURRENT_SCHEMA') FROM dual")
+                owner = cur.fetchone()[0]
+            tmap = resolve_table_map(cur, owner, names)
+            if not tmap:
+                raise ValueError(f"{dbname}: {owner} 스키마에 선택할 Oracle 테이블이 없습니다.")
+            schema = extract(cur, tmap, owner)
+            infer_number_types(cur, schema)
+            infer_date_types(cur, schema)
     finally:
         con.close()
     return schema

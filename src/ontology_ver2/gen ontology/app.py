@@ -30,7 +30,6 @@ import json
 import re
 import sys  # [CHANGED] used by the new main() entry point
 import time
-import warnings
 from collections import defaultdict, deque
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -48,7 +47,6 @@ try:   # [CHANGED] import errors are reported when the model is first used, with
 except ImportError:
     SentenceTransformer = None
 
-warnings.filterwarnings("ignore")
 
 # =========================================================
 # CONFIGURATION
@@ -84,7 +82,7 @@ SQL_TO_XSD = {
     "INT": XSD.integer,
     "SMALLINT": XSD.integer,
     "BIGINT": XSD.integer,
-    "TINYINT": XSD.boolean,
+    "TINYINT": XSD.integer,
     "BOOLEAN": XSD.boolean,
     "BOOL": XSD.boolean,
     "FLOAT": XSD.float,
@@ -98,6 +96,9 @@ SQL_TO_XSD = {
     "TIMESTAMP": XSD.dateTime,
     "DATETIME": XSD.dateTime,
     "DATE": XSD.date,
+    "ORACLE_DATE": XSD.dateTime,
+    "TIMESTAMP WITH TIME ZONE": XSD.dateTime,
+    "TIMESTAMP WITH LOCAL TIME ZONE": XSD.dateTime,
     "TIME": XSD.time,
     "BLOB": XSD.base64Binary,
 }
@@ -207,18 +208,6 @@ def get_xsd_type(sql_type: Any) -> URIRef:
     return SQL_TO_XSD.get(sql_type_base(sql_type), XSD.string)
 
 
-def fix_date_type(col_name: str, xsd_type: URIRef) -> URIRef:
-    lower = col_name.lower()
-    if xsd_type in {XSD.float, XSD.double, XSD.decimal, XSD.string}:
-        if any(tok in lower for tok in ["datetime", "timestamp", "created_at", "updated_at"]):
-            return XSD.dateTime
-        if "date" in lower:
-            return XSD.date
-        if lower.endswith("time") or "_time" in lower:
-            return XSD.time
-    return xsd_type
-
-
 def xsd_prefixed(x: URIRef) -> str:
     for name, u in XSD_NAME_TO_URI.items():
         if u == x:
@@ -238,7 +227,7 @@ def parse_bool(value: Any) -> Optional[bool]:
 
 def normalize_column(col_name: str, col_value: Any) -> Column:
     meta = col_value if isinstance(col_value, dict) else {}
-    xsd = fix_date_type(col_name, get_xsd_type(col_value))
+    xsd = get_xsd_type(col_value)
     primary = bool(meta.get("primary_key") or meta.get("pk") or meta.get("is_primary_key"))
     unique = bool(meta.get("unique") or meta.get("is_unique"))
     nullable = parse_bool(meta.get("nullable"))
@@ -2067,15 +2056,10 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
 
     print(f"\nReading schema for '{db}' from Oracle...")
     from ontology_ver2.connector.oracle import build_schema as oracle_build_schema
-    raw = oracle_build_schema(db, service=cfg.get("oracle_service"))
-
-    if cfg.get("tables"):   # optional FK-closed subset of tables
-        sub = {t: raw[t] for t in cfg["tables"]}
-        missing = {fk["references_table"] for t in sub.values()
-                   for fk in t.get("foreign_keys", []) + t.get("composite_foreign_keys", [])} - set(sub)   # [CHANGED composite FK]
-        if missing:
-            sys.exit(f"'tables' is not FK-closed, add: {sorted(missing)}")
-        raw = sub
+    raw = oracle_build_schema(
+        db, service=cfg.get("oracle_service"), owner=cfg.get("oracle_owner"),
+        tables=cfg.get("tables"), sqlite_path=cfg.get("sqlite"),
+    )
     schema = schema_from_raw(raw)
 
     global MAX_JUDGE_RETRIES, EFFORT
@@ -2091,6 +2075,9 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
             schema=schema, docs_path=docs_path, ontology_path=str(onto_path),
             core_owl_path=out / "no_seed.owl", output_path=owl_out,
             direct_mappings_dir=out / "direct_mappings", model=model, use_llm=True)
+    except Exception:
+        shutil.rmtree(out, ignore_errors=True)
+        raise
     finally:
         shutil.rmtree(empty, ignore_errors=True)
 
@@ -2098,16 +2085,19 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
         import r2rml   # after RIGOR finished, so the OWL is kept even if this step fails
         r2rml.generate(db, owl_out, ttl_out, schema, raw)
         if r2rml_mode == "all":
-            r2rml.validate(owl_out, ttl_out, out / "data.nt", raw, cfg.get("db_url") or r2rml.default_db_url(db))
+            r2rml.validate(
+                owl_out, ttl_out, out / "data.nt", raw,
+                cfg.get("db_url") or r2rml.default_db_url(cfg.get("oracle_service")),
+                validation_report=ttl_out.with_suffix(".validation.json"),
+            )
     finally:
-        (ttl_out.with_suffix(".report.json")).unlink(missing_ok=True)   # r2rml.generate also writes a report json; not kept
         shutil.rmtree(out, ignore_errors=True)
     print(f"\nOWL -> {owl_out}\nR2RML -> {ttl_out}")
 
     if cfg.get("check"):   # [CHANGED] optional: check_ontology.py 를 바로 이어서 돌린다
         print(f"\nChecking OWL/R2RML coverage for '{db}'...")
         import check_ontology
-        problems = check_ontology.main(db, owl_out, ttl_out)
+        problems = check_ontology.main(db, owl_out, ttl_out, raw=raw)
         print(f"\ncheck_ontology: {len(problems)}건 문제" if problems else "\ncheck_ontology: 문제 없음")
 
     # [CHANGED] last step: load the OWL (real triples) and the R2RML (RDF view) into Oracle's RDF graph.

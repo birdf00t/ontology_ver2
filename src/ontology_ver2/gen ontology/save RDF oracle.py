@@ -11,9 +11,8 @@ app.py 가 파이프라인 마지막(OWL·R2RML 생성 → check_ontology 점검
   3. <db>.r2rml 을 가상 그래프(RDF View)로 등록  - SEM_APIS.CREATE_RDFVIEW_GRAPH
      그래프 이름: <db>_graph (원본 테이블을 그대로 SPARQL 로 조회 - 데이터 복제 없음, 테이블이 바뀌면 바로 반영)
 
-다시 실행하면: 두 그래프가 이미 있으면 지우고 새로 적재한다 (OWL 의 blank node 는 파싱할 때마다 새 이름이라, 이어서
-INSERT 하면 같은 구조가 중복된다). 3단계가 실패하면 반쯤 만들어진 가상 그래프를 지운다 (남겨 두면 다음 실행에서
-"이미 있음" 으로 보여 조회만 깨진다).
+다시 실행할 때는 임시 그래프를 적재하고 검증한 뒤 이름을 교체한다.
+RDF View 이름 교환은 임시 뷰끼리 먼저 확인하며, 실패 시 기존 그래프를 보존한다.
 
 주의:
   - connector.oracle.connect() 는 읽기 전용이라 여기서는 쓰지 않고, 같은 .env 의 ORACLE_* 로 쓰기 가능한 커넥션을 연다.
@@ -26,24 +25,19 @@ INSERT 하면 같은 구조가 중복된다). 3단계가 실패하면 반쯤 만
 """
 import argparse
 import sys
+import warnings
 from pathlib import Path
+from uuid import uuid4
 
 import oracledb
-from rdflib import BNode, Graph, Literal, URIRef
+from rdflib import BNode, Literal, URIRef
 
-from ontology_ver2.connector.oracle import (
-    ORACLE_HOST, ORACLE_PASSWORD, ORACLE_PORT, ORACLE_SERVICE, ORACLE_USER,
-)
+from ontology_ver2.connector.oracle import connect, connection_settings, quote_identifier
+from ontology_ver2.rdf import load_graph
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_NETWORK = "RDFNET"
 DEFAULT_TABLESPACE = "USERS"
-
-
-def connect_rw(service: str | None = None):
-    """connector.oracle.connect() 는 읽기 전용이라, 같은 자격증명으로 쓰기 가능한 커넥션을 새로 연다."""
-    dsn = oracledb.makedsn(ORACLE_HOST, ORACLE_PORT, service_name=service or ORACLE_SERVICE)
-    return oracledb.connect(user=ORACLE_USER, password=ORACLE_PASSWORD, dsn=dsn)
 
 
 def term_to_text(term) -> str:
@@ -78,20 +72,30 @@ def graph_exists(cur, owner: str, net: str, graph: str) -> bool:
     return cur.fetchone()[0] > 0
 
 
-def is_rdfview(cur, owner: str, net: str, graph: str) -> bool:
-    """가상 그래프(RDF View)는 <NET>#SEMM_<GRAPH> 뷰가 따로 있다."""
-    cur.execute("SELECT COUNT(*) FROM all_views WHERE owner = :o AND view_name = :v",
-                o=owner, v=f"{net}#SEMM_{graph.upper()}")
-    return cur.fetchone()[0] > 0
-
-
-def drop_graph(cur, owner: str, net: str, graph: str) -> None:
-    proc = "DROP_RDFVIEW_GRAPH" if is_rdfview(cur, owner, net, graph) else "DROP_RDF_GRAPH"
+def drop_graph(cur, owner: str, net: str, graph: str, *, view: bool) -> None:
+    proc = "DROP_RDFVIEW_GRAPH" if view else "DROP_RDF_GRAPH"
     cur.execute(f"BEGIN SEM_APIS.{proc}(rdf_graph_name => :g, network_owner => :o, network_name => :n); END;",
                 g=graph, o=owner, n=net)
 
 
-# ---------------------------------------------------------------- 3단계
+def swap_graphs(cur, owner, net, first, second):
+    cur.execute("BEGIN SEM_APIS.SWAP_NAMES(:first, :second, :owner, :net); END;",
+                first=first, second=second, owner=owner, net=net)
+
+
+def rename_graph(cur, owner, net, old, new):
+    cur.execute("BEGIN SEM_APIS.RENAME_RDF_GRAPH(:old, :new, :owner, :net); END;",
+                old=old, new=new, owner=owner, net=net)
+
+
+def query_graph(cur, owner, net, graph, sparql):
+    cur.execute(
+        "SELECT COUNT(*) FROM TABLE(SEM_MATCH(:sparql, SEM_MODELS(:graph), "
+        "NULL, NULL, NULL, NULL, NULL, NULL, NULL, :owner, :net))",
+        sparql=sparql, graph=graph, owner=owner, net=net,
+    )
+    return cur.fetchone()[0]
+
 
 def ensure_network(cur, tablespace: str, owner: str, net: str) -> None:
     print(f"\n1. RDF 네트워크 ({owner}.{net})...")
@@ -103,73 +107,121 @@ def ensure_network(cur, tablespace: str, owner: str, net: str) -> None:
     print("   생성 완료")
 
 
-def load_owl_as_triples(cur, owl_path: Path, graph: str, owner: str, net: str) -> int:
-    print(f"\n2. TBox 적재: {owl_path.name} -> 그래프 '{graph}'...")
-    g = Graph()
-    g.parse(str(owl_path), format="xml")
-    print(f"   {len(g)} triples 파싱됨")
-
-    if graph_exists(cur, owner, net, graph):
-        drop_graph(cur, owner, net, graph)
-        print("   기존 그래프 삭제 (새로 적재)")
+def load_owl_as_triples(cur, ontology, graph, owner, net):
     cur.execute("BEGIN SEM_APIS.CREATE_RDF_GRAPH(rdf_graph_name => :g, table_name => NULL, column_name => NULL, "
                 "network_owner => :o, network_name => :n); END;", g=graph, o=owner, n=net)
+    table = f'{quote_identifier(owner)}.{quote_identifier(f"{net}#RDFT_{graph.upper()}")}'
+    short, long = [], []
+    for s, p, o in ontology:
+        row = {"g": graph, "s": term_to_text(s), "p": term_to_text(p), "o": term_to_text(o),
+               "owner": owner, "net": net}
+        (long if isinstance(o, Literal) and len(row["o"].encode("utf-8")) > 4000 else short).append(row)
+    if short:
+        cur.executemany(f"INSERT INTO {table} VALUES (SDO_RDF_TRIPLE_S(:g, :s, :p, :o, :owner, :net))", short)
+    if long:
+        with cur.connection.cursor() as clob_cursor:
+            clob_cursor.setinputsizes(o=oracledb.DB_TYPE_CLOB)
+            clob_cursor.executemany(
+                f"DECLARE value_clob CLOB := :o; BEGIN INSERT INTO {table} VALUES "
+                "(SDO_RDF_TRIPLE_S(:g, :s, :p, value_clob, :owner, :net)); END;",
+                long,
+            )
 
-    rows = [{"g": graph, "s": term_to_text(s), "p": term_to_text(p), "o": term_to_text(o), "owner": owner, "net": net}
-            for s, p, o in g]
-    cur.executemany(f'INSERT INTO "{owner}"."{net}#RDFT_{graph.upper()}" VALUES '
-                    "(SDO_RDF_TRIPLE_S(:g, :s, :p, :o, :owner, :net))", rows)
-    print(f"   {len(rows)}개 트리플 INSERT 완료")
-    return len(rows)
 
-
-def create_rdf_view(cur, r2rml_path: Path, graph: str, owner: str, net: str) -> None:
-    print(f"\n3. ABox 가상 그래프 등록: {r2rml_path.name} -> 그래프 '{graph}'...")
-    if graph_exists(cur, owner, net, graph):
-        drop_graph(cur, owner, net, graph)
-        print("   기존 가상 그래프 삭제 (새로 등록)")
-    cur.setinputsizes(r2rml=oracledb.DB_TYPE_CLOB)   # 매핑이 32KB 를 넘으면 VARCHAR2 바인딩으로는 안 들어간다
-    try:
-        cur.execute("BEGIN SEM_APIS.CREATE_RDFVIEW_GRAPH(rdf_graph_name => :g, tables => NULL, r2rml_string => :r2rml, "
-                    "r2rml_string_fmt => 'TURTLE', network_owner => :o, network_name => :n); END;",
-                    g=graph, r2rml=r2rml_path.read_text(encoding="utf-8"), o=owner, n=net)
-    except oracledb.DatabaseError:
-        if graph_exists(cur, owner, net, graph):   # 실패해도 이름만 등록된 껍데기가 남는다 - 지워 둔다
-            try:
-                drop_graph(cur, owner, net, graph)
-                print(f"   실패 - 반쯤 만들어진 가상 그래프 '{graph}' 삭제함")
-            except oracledb.DatabaseError as e2:
-                print(f"   실패 - 반쯤 만들어진 가상 그래프 '{graph}' 삭제도 실패: {str(e2).splitlines()[0]}")
-        raise
-    print(f"   가상 그래프 '{graph}' 생성 완료 (원본 테이블을 그대로 조회, 데이터 복제 없음)")
+def create_rdf_view(cur, mapping, graph, owner, net):
+    with cur.connection.cursor() as mapping_cursor:
+        mapping_cursor.setinputsizes(r2rml=oracledb.DB_TYPE_CLOB)
+        mapping_cursor.execute(
+            "BEGIN SEM_APIS.CREATE_RDFVIEW_GRAPH(rdf_graph_name => :g, tables => NULL, r2rml_string => :r2rml, "
+            "r2rml_string_fmt => 'TURTLE', network_owner => :o, network_name => :n); END;",
+            g=graph, r2rml=mapping, o=owner, n=net,
+        )
 
 
 def load(db: str, owl_path: Path, r2rml_path: Path, *, service: str | None = None,
          network_owner: str | None = None, network_name: str = DEFAULT_NETWORK,
          tablespace: str = DEFAULT_TABLESPACE) -> None:
-    """app.py 가 부르는 진입점. 그래프 이름은 <db>_onto (OWL), <db>_graph (R2RML 가상 그래프)."""
-    owner = (network_owner or ORACLE_USER).upper()
+    owner = network_owner or connection_settings(service, write=True)["user"].upper()
     net = network_name.upper()
-    for p in (owl_path, r2rml_path):
-        if not Path(p).exists():
-            raise FileNotFoundError(f"{p} 가 없습니다. 먼저 app.py 로 생성하세요.")
+    ontology = load_graph(owl_path)
+    mapping = Path(r2rml_path).read_text(encoding="utf-8")
     onto_graph, view_graph = f"{db}_onto", f"{db}_graph"
+    staged_onto, staged_view, probe_view = (prefix + uuid4().hex[:20] for prefix in ("onto_", "view_", "probe_"))
+    sample = "SELECT ?s ?p ?o WHERE { ?s ?p ?o } LIMIT 1"
 
-    con = connect_rw(service)
-    try:
-        with con.cursor() as cur:
-            ensure_network(cur, tablespace, owner, net)
+    with connect(service, write=True) as con, con.cursor() as cur:
+        ensure_network(cur, tablespace, owner, net)
+        con.commit()
+        had_onto = graph_exists(cur, owner, net, onto_graph)
+        had_view = graph_exists(cur, owner, net, view_graph)
+        cleanup = {staged_onto: False, staged_view: True}
+        view_installed = onto_installed = False
+        try:
+            load_owl_as_triples(cur, ontology, staged_onto, owner, net)
             con.commit()
-            load_owl_as_triples(cur, Path(owl_path), onto_graph, owner, net)
-            con.commit()
-            create_rdf_view(cur, Path(r2rml_path), view_graph, owner, net)
-            con.commit()
-    finally:
-        con.close()
+            count = query_graph(cur, owner, net, staged_onto, "SELECT ?s ?p ?o WHERE { ?s ?p ?o }")
+            if count != len(ontology):
+                raise ValueError(f"OWL 적재 검증 실패: {len(ontology)}개 중 {count}개를 조회했습니다.")
 
-    print(f"\nOracle RDF 적재 완료: {owner}.{net} / '{onto_graph}' (OWL), '{view_graph}' (R2RML 가상 그래프)")
-    print(f"조회 예시: SELECT * FROM TABLE(SEM_MATCH('SELECT ?s ?p ?o WHERE {{ ?s ?p ?o }} LIMIT 10', "
-          f"SEM_MODELS('{view_graph}'), NULL, NULL, NULL, NULL, NULL, NULL, NULL, '{owner}', '{net}'));")
+            create_rdf_view(cur, mapping, staged_view, owner, net)
+            query_graph(cur, owner, net, staged_view, sample)
+            if had_view:
+                cleanup[probe_view] = True
+                create_rdf_view(cur, mapping, probe_view, owner, net)
+                try:
+                    swap_graphs(cur, owner, net, staged_view, probe_view)
+                    query_graph(cur, owner, net, staged_view, sample)
+                    query_graph(cur, owner, net, probe_view, sample)
+                except oracledb.DatabaseError as exc:
+                    raise RuntimeError("이 Oracle에서 RDF View 이름 교환을 확인하지 못했습니다. 기존 그래프를 보존했습니다.") from exc
+                # The staged name can contain the original RDF View after this call.
+                # Keep it available for recovery if the call or compensation fails.
+                cleanup.pop(staged_view)
+                swap_graphs(cur, owner, net, staged_view, view_graph)
+            else:
+                cleanup[view_graph] = True
+                create_rdf_view(cur, mapping, view_graph, owner, net)
+            view_installed = True
+            query_graph(cur, owner, net, view_graph, sample)
+
+            if had_onto:
+                cleanup.pop(staged_onto)
+                swap_graphs(cur, owner, net, staged_onto, onto_graph)
+            else:
+                rename_graph(cur, owner, net, staged_onto, onto_graph)
+            onto_installed = True
+            con.commit()
+        except Exception:
+            con.rollback()
+            for installed, existed, staged, final, view in (
+                (onto_installed, had_onto, staged_onto, onto_graph, False),
+                (view_installed, had_view, staged_view, view_graph, True),
+            ):
+                if not installed:
+                    continue
+                if not existed:
+                    cleanup[final] = view
+                    continue
+                try:
+                    swap_graphs(cur, owner, net, staged, final)
+                except oracledb.DatabaseError as exc:
+                    warnings.warn(f"{final} 복구 실패. 복구용 그래프: {staged}: {exc}", stacklevel=2)
+                else:
+                    cleanup[staged] = view
+            raise
+        else:
+            cleanup.pop(view_graph, None)
+            cleanup[staged_view] = True
+            cleanup[staged_onto] = False
+        finally:
+            for name, view in cleanup.items():
+                try:
+                    if graph_exists(cur, owner, net, name):
+                        drop_graph(cur, owner, net, name, view=view)
+                except oracledb.DatabaseError as exc:
+                    warnings.warn(f"임시 그래프 정리 실패: {name}: {exc}", stacklevel=2)
+
+    print(f"Oracle RDF 적재 완료: {owner}.{net} / '{onto_graph}' (OWL), '{view_graph}' (R2RML)")
 
 
 def main(argv=None) -> None:
