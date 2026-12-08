@@ -1,0 +1,1916 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:prov="http://www.w3.org/ns/prov#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://example.org/ontology#Section">
+    <rdfs:subClassOf rdf:nodeID="N5ddea59f1b74440288ac559227658f8b"/>
+    <rdfs:subClassOf rdf:nodeID="N10c6c5a673ad4d19a1228fb2c85bd2bf"/>
+    <rdfs:subClassOf rdf:nodeID="Nace64c4d95d7487f97c40d487cade44c"/>
+    <rdfs:subClassOf rdf:nodeID="N66c4bdaf599244ccba03006b50297485"/>
+    <rdfs:subClassOf rdf:nodeID="N01ff40dcc7fc4f9794de4f6d28ab8f3d"/>
+    <rdfs:subClassOf rdf:nodeID="N2b5147599b944cf6b407a5f2c67bc148"/>
+    <rdfs:subClassOf rdf:nodeID="N35b09429991545a8af7848f739478a24"/>
+    <rdfs:subClassOf rdf:nodeID="Nf7b0e0fc5dcc4762ad42ab9c1786fc4c"/>
+    <rdfs:subClassOf rdf:nodeID="Nd67ddeecb0de4970bc3ea0e1eb372c16"/>
+    <rdfs:subClassOf rdf:nodeID="Nea0a7f7a140046329f91aa863d26b849"/>
+    <rdfs:subClassOf rdf:nodeID="Nc25806cd836f459584073f959bc9f1cb"/>
+    <rdfs:subClassOf rdf:nodeID="Nb8c1650cca0446f4bc2c03d533dad639"/>
+    <rdfs:subClassOf rdf:nodeID="N63dc43450812495f8f9f945934242818"/>
+    <rdfs:subClassOf rdf:nodeID="Nb2c78a0bcb5f4dd286494d72975e5459"/>
+    <rdfs:subClassOf rdf:nodeID="N123f99d14ca247b983b29bfa19c93b5e"/>
+    <rdfs:subClassOf rdf:nodeID="Nd47349511e134617b809bc40c0fe9438"/>
+    <rdfs:subClassOf rdf:nodeID="Nfce99409ecae410b8d51fdb6cd18ec25"/>
+    <rdfs:subClassOf rdf:nodeID="Nef244c319bfd45c0935c4288f57209fd"/>
+    <rdfs:subClassOf rdf:nodeID="N3f303992de4e4800807833330ab77870"/>
+    <rdfs:subClassOf rdf:nodeID="N19b860cd8ebf4901b9439b43307ba10a"/>
+    <rdfs:subClassOf rdf:nodeID="Ndf07f482a469466081fea9e5a8ee1ba0"/>
+    <rdfs:subClassOf rdf:nodeID="Nc5ad3912c8474b4db73c9701dae938c8"/>
+    <rdfs:subClassOf rdf:nodeID="Nb25e88a0dd414a2b9ce959ae7b47c630"/>
+    <rdfs:subClassOf rdf:nodeID="Nc68affd7cf864637ae68fed180c43039"/>
+    <rdfs:subClassOf rdf:nodeID="N7dfdd1d316854daf8b7d9b37e9882560"/>
+    <rdfs:subClassOf rdf:nodeID="N1ea5bc5581ae41b38ae1d692e2f3b559"/>
+    <rdfs:subClassOf rdf:nodeID="Nfccfe9aa75f9479ca667e3c0e148d191"/>
+    <rdfs:subClassOf rdf:nodeID="N565c6e1de9ed4c1ba16268fa86d4ecda"/>
+    <rdfs:subClassOf rdf:nodeID="N7cb53cbd45ec482aa8b69e26b7d1eb49"/>
+    <rdfs:subClassOf rdf:nodeID="Naf2b47bdda224a7c8c0ed06f8a080002"/>
+    <rdfs:subClassOf rdf:nodeID="N0b6cf69cc06d4139a0a9f298dfb2b827"/>
+    <rdfs:subClassOf rdf:nodeID="N6587969688ed410d9ec841bab638f9d4"/>
+    <rdfs:label xml:lang="en">Section</rdfs:label>
+    <rdfs:label xml:lang="en">Course Section</rdfs:label>
+    <rdfs:comment xml:lang="en">Class generated from source table 'section'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A specific offering of a course in a given semester and year, identified by course, section id, semester and year. It may be scheduled in a classroom and a time slot. Derived from source table 'section'.</rdfs:comment>
+    <owl:hasKey rdf:nodeID="Nb52053ea4a2c4ca48ab6e231fafde860"/>
+    <owl:hasKey rdf:nodeID="N5f8d2840be0447bc8454f279e064b7c8"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/section"/>
+    <owl:disjointWith rdf:resource="http://example.org/ontology#Course"/>
+    <owl:disjointWith rdf:resource="http://example.org/ontology#Classroom"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfce99409ecae410b8d51fdb6cd18ec25">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Classroom"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_hasClassroom"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc5ad3912c8474b4db73c9701dae938c8">
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_hasClassroom"/>
+    <owl:onClass rdf:resource="http://example.org/ontology#Classroom"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N66006c908bbf4ccabf069ab4c00ef6c4">
+    <owl:onProperty rdf:resource="http://example.org/ontology#time_slot_day"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#prereq_hasPrereq">
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/prereq/prereq_id"/>
+    <rdfs:range rdf:resource="http://example.org/ontology#Course"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Prereq"/>
+    <rdfs:label xml:lang="en">prereq has Prereq</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:comment xml:lang="en">Object property generated from foreign key 'prereq.prereq_id' referencing 'course.course_id'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a prerequisite relationship to the course that must be completed beforehand. Derived from the non-null foreign key prereq.prereq_id, which references course.course_id and is part of the composite primary key of 'prereq'. Each Prereq instance has exactly one required course.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3b6272c2c3c244e3ac638350e32927f6">
+    <owl:onProperty rdf:resource="http://example.org/ontology#time_slot_start_min"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na1bd38c5e1e54f51b234bdf94fb6fd46">
+    <rdf:rest rdf:nodeID="N5a9499e3d60746bc8475862a0462018e"/>
+    <rdf:first rdf:resource="http://example.org/ontology#time_slot_start_hr"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7ffc473b3af9430db26d63869a4c1112">
+    <owl:onProperty rdf:resource="http://example.org/ontology#student_name"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1501c068e23d4e9ea6e0346bc86cf04d">
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#prereq_hasCourse"/>
+    <owl:onClass rdf:resource="http://example.org/ontology#Course"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#Takes">
+    <rdfs:subClassOf rdf:nodeID="N0adfbfdfb5c847f0ac23e9344c5096a4"/>
+    <rdfs:subClassOf rdf:nodeID="Na34b27145de640598be4c1981498317f"/>
+    <rdfs:subClassOf rdf:nodeID="N39270652852d4323a0c4a10a0a144df0"/>
+    <rdfs:subClassOf rdf:nodeID="N6ccbf85f55ed436899f53dca25e913c5"/>
+    <rdfs:subClassOf rdf:nodeID="N51fae26b37eb452c9bfee5dc4368f427"/>
+    <rdfs:subClassOf rdf:nodeID="Nb1d747ce9db14710995a1b09e57b165d"/>
+    <rdfs:subClassOf rdf:nodeID="N022e2603764a41e18ccd219676d8715d"/>
+    <rdfs:subClassOf rdf:nodeID="N2d570a83b20b4dd2ac6ef2fea0c70d68"/>
+    <rdfs:subClassOf rdf:nodeID="Nb77a2a722e4a4be1a16968cb33805471"/>
+    <rdfs:subClassOf rdf:nodeID="N6408b212d908419fb8a165537f56a427"/>
+    <rdfs:subClassOf rdf:nodeID="N38e3697b57b04b93a527f958d41f52e7"/>
+    <rdfs:subClassOf rdf:nodeID="N49c1289702064ebdbde78c83ba9c4d55"/>
+    <rdfs:subClassOf rdf:nodeID="N045a68914304403ba100b184e356a4bb"/>
+    <rdfs:subClassOf rdf:nodeID="N8b2217d853a8436f983064f241e45a64"/>
+    <rdfs:subClassOf rdf:nodeID="Nbf2ee8fbca77451aa765328c3d8eb347"/>
+    <rdfs:subClassOf rdf:nodeID="Nbc3e5cbe3db84e01b0d154d18ed48a3a"/>
+    <rdfs:subClassOf rdf:nodeID="Ne8a0ec6adc9e46259d8a8c01196c95cd"/>
+    <rdfs:subClassOf rdf:nodeID="N20d573bf13e24d46afbd2332c8395260"/>
+    <rdfs:subClassOf rdf:nodeID="Ndbd690434fb041f29572d4874b0ff093"/>
+    <rdfs:subClassOf rdf:nodeID="Neeff700b2d0b4b8589c4cb8ea5a85079"/>
+    <rdfs:subClassOf rdf:nodeID="N22bb5ad7296b4e1396fad49ca4d7ce3e"/>
+    <rdfs:subClassOf rdf:nodeID="Nd7607c1254e54604ab9b402b485041fc"/>
+    <rdfs:subClassOf rdf:nodeID="N1a95a29bc58b4daea9cc74bf2dcf78ae"/>
+    <rdfs:subClassOf rdf:nodeID="Ndacd8135a2fc4fa0ae14b8917d1ff98a"/>
+    <rdfs:subClassOf rdf:nodeID="Naf5b023ba3f840298e4b46c56a913c82"/>
+    <rdfs:subClassOf rdf:nodeID="Nb54bcac9f3884e4c9f4cb6ea08352567"/>
+    <rdfs:subClassOf rdf:nodeID="Nf961cb34a809440c90ea85197f28b3e9"/>
+    <rdfs:subClassOf rdf:nodeID="Nc50675fd4c6c46dd98e84246033efa5a"/>
+    <rdfs:subClassOf rdf:nodeID="N31bc0daaf71c4dc494b737090a1d2ad3"/>
+    <rdfs:label xml:lang="en">Takes</rdfs:label>
+    <rdfs:label xml:lang="en">Course Enrollment</rdfs:label>
+    <owl:hasKey rdf:nodeID="N4dc3c7e34ecf4204a6489b7d6c4e2490"/>
+    <owl:hasKey rdf:nodeID="N9ff98c29032b4f258d18124329671c63"/>
+    <rdfs:comment xml:lang="en">Class generated from source table 'takes'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">An enrollment record from table 'takes'. Each record states that one student is enrolled in one section of a course, offered in a given semester and year. It can also record the grade the student received. Each record is identified by the student together with course_id, sec_id, semester and year.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/takes"/>
+    <owl:disjointWith rdf:resource="http://example.org/ontology#Section"/>
+    <owl:disjointWith rdf:resource="http://example.org/ontology#Student"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#section_hasCourse">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Section"/>
+    <rdfs:range rdf:resource="http://example.org/ontology#Course"/>
+    <rdfs:comment xml:lang="en">Object property generated from foreign key 'section.course_id' referencing 'course.course_id'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a section to the course of which it is an offering. Derived from the foreign key section.course_id referencing course.course_id. Mandatory: course_id is not null and part of the primary key.</rdfs:comment>
+    <rdfs:label xml:lang="en">section has Course</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/section/course_id"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#teaches_year">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Teaches"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/teaches/year"/>
+    <rdfs:label xml:lang="en">year</rdfs:label>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'teaches.year' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Calendar year in which the section is taught (column teaches.year, stored as decimal). Not null; part of the composite primary key and of the composite foreign key to section.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5a546be9f36349e8bc16de4ed35c5ac4">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#classroom_room_number"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfccfe9aa75f9479ca667e3c0e148d191">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_time_slot_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd50aa91b7f9d4a05ade57ef8d529cffc">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://example.org/ontology#classroom_room_number"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0d1cf0b4e04846febc24a3cffe921c3f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#classroom_building"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc68affd7cf864637ae68fed180c43039">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_semester"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9ff98c29032b4f258d18124329671c63">
+    <rdf:rest rdf:nodeID="Nf4a8340a7ed64cbc81a87d2fa7c6c317"/>
+    <rdf:first rdf:resource="http://example.org/ontology#takes_hasStudent"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#teaches_course_id">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Teaches"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">course id</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/teaches/course_id"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'teaches.course_id' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Identifier of the course whose section is taught (column teaches.course_id). Not null; part of the composite primary key and of the composite foreign key to section.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#time_slot_end_hr">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'time_slot.end_hr' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Hour of the day at which the time slot ends, on a 24-hour clock with ordinal values 0 to 23. This value is optional. Source column time_slot.end_hr; datatype xsd:decimal.</rdfs:comment>
+    <rdfs:label xml:lang="en">end hr</rdfs:label>
+    <rdfs:label xml:lang="en">end hour</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontology#TimeSlot"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/time_slot/end_hr"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nec3535b1021a4ee8be8d6a5db0e8d9e7">
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="http://example.org/ontology#Instructor"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_hasInstructor"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#Teaches">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:nodeID="N77911d1b898a48aa889cdc08eb937846"/>
+    <rdfs:subClassOf rdf:nodeID="Nac80213e6f5f4444bf14f3628a62329a"/>
+    <rdfs:subClassOf rdf:nodeID="N68b88010b1d7424cb2f2844848c2c699"/>
+    <rdfs:subClassOf rdf:nodeID="N77ec18e7a1444d3f936ad9eed0905e46"/>
+    <rdfs:subClassOf rdf:nodeID="N53174645d11b4bb7b9c75465f04a2e1d"/>
+    <rdfs:subClassOf rdf:nodeID="Nf9c55720bc0845a9bdf0c37ac8ea03f8"/>
+    <rdfs:subClassOf rdf:nodeID="Nf3a3403a9ce64e818439dd553890be5e"/>
+    <rdfs:subClassOf rdf:nodeID="N68ed7df752dd41ebbc901f0df8b3c26b"/>
+    <rdfs:subClassOf rdf:nodeID="N525a084fe6b04a3198552276538162a7"/>
+    <rdfs:subClassOf rdf:nodeID="N806bb44c2ee541ae9022f27d5aeb00a8"/>
+    <rdfs:subClassOf rdf:nodeID="Na836a9f4c73243629796fd4d06d3801b"/>
+    <rdfs:subClassOf rdf:nodeID="N91ff2374b0a84411a2eb115e84b5caa3"/>
+    <rdfs:subClassOf rdf:nodeID="N7d07c612123d4e95a672d6d6fa418032"/>
+    <rdfs:subClassOf rdf:nodeID="N0c8b8d07a445417489d1fb2b59e55cad"/>
+    <rdfs:subClassOf rdf:nodeID="Nec3535b1021a4ee8be8d6a5db0e8d9e7"/>
+    <rdfs:subClassOf rdf:nodeID="N8317e92aa2f04a42bf4a4fca43564ea1"/>
+    <rdfs:subClassOf rdf:nodeID="N8319b014e8b24a0e84fcf4f3a1eea174"/>
+    <rdfs:subClassOf rdf:nodeID="N85a5341041ab4ebca8302b14159b7d46"/>
+    <rdfs:subClassOf rdf:nodeID="Nda3dbb2ac0e541a1a539016496771afc"/>
+    <rdfs:subClassOf rdf:nodeID="N0943b0989f1b42a8902bb8c388b1b1e3"/>
+    <rdfs:subClassOf rdf:nodeID="Na1ada33d976e4cdd963217405624906b"/>
+    <rdfs:subClassOf rdf:nodeID="N2521783e7cae4f478a90fd8acf4d2e62"/>
+    <rdfs:subClassOf rdf:nodeID="N8461cf5664b144cd8e28900c6bb4cf29"/>
+    <rdfs:subClassOf rdf:nodeID="Nfc76eeb94bb2413a850611a1aa75c1de"/>
+    <rdfs:subClassOf rdf:nodeID="N9997625b8983460e82767eb29bf95351"/>
+    <rdfs:subClassOf rdf:nodeID="N2806af294f3b479087305e573c74f9a7"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/teaches"/>
+    <rdfs:comment xml:lang="en">Class generated from source table 'teaches'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A teaching assignment linking an instructor to a specific course section offered in a given semester and year. Each assignment is identified by the instructor together with the course id, section id, semester and year (composite primary key of source table 'teaches').</rdfs:comment>
+    <owl:hasKey rdf:nodeID="N7e1e4cbf91bd4fb6bf0cb4e5f5ebb3e9"/>
+    <owl:hasKey rdf:nodeID="N2240f05420634797bc003dd920897fc5"/>
+    <rdfs:label xml:lang="en">Teaches</rdfs:label>
+    <rdfs:label xml:lang="en">Teaching assignment</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc0b4b90fefe443849de6c777565cad64">
+    <rdf:first rdf:resource="http://example.org/ontology#teaches_sec_id"/>
+    <rdf:rest rdf:nodeID="Nc516cac559be4a84ac144591996840e0"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#instructor_hasDepartment">
+    <rdfs:range rdf:resource="http://example.org/ontology#Department"/>
+    <rdfs:comment xml:lang="en">Object property generated from foreign key 'instructor.dept_name' referencing 'department.dept_name'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Relates an instructor to the academic department with which the instructor is affiliated. The relationship is optional and, when present, single-valued. Derived from the foreign key instructor.dept_name, which references department.dept_name (nullable).</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/instructor/dept_name"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Instructor"/>
+    <rdfs:label xml:lang="en">instructor has Department</rdfs:label>
+    <rdfs:label xml:lang="en">instructor has department</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3e44247a3ea4460cbdf591da73250777">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#time_slot_day"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#instructor_name">
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/instructor/name"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'instructor.name' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The name of the instructor. The value is mandatory and single-valued. Source column: instructor.name (xsd:string, NOT NULL).</rdfs:comment>
+    <rdfs:label xml:lang="en">name</rdfs:label>
+    <rdfs:label xml:lang="en">instructor name</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Instructor"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#course_title">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'course.title' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The human-readable title of a course. Optional, with at most one value per course. Source column course.title; datatype xsd:string.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">title</rdfs:label>
+    <rdfs:label xml:lang="en">course title</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/course/title"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Course"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#section_building">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'section.building' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Name of the building where the section meets. Nullable. Together with room_number, it forms the composite foreign key to classroom, which is modeled as section_hasClassroom. Column section.building; datatype xsd:string.</rdfs:comment>
+    <rdfs:label xml:lang="en">building</rdfs:label>
+    <rdfs:label xml:lang="en">section building</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/section/building"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Section"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#section_sec_id">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Section"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/section/sec_id"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'section.sec_id' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Identifier of the section within a course offering for a given semester and year (e.g. '1', '2'). Part of the composite primary key; not null. Column section.sec_id; datatype xsd:string.</rdfs:comment>
+    <rdfs:label xml:lang="en">sec id</rdfs:label>
+    <rdfs:label xml:lang="en">section sec id</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#student_name">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Student"/>
+    <rdfs:label xml:lang="en">name</rdfs:label>
+    <rdfs:label xml:lang="en">student name</rdfs:label>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'student.name' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The name of a student (column student.name). It is mandatory (NOT NULL) and single-valued. It is not guaranteed to be unique.</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/student/name"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#prereq_hasCourse">
+    <rdfs:comment xml:lang="en">Object property generated from foreign key 'prereq.course_id' referencing 'course.course_id'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a prerequisite relationship to the course that has the requirement. Derived from the non-null foreign key prereq.course_id, which references course.course_id and is part of the composite primary key of 'prereq'. Each Prereq instance has exactly one dependent course.</rdfs:comment>
+    <rdfs:label xml:lang="en">prereq has Course</rdfs:label>
+    <rdfs:range rdf:resource="http://example.org/ontology#Course"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Prereq"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/prereq/course_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2c8d8344267140e78fc1a40ea58f2e24">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#course_title"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N04f2c3ff2e2f47dd9d96d1402993ec6c">
+    <owl:onProperty rdf:resource="http://example.org/ontology#advisor_hasI"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Instructor"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N55609df6b2204667af37a0a9fd3e82ac">
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Course"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#prereq_hasPrereq"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb25e88a0dd414a2b9ce959ae7b47c630">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_sec_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#time_slot_start_hr">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/time_slot/start_hr"/>
+    <rdfs:label xml:lang="en">start hr</rdfs:label>
+    <rdfs:label xml:lang="en">start hour</rdfs:label>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'time_slot.start_hr' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Hour of the day at which the time slot begins, on a 24-hour clock with ordinal values 0 to 23. It is part of the composite primary key and is mandatory. Source column time_slot.start_hr; datatype xsd:decimal.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology#TimeSlot"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9f58f2e6adcf4640b8a9cc6f05d8dfe4">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://example.org/ontology#course_course_id"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#takes_sec_id">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'takes.sec_id' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Column takes.sec_id (xsd:string). This is the section identifier within the course, for example a section number. It is non-null, it is part of the primary key, and it is a member of the composite foreign key to section.</rdfs:comment>
+    <rdfs:label xml:lang="en">sec id</rdfs:label>
+    <rdfs:label xml:lang="en">takes sec id</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/takes/sec_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Takes"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nae9230f40fda417da92b0c23ac32afd3">
+    <rdf:rest rdf:nodeID="Nbc73d2b0585944c2b6dbe373f4fb8c2f"/>
+    <rdf:first rdf:resource="http://example.org/ontology#teaches_sec_id"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nea79a9aea8a34bc4b48116055534f0cd">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://example.org/ontology#department_dept_name"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#instructor_salary">
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/instructor/salary"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Instructor"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'instructor.salary' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The salary of the instructor, recorded as a decimal monetary amount. The value is optional and, when present, single-valued. Source column: instructor.salary (xsd:decimal, nullable).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">salary</rdfs:label>
+    <rdfs:label xml:lang="en">instructor salary</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf752f6e3348a47b281fdf5681b296af1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#student_name"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#teaches_sec_id">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Teaches"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/teaches/sec_id"/>
+    <rdfs:label xml:lang="en">sec id</rdfs:label>
+    <rdfs:label xml:lang="en">section id</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'teaches.sec_id' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Identifier of the section within the course (column teaches.sec_id). Not null; part of the composite primary key and of the composite foreign key to section.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2d570a83b20b4dd2ac6ef2fea0c70d68">
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_year"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0c8b8d07a445417489d1fb2b59e55cad">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_semester"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf961cb34a809440c90ea85197f28b3e9">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_sec_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#time_slot_time_slot_id">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#TimeSlot"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/time_slot/time_slot_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">time slot id</rdfs:label>
+    <rdfs:label xml:lang="en">time slot identifier</rdfs:label>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'time_slot.time_slot_id' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Code identifying a time slot, which may span multiple days and start times. It is part of the composite primary key (time_slot_id, day, start_hr, start_min) and is mandatory. Source column time_slot.time_slot_id; datatype xsd:string.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#section_room_number">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'section.room_number' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Room number within the building where the section meets. Nullable. Together with building, it forms the composite foreign key to classroom, which is modeled as section_hasClassroom. Column section.room_number; datatype xsd:string.</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/section/room_number"/>
+    <rdfs:label xml:lang="en">room number</rdfs:label>
+    <rdfs:label xml:lang="en">section room number</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Section"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9ed821abcd3d477fb90be15718712fd3">
+    <rdf:rest rdf:nodeID="Ndef2f0fc4c9242438b4afd5c84384b2a"/>
+    <rdf:first rdf:resource="http://example.org/ontology#section_sec_id"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N47f55308594e4602932ce778ebd7710b">
+    <rdf:rest rdf:nodeID="N951e26e70eaa4ed0a81a75396e711455"/>
+    <rdf:first rdf:resource="http://example.org/ontology#classroom_building"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1374ad7cd0a44976b3da7238e3762702">
+    <rdf:first rdf:resource="http://example.org/ontology#takes_course_id"/>
+    <rdf:rest rdf:nodeID="Na4b5f5f222d2466cb8d644969311e5df"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9882eef8905b4ca68fa1f0b001a2eb8b">
+    <rdf:rest rdf:nodeID="Ne87dfd63ef8045a98b119e5daac7a80e"/>
+    <rdf:first rdf:resource="http://example.org/ontology#takes_sec_id"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#time_slot_start_min">
+    <rdfs:domain rdf:resource="http://example.org/ontology#TimeSlot"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/time_slot/start_min"/>
+    <rdfs:label xml:lang="en">start min</rdfs:label>
+    <rdfs:label xml:lang="en">start minute</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'time_slot.start_min' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Minute within the start hour at which the time slot begins, with ordinal values 0 to 59. It is part of the composite primary key and is mandatory. Source column time_slot.start_min; datatype xsd:decimal.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#time_slot_day">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'time_slot.day' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Day of the week on which the time slot meets. It is a categorical code, typically a single letter such as M, T, W, R, F, S, or U. It is part of the composite primary key and is mandatory. Source column time_slot.day; datatype xsd:string.</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/time_slot/day"/>
+    <rdfs:label xml:lang="en">day</rdfs:label>
+    <rdfs:label xml:lang="en">day of week</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#TimeSlot"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#teaches_semester">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/teaches/semester"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'teaches.semester' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Academic term in which the section is taught (column teaches.semester), a categorical value such as 'Fall' or 'Spring'. Not null; part of the composite primary key and of the composite foreign key to section.</rdfs:comment>
+    <rdfs:label xml:lang="en">semester</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Teaches"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#time_slot_end_min">
+    <rdfs:domain rdf:resource="http://example.org/ontology#TimeSlot"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/time_slot/end_min"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'time_slot.end_min' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Minute within the end hour at which the time slot ends, with ordinal values 0 to 59. This value is optional. Source column time_slot.end_min; datatype xsd:decimal.</rdfs:comment>
+    <rdfs:label xml:lang="en">end min</rdfs:label>
+    <rdfs:label xml:lang="en">end minute</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N37f245c3bf9e4f338de3b674eb2eeb13">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+    <owl:onProperty rdf:resource="http://example.org/ontology#prereq_hasPrereq"/>
+    <owl:onClass rdf:resource="http://example.org/ontology#Course"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7b55d46de6734ca683ddddeea271027d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#course_hasDepartment"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Department"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N237df9e242f748b9b149bf27898dc4dd">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#time_slot_start_hr"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5537c5c3b0be42eca5636653d063d4e2">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://example.org/ontology#department_dept_name"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd82a9c62f8424471b28b797b1fcae6da">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#time_slot_end_hr"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#course_course_id">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'course.course_id' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The identifier of a course (primary key of table course). Every course has exactly one course identifier, and it uniquely identifies the course. Source column course.course_id; datatype xsd:string.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Course"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">course id</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/course/course_id"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbbfaceec41674aea9627f70109c95275">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#prereq_hasPrereq"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Course"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#takes_year">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'takes.year' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Column takes.year (xsd:decimal). This is the calendar year in which the section is offered. The value is stored as a numeric value and represents a whole year. It is non-null, it is part of the primary key, and it is a member of the composite foreign key to section.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Takes"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/takes/year"/>
+    <rdfs:label xml:lang="en">year</rdfs:label>
+    <rdfs:label xml:lang="en">takes year</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#takes_course_id">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">course id</rdfs:label>
+    <rdfs:label xml:lang="en">takes course id</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/takes/course_id"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Takes"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'takes.course_id' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Column takes.course_id (xsd:string). This is the identifier of the course whose section the student is enrolled in. It is non-null, it is part of the primary key, and it is a member of the composite foreign key to section.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3f303992de4e4800807833330ab77870">
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_hasCourse"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Course"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N77911d1b898a48aa889cdc08eb937846">
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_semester"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#Prereq">
+    <rdfs:comment xml:lang="en">Class generated from source table 'prereq'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Reified association stating that one course (identified by prereq.course_id) requires another course (identified by prereq.prereq_id) to be completed first. Each instance corresponds to one row of the source table 'prereq'. The composite primary key (course_id, prereq_id) is represented by the HasKey axiom over the two foreign-key object properties.</rdfs:comment>
+    <rdfs:subClassOf rdf:nodeID="N8a281e9cc87344fe835e7505383a30c8"/>
+    <rdfs:subClassOf rdf:nodeID="N0245d135c0c243dcaf09c799cff861d5"/>
+    <rdfs:subClassOf rdf:nodeID="N55609df6b2204667af37a0a9fd3e82ac"/>
+    <rdfs:subClassOf rdf:nodeID="Nbbfaceec41674aea9627f70109c95275"/>
+    <rdfs:subClassOf rdf:nodeID="N37f245c3bf9e4f338de3b674eb2eeb13"/>
+    <rdfs:subClassOf rdf:nodeID="Nbeb3b11ad9d842008ce0ed217185cbbe"/>
+    <rdfs:subClassOf rdf:nodeID="Nd747efb3895149d5b922552829d6a3dc"/>
+    <rdfs:subClassOf rdf:nodeID="N1501c068e23d4e9ea6e0346bc86cf04d"/>
+    <rdfs:subClassOf rdf:nodeID="N98034e52350944f7abc2bbcf9319dfba"/>
+    <rdfs:subClassOf rdf:nodeID="N1cc6569e2e864c2da5b3ce75b42c541a"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/prereq"/>
+    <rdfs:label xml:lang="en">Prereq</rdfs:label>
+    <owl:hasKey rdf:nodeID="Nb04a3f2101cc496eb4133bee5af41ff2"/>
+    <owl:hasKey rdf:nodeID="N485eea7fbdec417186de855c25450561"/>
+    <owl:disjointWith rdf:resource="http://example.org/ontology#Course"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#Course">
+    <rdfs:comment xml:lang="en">Class generated from source table 'course'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">An academic course in the catalogue. A course has a unique course identifier, an optional title and credit value, and is optionally offered by a department. Derived from source table 'course'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A course in the catalogue; referenced by sections through section.course_id.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:nodeID="Nc02c597e07cb4279a01d7ba6d3f04104"/>
+    <rdfs:subClassOf rdf:nodeID="N7c89f39a1e3f4fad895ec6f803b4e7e1"/>
+    <rdfs:subClassOf rdf:nodeID="N58743ec71c9846b69bc4d5a55ab3ad36"/>
+    <rdfs:subClassOf rdf:nodeID="N2c8d8344267140e78fc1a40ea58f2e24"/>
+    <rdfs:subClassOf rdf:nodeID="N7396c280458a4b5abc73c2e891c08689"/>
+    <rdfs:subClassOf rdf:nodeID="Nd9ed877263384ad0baab42ede4cfb5f2"/>
+    <rdfs:subClassOf rdf:nodeID="Necbe48487dc54453b4593233e4750385"/>
+    <rdfs:subClassOf rdf:nodeID="N7b55d46de6734ca683ddddeea271027d"/>
+    <rdfs:subClassOf rdf:nodeID="N385152c4d7af476c910b3e0eb0e30212"/>
+    <rdfs:subClassOf rdf:nodeID="N111162874e834b4f8c4cdb3e4640b17c"/>
+    <owl:hasKey rdf:nodeID="N9f58f2e6adcf4640b8a9cc6f05d8dfe4"/>
+    <owl:hasKey rdf:nodeID="N27f4a3d2a6b14de68483673ad81f22f0"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/course"/>
+    <rdfs:label xml:lang="en">Course</rdfs:label>
+    <owl:disjointWith rdf:resource="http://example.org/ontology#Classroom"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6ccbf85f55ed436899f53dca25e913c5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_course_id"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N902d00e29bd1496cb5dc27fd36fa3e1f">
+    <owl:onProperty rdf:resource="http://example.org/ontology#classroom_capacity"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7e1e4cbf91bd4fb6bf0cb4e5f5ebb3e9">
+    <rdf:rest rdf:nodeID="Nff5acbb9cbec4f67be1d3f7879e25607"/>
+    <rdf:first rdf:resource="http://example.org/ontology#teaches_hasInstructor"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#Student">
+    <rdfs:comment xml:lang="en">Class generated from source table 'student'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A person enrolled at the institution. Each student is identified by a unique student identifier and has a name. A student may optionally be affiliated with an academic department and may have a recorded total of earned credits. Derived from source table 'student'.</rdfs:comment>
+    <rdfs:subClassOf rdf:nodeID="N3bf8d611bd9f4c5b953183e284aeb076"/>
+    <rdfs:subClassOf rdf:nodeID="Ne2f8c23da2024b23bb8039c4b8f92154"/>
+    <rdfs:subClassOf rdf:nodeID="N009ac8f93b874098aba28e12c3047310"/>
+    <rdfs:subClassOf rdf:nodeID="N00088b5971af4d5899bf307c549fea9e"/>
+    <rdfs:subClassOf rdf:nodeID="Nfba0000875714c20ba3fb3565d2086c3"/>
+    <rdfs:subClassOf rdf:nodeID="N838ddb42cc4846d18749db00f67cbfae"/>
+    <rdfs:subClassOf rdf:nodeID="N924018d9b28645998369f8d5f21fa4a7"/>
+    <rdfs:subClassOf rdf:nodeID="Nf752f6e3348a47b281fdf5681b296af1"/>
+    <rdfs:subClassOf rdf:nodeID="N72fa12974732453e919e643967e91b5c"/>
+    <rdfs:subClassOf rdf:nodeID="Nde2d708ff86c4804b19da7fc0b6b0de8"/>
+    <rdfs:subClassOf rdf:nodeID="N82b3ed457b2f42139a0e3d0c7135ddd1"/>
+    <rdfs:subClassOf rdf:nodeID="N7ffc473b3af9430db26d63869a4c1112"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Student</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/student"/>
+    <owl:hasKey rdf:nodeID="Ndf41d23b0caa4e3bb2c697464edaa49e"/>
+    <owl:hasKey rdf:nodeID="Nc7746a3c54894fa2a476cdb911bfb93c"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#classroom_building">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Classroom"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'classroom.building' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Name of the building in which the classroom is located. Mandatory; part of the composite primary key (building, room_number) identifying a classroom. Derived from column classroom.building (xsd:string, NOT NULL).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/classroom/building"/>
+    <rdfs:label xml:lang="en">building</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc050eb17818d46b59409747ad612e6ce">
+    <owl:onProperty rdf:resource="http://example.org/ontology#classroom_capacity"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8b5da934dd72475fb6f5750424256eb2">
+    <owl:onProperty rdf:resource="http://example.org/ontology#department_budget"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8a281e9cc87344fe835e7505383a30c8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#prereq_hasCourse"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Course"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N51fae26b37eb452c9bfee5dc4368f427">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_semester"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#advisor_hasI">
+    <rdfs:comment xml:lang="en">Object property generated from foreign key 'advisor.i_id' referencing 'instructor.id'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links an advising assignment (advisor) to the instructor who acts as the advisor. Derived from the foreign key advisor.i_id, which references instructor.id. The relationship is optional because i_id is nullable, and it is functional because each source row holds a single i_id value.</rdfs:comment>
+    <rdfs:label xml:lang="en">advisor has I</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/advisor/i_id"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Advisor"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://example.org/ontology#Instructor"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#classroom_room_number">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'classroom.room_number' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Identifier of the room within its building. Stored as a string because room numbers may contain letters or leading zeros. Mandatory; part of the composite primary key (building, room_number). Derived from column classroom.room_number (xsd:string, NOT NULL).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Classroom"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">room number</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/classroom/room_number"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#section_year">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">year</rdfs:label>
+    <rdfs:label xml:lang="en">section year</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/section/year"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'section.year' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Calendar year in which the section is offered. Part of the composite primary key; not null. Column section.year; datatype xsd:decimal.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Section"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na1ada33d976e4cdd963217405624906b">
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_course_id"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N405a0708bf8444cb82ffc335d8ac6b20">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://example.org/ontology#teaches_year"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#department_building">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'department.building' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The name of the building in which the department is housed (column department.building, xsd:string, nullable). It is a free-text building name, not a reference to a separate building entity.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Department"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/department/building"/>
+    <rdfs:label xml:lang="en">building</rdfs:label>
+    <rdfs:label xml:lang="en">department building</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N641f8b11575b4782803a95931d4a36db">
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Department"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#instructor_hasDepartment"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#department_budget">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Department"/>
+    <rdfs:label xml:lang="en">budget</rdfs:label>
+    <rdfs:label xml:lang="en">department budget</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/department/budget"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'department.budget' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The monetary budget allocated to the department, stored as a decimal amount (column department.budget, xsd:decimal, nullable). The source schema does not document the currency or the budget period.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#student_hasDepartment">
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/student/dept_name"/>
+    <rdfs:range rdf:resource="http://example.org/ontology#Department"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Student"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">student has Department</rdfs:label>
+    <rdfs:comment xml:lang="en">Object property generated from foreign key 'student.dept_name' referencing 'department.dept_name'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Relates a student to the academic department with which the student is affiliated. It is derived from the foreign key student.dept_name, which references department.dept_name. The relationship is optional (nullable) and has at most one department per student.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbc3e5cbe3db84e01b0d154d18ed48a3a">
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Student"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_hasStudent"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#section_time_slot_id">
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/section/time_slot_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">time slot id</rdfs:label>
+    <rdfs:label xml:lang="en">section time slot id</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Section"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'section.time_slot_id' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Code identifying the weekly meeting time slot of the section. Nullable. No foreign key is declared in the source schema, so it is kept as a literal identifier. Column section.time_slot_id; datatype xsd:string.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0b6cf69cc06d4139a0a9f298dfb2b827">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_sec_id"/>
+    <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Neec9d67ad4c34a01bfb3c89e68699184">
+    <owl:onProperty rdf:resource="http://example.org/ontology#department_dept_name"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#student_tot_cred">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'student.tot_cred' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The total number of course credits earned by a student (column student.tot_cred). It is a decimal quantity, not a categorical or ordinal encoding. The value is optional (nullable) and single-valued.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/student/tot_cred"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Student"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">tot cred</rdfs:label>
+    <rdfs:label xml:lang="en">student tot cred</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#department_dept_name">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'department.dept_name' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The name of an academic or organizational department. It is the primary key of the source table 'department' (column department.dept_name, xsd:string, not null). Each department is uniquely identified by its name.</rdfs:comment>
+    <rdfs:label xml:lang="en">dept name</rdfs:label>
+    <rdfs:label xml:lang="en">department dept name</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Department"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/department/dept_name"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb04a3f2101cc496eb4133bee5af41ff2">
+    <rdf:first rdf:resource="http://example.org/ontology#prereq_hasCourse"/>
+    <rdf:rest rdf:nodeID="Ncbdb974a1122476b89e38111910b51b5"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N62bfbb20716f450bb929cf421d78c7ee">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#department_budget"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3a77e55ba8344431a8402667ed654bdd">
+    <rdf:first rdf:resource="http://example.org/ontology#section_semester"/>
+    <rdf:rest rdf:nodeID="N8455b93b56b44bf7a539a7d8b5ef17df"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N68ed7df752dd41ebbc901f0df8b3c26b">
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_semester"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbc73d2b0585944c2b6dbe373f4fb8c2f">
+    <rdf:rest rdf:nodeID="N405a0708bf8444cb82ffc335d8ac6b20"/>
+    <rdf:first rdf:resource="http://example.org/ontology#teaches_semester"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#teaches_hasSection">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:comment xml:lang="en">Composite foreign-key relationship: columns (course_id, sec_id, semester, year) of teaches together reference section(course_id, sec_id, semester, year). The member columns remain data properties.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a teaching assignment to the course section being taught. Derived from the composite foreign key (course_id, sec_id, semester, year) of teaches referencing section(course_id, sec_id, semester, year). The member columns remain data properties.</rdfs:comment>
+    <rdfs:label xml:lang="en">teaches has Section</rdfs:label>
+    <rdfs:label xml:lang="en">has section</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Teaches"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/teaches/__fk__course_id+sec_id+semester+year"/>
+    <rdfs:range rdf:resource="http://example.org/ontology#Section"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncf6bec89558d444a8f3cb3151858d87e">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#time_slot_time_slot_id"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N77ec18e7a1444d3f936ad9eed0905e46">
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_hasSection"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Section"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8319b014e8b24a0e84fcf4f3a1eea174">
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Instructor"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_hasInstructor"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc02c597e07cb4279a01d7ba6d3f04104">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#course_credits"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#takes_grade">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Takes"/>
+    <rdfs:label xml:lang="en">grade</rdfs:label>
+    <rdfs:label xml:lang="en">takes grade</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/takes/grade"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'takes.grade' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Column takes.grade (xsd:string). This is the grade the student received in the section. It is an ordinal categorical code, typically a letter grade with optional modifiers such as A, A-, B+. The column is nullable: a missing value means that no grade has been assigned yet.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#Classroom">
+    <owl:hasKey rdf:nodeID="N2926bb41751d4220aa18b61c3c917ffa"/>
+    <owl:hasKey rdf:nodeID="N47f55308594e4602932ce778ebd7710b"/>
+    <rdfs:label xml:lang="en">Classroom</rdfs:label>
+    <rdfs:subClassOf rdf:nodeID="N39226ad5d2774c6483c83d6cdaef951e"/>
+    <rdfs:subClassOf rdf:nodeID="N0d1cf0b4e04846febc24a3cffe921c3f"/>
+    <rdfs:subClassOf rdf:nodeID="N23234ec225ce48778407665a4d6a57d8"/>
+    <rdfs:subClassOf rdf:nodeID="N30e58827c48945a0b3d06134642d0c54"/>
+    <rdfs:subClassOf rdf:nodeID="N902d00e29bd1496cb5dc27fd36fa3e1f"/>
+    <rdfs:subClassOf rdf:nodeID="N15a595f5a6a249eda7fada66f47dd93d"/>
+    <rdfs:subClassOf rdf:nodeID="N5a546be9f36349e8bc16de4ed35c5ac4"/>
+    <rdfs:subClassOf rdf:nodeID="Nace56fd772c5487d8a4b124dbe9efed4"/>
+    <rdfs:subClassOf rdf:nodeID="Ndfe60a7def0a4949ade59ad7b800b76d"/>
+    <rdfs:subClassOf rdf:nodeID="Nc050eb17818d46b59409747ad612e6ce"/>
+    <rdfs:subClassOf rdf:nodeID="Nd71ba714cc7f4d8b9c600a479ff6fc6f"/>
+    <rdfs:subClassOf rdf:nodeID="N6b489cb902cb439a9ad25ee232cd532c"/>
+    <rdfs:subClassOf rdf:nodeID="N1d01f65dd95d41229f9a082dd55cec09"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment xml:lang="en">Class generated from source table 'classroom'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A physical room located in a building that can be used for holding classes or course sections. Each classroom is uniquely identified by the combination of its building and room number, and may record a seating capacity. Derived from source table 'classroom'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A physical classroom, identified by building and room number; referenced by sections through the composite key (building, room_number).</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/classroom"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nda3dbb2ac0e541a1a539016496771afc">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_semester"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Necedaa45f01242f5b8db8bf347df460e">
+    <rdf:first rdf:resource="http://example.org/ontology#time_slot_time_slot_id"/>
+    <rdf:rest rdf:nodeID="Nf3aac300a4164dd6b0706e929e15e702"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Neeff700b2d0b4b8589c4cb8ea5a85079">
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_semester"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4d8ea1aadb1c4d5ebd4dc046459acaa0">
+    <owl:onProperty rdf:resource="http://example.org/ontology#time_slot_start_min"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N19b860cd8ebf4901b9439b43307ba10a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_year"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#course_credits">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/course/credits"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'course.credits' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The number of academic credits awarded for completing the course. This is a numeric quantity, not a categorical code. Optional, with at most one value per course. Source column course.credits; datatype xsd:decimal.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label xml:lang="en">credits</rdfs:label>
+    <rdfs:label xml:lang="en">course credits</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Course"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5f8d2840be0447bc8454f279e064b7c8">
+    <rdf:first rdf:resource="http://example.org/ontology#section_hasCourse"/>
+    <rdf:rest rdf:nodeID="N9ed821abcd3d477fb90be15718712fd3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N009ac8f93b874098aba28e12c3047310">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#student_name"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2521783e7cae4f478a90fd8acf4d2e62">
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Instructor"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_hasInstructor"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N63dc43450812495f8f9f945934242818">
+    <owl:onClass rdf:resource="http://example.org/ontology#Course"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_hasCourse"/>
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N385152c4d7af476c910b3e0eb0e30212">
+    <owl:onProperty rdf:resource="http://example.org/ontology#course_title"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7d07c612123d4e95a672d6d6fa418032">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_year"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd881d6dbbd7d4129a22bcce478b0cd62">
+    <rdf:first rdf:resource="http://example.org/ontology#instructor_id"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nace64c4d95d7487f97c40d487cade44c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_hasCourse"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Course"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndfe60a7def0a4949ade59ad7b800b76d">
+    <owl:onProperty rdf:resource="http://example.org/ontology#classroom_room_number"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N98034e52350944f7abc2bbcf9319dfba">
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Course"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#prereq_hasPrereq"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nef244c319bfd45c0935c4288f57209fd">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_time_slot_id"/>
+    <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#Department">
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/department"/>
+    <rdfs:subClassOf rdf:nodeID="N62bfbb20716f450bb929cf421d78c7ee"/>
+    <rdfs:subClassOf rdf:nodeID="N460701507b7d48d7bcd1ea733af6bc3f"/>
+    <rdfs:subClassOf rdf:nodeID="Neec9d67ad4c34a01bfb3c89e68699184"/>
+    <rdfs:subClassOf rdf:nodeID="Nda71dbd5fa89420e9b6c17620f8156d4"/>
+    <rdfs:subClassOf rdf:nodeID="N2222d456b71d405f8f136e98a43bd8b6"/>
+    <rdfs:subClassOf rdf:nodeID="N14cebecf8f1a423eae793ecc383e00a4"/>
+    <rdfs:subClassOf rdf:nodeID="N9e0826807f2441d38d3bf4327d5d6db6"/>
+    <rdfs:subClassOf rdf:nodeID="N8b5da934dd72475fb6f5750424256eb2"/>
+    <owl:hasKey rdf:nodeID="N5537c5c3b0be42eca5636653d063d4e2"/>
+    <owl:hasKey rdf:nodeID="Nea79a9aea8a34bc4b48116055534f0cd"/>
+    <rdfs:comment xml:lang="en">Class generated from source table 'department'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">An organizational unit, typically an academic department within an institution. It is identified by its unique name and is characterized by the building that houses it and the budget allocated to it. The class is derived from the source table 'department'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">An academic department that offers courses. Each department is identified by its department name.</rdfs:comment>
+    <rdfs:comment xml:lang="en">An academic department, identified by its department name. It is referenced by instructors through the foreign key instructor.dept_name to department.dept_name.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Department</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0099662cb5d842a2b7b1bd72fbfe178f">
+    <rdf:first rdf:resource="http://example.org/ontology#teaches_year"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N10c6c5a673ad4d19a1228fb2c85bd2bf">
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_time_slot_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#takes_hasSection">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Takes"/>
+    <rdfs:range rdf:resource="http://example.org/ontology#Section"/>
+    <rdfs:label xml:lang="en">takes has Section</rdfs:label>
+    <rdfs:label xml:lang="en">enrolled section</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/takes/__fk__course_id+sec_id+semester+year"/>
+    <rdfs:comment xml:lang="en">Composite foreign-key relationship: columns (course_id, sec_id, semester, year) of takes together reference section(course_id, sec_id, semester, year). The member columns remain data properties.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links an enrollment record to the course section the student is enrolled in. This property comes from a composite foreign key: the columns (course_id, sec_id, semester, year) of takes together reference section(course_id, sec_id, semester, year). The member columns remain data properties. All member columns are non-null primary-key columns, so every enrollment refers to exactly one section.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#course_hasPrerequisite">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Course"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/prereq"/>
+    <rdfs:comment xml:lang="en">Direct recursive relationship from a course to a course that must be completed before it. Derived from the junction table 'prereq': for each row, the course identified by prereq.course_id has as prerequisite the course identified by prereq.prereq_id. Domain and range are both Course intentionally, because this is a meaningful recursive relationship between courses. It is inferred via the property chain inverse(prereq_hasCourse) o prereq_hasPrereq.</rdfs:comment>
+    <rdfs:range rdf:resource="http://example.org/ontology#Course"/>
+    <rdfs:label xml:lang="en">course has prerequisite</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N15a595f5a6a249eda7fada66f47dd93d">
+    <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#classroom_capacity"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne2f8c23da2024b23bb8039c4b8f92154">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#student_tot_cred"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N72fa12974732453e919e643967e91b5c">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#student_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N95690439bdd9401893884ba50b543fd0">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://example.org/ontology#time_slot_start_min"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na5c96c3a5177478d870d42a5dad97c85">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#instructor_id"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N82a0c9e34f9c40e18cc040773933ded3">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#time_slot_start_hr"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#section_semester">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">semester</rdfs:label>
+    <rdfs:label xml:lang="en">section semester</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/section/semester"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'section.semester' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Academic term in which the section is offered. This is a categorical string code with values such as 'Fall', 'Winter', 'Spring' and 'Summer'. Part of the composite primary key; not null. Column section.semester; datatype xsd:string.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Section"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#Instructor">
+    <rdfs:comment xml:lang="en">Class generated from source table 'instructor'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A member of the teaching staff employed by the institution. Each instructor is uniquely identified by an instructor ID. An instructor has a name, may be affiliated with an academic department, and may have a recorded salary. Derived from source table 'instructor'.</rdfs:comment>
+    <rdfs:subClassOf rdf:nodeID="N4dc2918b198c44d39aa333c9e405854a"/>
+    <rdfs:subClassOf rdf:nodeID="N4d3df4ad26384fd1b37b5dcb7da91217"/>
+    <rdfs:subClassOf rdf:nodeID="Nba0950175557481688ff24f65db9189c"/>
+    <rdfs:subClassOf rdf:nodeID="N9221a9521a7846b9b1a434d47a0e2747"/>
+    <rdfs:subClassOf rdf:nodeID="Nb18cc1b064494afba3f67d9e6b2224c1"/>
+    <rdfs:subClassOf rdf:nodeID="N0467bf8fd1df4279867c5cf00ae24a3c"/>
+    <rdfs:subClassOf rdf:nodeID="Na5c96c3a5177478d870d42a5dad97c85"/>
+    <rdfs:subClassOf rdf:nodeID="Nde43452ddef448e29241998f2070bfa9"/>
+    <rdfs:subClassOf rdf:nodeID="N43f0efa64e25448e9b7afc497934fcda"/>
+    <rdfs:subClassOf rdf:nodeID="N641f8b11575b4782803a95931d4a36db"/>
+    <rdfs:subClassOf rdf:nodeID="N074cb80cd5ef4007840ba1bd198f333f"/>
+    <rdfs:subClassOf rdf:nodeID="Ne0ccfcb4161847a997db9491ba393490"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/instructor"/>
+    <owl:hasKey rdf:nodeID="Nd881d6dbbd7d4129a22bcce478b0cd62"/>
+    <owl:hasKey rdf:nodeID="N1bf1965124244669a4acb7bfe70e7253"/>
+    <rdfs:label xml:lang="en">Instructor</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#classroom_capacity">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Classroom"/>
+    <rdfs:label xml:lang="en">capacity</rdfs:label>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'classroom.capacity' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Maximum number of occupants (seats) the classroom can accommodate. Optional (nullable); a count quantity rather than a categorical code. Derived from column classroom.capacity (xsd:decimal, NULL allowed).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/classroom/capacity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#instructor_id">
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/instructor/id"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'instructor.id' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The unique identifier of an instructor. This is the primary key of the source table, so it is mandatory and unique for every instructor. Source column: instructor.id (xsd:string, NOT NULL, PRIMARY KEY).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Instructor"/>
+    <rdfs:label xml:lang="en">id</rdfs:label>
+    <rdfs:label xml:lang="en">instructor identifier</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N045a68914304403ba100b184e356a4bb">
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_sec_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N123f99d14ca247b983b29bfa19c93b5e">
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_sec_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbf2ee8fbca77451aa765328c3d8eb347">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_course_id"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N847aac57b5e041aabb7ab8e71d114732">
+    <owl:onProperty rdf:resource="http://example.org/ontology#time_slot_time_slot_id"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9cbab244af7e4bf283f9b491f917dd83">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#time_slot_day"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0adfbfdfb5c847f0ac23e9344c5096a4">
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Section"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_hasSection"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#takes_semester">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'takes.semester' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Column takes.semester (xsd:string). This is a categorical value naming the academic term in which the section is offered, typically a season name such as Fall, Spring or Summer. It is non-null, it is part of the primary key, and it is a member of the composite foreign key to section.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">semester</rdfs:label>
+    <rdfs:label xml:lang="en">takes semester</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Takes"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/takes/semester"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Naf2b47bdda224a7c8c0ed06f8a080002">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_semester"/>
+    <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1a95a29bc58b4daea9cc74bf2dcf78ae">
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+    <owl:onClass rdf:resource="http://example.org/ontology#Section"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_hasSection"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0245d135c0c243dcaf09c799cff861d5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#prereq_hasCourse"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Course"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2806af294f3b479087305e573c74f9a7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_year"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc516cac559be4a84ac144591996840e0">
+    <rdf:rest rdf:nodeID="N0099662cb5d842a2b7b1bd72fbfe178f"/>
+    <rdf:first rdf:resource="http://example.org/ontology#teaches_semester"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#student_id">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Student"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/student/id"/>
+    <rdfs:label xml:lang="en">id</rdfs:label>
+    <rdfs:label xml:lang="en">student id</rdfs:label>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'student.id' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The unique identifier of a student. It is the primary key of source table 'student' (column student.id). It is mandatory and single-valued, and it identifies the student via HasKey.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7c89f39a1e3f4fad895ec6f803b4e7e1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#course_course_id"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#TimeSlot">
+    <rdfs:subClassOf rdf:nodeID="Naa415ef23c514868bf22d819e228658a"/>
+    <rdfs:subClassOf rdf:nodeID="Ncf6bec89558d444a8f3cb3151858d87e"/>
+    <rdfs:subClassOf rdf:nodeID="N4d8ea1aadb1c4d5ebd4dc046459acaa0"/>
+    <rdfs:subClassOf rdf:nodeID="N3e44247a3ea4460cbdf591da73250777"/>
+    <rdfs:subClassOf rdf:nodeID="Nd82a9c62f8424471b28b797b1fcae6da"/>
+    <rdfs:subClassOf rdf:nodeID="N9cbab244af7e4bf283f9b491f917dd83"/>
+    <rdfs:subClassOf rdf:nodeID="N4a14f5cd6e2042769674f1504b5716cd"/>
+    <rdfs:subClassOf rdf:nodeID="N896061cf25714fcf983ffe95bf726ebb"/>
+    <rdfs:subClassOf rdf:nodeID="N3b6272c2c3c244e3ac638350e32927f6"/>
+    <rdfs:subClassOf rdf:nodeID="N00dc8b79de2046cbac42b3b27dd42864"/>
+    <rdfs:subClassOf rdf:nodeID="Nbc10bf03bf5344e9abdb462952452abd"/>
+    <rdfs:subClassOf rdf:nodeID="N847aac57b5e041aabb7ab8e71d114732"/>
+    <rdfs:subClassOf rdf:nodeID="N82a0c9e34f9c40e18cc040773933ded3"/>
+    <rdfs:subClassOf rdf:nodeID="N702eec68b1884957be30d42283eedc0a"/>
+    <rdfs:subClassOf rdf:nodeID="Nb9d7738c45d946688b1c3674e6efc7af"/>
+    <rdfs:subClassOf rdf:nodeID="Ndefe7bdc5987400eb4382f8f8f458813"/>
+    <rdfs:subClassOf rdf:nodeID="N536be92e308143a29c0cf290cdf7acf0"/>
+    <rdfs:subClassOf rdf:nodeID="N237df9e242f748b9b149bf27898dc4dd"/>
+    <rdfs:subClassOf rdf:nodeID="N099da04ac88846bb9cca207e218a96db"/>
+    <rdfs:subClassOf rdf:nodeID="N66006c908bbf4ccabf069ab4c00ef6c4"/>
+    <owl:hasKey rdf:nodeID="Ned0c908469034b3e9a21fcee41e86ad4"/>
+    <owl:hasKey rdf:nodeID="Necedaa45f01242f5b8db8bf347df460e"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/time_slot"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment xml:lang="en">Class generated from source table 'time_slot'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A recurring weekly scheduling period during which course sections meet. It is identified by a time slot code, a day of the week, and a start time given in hours and minutes. A single time slot code may cover several day and start-time combinations. Derived from source table 'time_slot'.</rdfs:comment>
+    <rdfs:label xml:lang="en">Time Slot</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd71ba714cc7f4d8b9c600a479ff6fc6f">
+    <owl:onProperty rdf:resource="http://example.org/ontology#classroom_building"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb1d747ce9db14710995a1b09e57b165d">
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_grade"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N85a5341041ab4ebca8302b14159b7d46">
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_hasSection"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="http://example.org/ontology#Section"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd747efb3895149d5b922552829d6a3dc">
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Course"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#prereq_hasCourse"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nde43452ddef448e29241998f2070bfa9">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#instructor_salary"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7396c280458a4b5abc73c2e891c08689">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#course_hasDepartment"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Department"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N82b3ed457b2f42139a0e3d0c7135ddd1">
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Department"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#student_hasDepartment"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3c6f0a2165e0411e959fa4fe82c80362">
+    <rdf:first rdf:resource="http://example.org/ontology#time_slot_day"/>
+    <rdf:rest rdf:nodeID="Na1bd38c5e1e54f51b234bdf94fb6fd46"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#teaches_hasInstructor">
+    <rdfs:range rdf:resource="http://example.org/ontology#Instructor"/>
+    <rdfs:comment xml:lang="en">Object property generated from foreign key 'teaches.id' referencing 'instructor.id'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a teaching assignment to the instructor who teaches the section. Derived from the foreign key teaches.id referencing instructor.id; part of the composite primary key of teaches.</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/teaches/id"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Teaches"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">teaches has Instructor</rdfs:label>
+    <rdfs:label xml:lang="en">has instructor</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N536be92e308143a29c0cf290cdf7acf0">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#time_slot_start_min"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nba0950175557481688ff24f65db9189c">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#instructor_name"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N31bc0daaf71c4dc494b737090a1d2ad3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_hasSection"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Section"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N20d573bf13e24d46afbd2332c8395260">
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_hasSection"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Section"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8317e92aa2f04a42bf4a4fca43564ea1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Section"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_hasSection"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nff5acbb9cbec4f67be1d3f7879e25607">
+    <rdf:first rdf:resource="http://example.org/ontology#teaches_course_id"/>
+    <rdf:rest rdf:nodeID="Nc0b4b90fefe443849de6c777565cad64"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#takes_hasStudent">
+    <rdfs:label xml:lang="en">takes has Student</rdfs:label>
+    <rdfs:label xml:lang="en">enrolled student</rdfs:label>
+    <rdfs:range rdf:resource="http://example.org/ontology#Student"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Takes"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/takes/id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:comment xml:lang="en">Object property generated from foreign key 'takes.id' referencing 'student.id'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links an enrollment record to the student who is enrolled. This property comes from the foreign key takes.id, which references student.id. The column is part of the primary key and cannot be null, so every enrollment has exactly one student.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#section_hasClassroom">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Section"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:comment xml:lang="en">Composite foreign-key relationship: columns (building, room_number) of section together reference classroom(building, room_number). The member columns remain data properties.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a section to the classroom where it meets. Derived from the composite foreign key (building, room_number) referencing classroom(building, room_number). Optional, because both columns are nullable. The member columns remain data properties.</rdfs:comment>
+    <rdfs:range rdf:resource="http://example.org/ontology#Classroom"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/section/__fk__building+room_number"/>
+    <rdfs:label xml:lang="en">section has Classroom</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc7746a3c54894fa2a476cdb911bfb93c">
+    <rdf:first rdf:resource="http://example.org/ontology#student_id"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1bf1965124244669a4acb7bfe70e7253">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://example.org/ontology#instructor_id"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1ea5bc5581ae41b38ae1d692e2f3b559">
+    <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_year"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3bf8d611bd9f4c5b953183e284aeb076">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Department"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#student_hasDepartment"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfba0000875714c20ba3fb3565d2086c3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#student_id"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb77a2a722e4a4be1a16968cb33805471">
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_hasStudent"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Student"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N39226ad5d2774c6483c83d6cdaef951e">
+    <owl:onProperty rdf:resource="http://example.org/ontology#classroom_room_number"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd9ed877263384ad0baab42ede4cfb5f2">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#course_course_id"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbeb3b11ad9d842008ce0ed217185cbbe">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#prereq_hasCourse"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Course"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N23234ec225ce48778407665a4d6a57d8">
+    <owl:onProperty rdf:resource="http://example.org/ontology#classroom_room_number"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N485eea7fbdec417186de855c25450561">
+    <rdf:rest rdf:nodeID="N814ddc02b31240e5bf5c5eb8e76a6158"/>
+    <rdf:first rdf:resource="http://example.org/ontology#prereq_hasCourse"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4d3df4ad26384fd1b37b5dcb7da91217">
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Department"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#instructor_hasDepartment"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N460701507b7d48d7bcd1ea733af6bc3f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#department_building"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N49c1289702064ebdbde78c83ba9c4d55">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_hasSection"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Section"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0467bf8fd1df4279867c5cf00ae24a3c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#instructor_salary"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9997625b8983460e82767eb29bf95351">
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_hasSection"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Section"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N111162874e834b4f8c4cdb3e4640b17c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#course_credits"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2b5147599b944cf6b407a5f2c67bc148">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_sec_id"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd67ddeecb0de4970bc3ea0e1eb372c16">
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_hasCourse"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Course"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5ddea59f1b74440288ac559227658f8b">
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_semester"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na34b27145de640598be4c1981498317f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_course_id"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <prov:generatedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-06T12:28:08.463922+00:00</prov:generatedAtTime>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0943b0989f1b42a8902bb8c388b1b1e3">
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_sec_id"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1d01f65dd95d41229f9a082dd55cec09">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#classroom_building"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N525a084fe6b04a3198552276538162a7">
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Instructor"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_hasInstructor"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N896061cf25714fcf983ffe95bf726ebb">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#time_slot_start_hr"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N00dc8b79de2046cbac42b3b27dd42864">
+    <owl:onProperty rdf:resource="http://example.org/ontology#time_slot_end_min"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N58743ec71c9846b69bc4d5a55ab3ad36">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#course_course_id"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6b489cb902cb439a9ad25ee232cd532c">
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#classroom_building"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nea0a7f7a140046329f91aa863d26b849">
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_building"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N66c4bdaf599244ccba03006b50297485">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_year"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N00088b5971af4d5899bf307c549fea9e">
+    <owl:onProperty rdf:resource="http://example.org/ontology#student_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9e0826807f2441d38d3bf4327d5d6db6">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#department_dept_name"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N91ff2374b0a84411a2eb115e84b5caa3">
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_course_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1cc6569e2e864c2da5b3ce75b42c541a">
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Course"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#prereq_hasPrereq"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#course_hasDepartment">
+    <rdfs:comment xml:lang="en">Object property generated from foreign key 'course.dept_name' referencing 'department.dept_name'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a course to the department that offers it. Derived from the foreign key course.dept_name referencing department.dept_name. Optional, with at most one department per course.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Course"/>
+    <rdfs:label xml:lang="en">course has Department</rdfs:label>
+    <rdfs:label xml:lang="en">course has department</rdfs:label>
+    <rdfs:range rdf:resource="http://example.org/ontology#Department"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/course/dept_name"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N01ff40dcc7fc4f9794de4f6d28ab8f3d">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_sec_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf7b0e0fc5dcc4762ad42ab9c1786fc4c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_year"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N39270652852d4323a0c4a10a0a144df0">
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_year"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N35b09429991545a8af7848f739478a24">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_room_number"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc50675fd4c6c46dd98e84246033efa5a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+    <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_grade"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na4b5f5f222d2466cb8d644969311e5df">
+    <rdf:rest rdf:nodeID="N58a93c77bf9840818bcd045fd3678a33"/>
+    <rdf:first rdf:resource="http://example.org/ontology#takes_sec_id"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncbdb974a1122476b89e38111910b51b5">
+    <rdf:first rdf:resource="http://example.org/ontology#prereq_hasPrereq"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N565c6e1de9ed4c1ba16268fa86d4ecda">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_room_number"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#Advisor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment xml:lang="en">Class generated from source table 'advisor'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">An advising assignment record derived from source table 'advisor'. Each record links an advising relationship to the instructor who serves as advisor through the foreign key column i_id. The instructor reference is optional because i_id is nullable in the source, so no existential restriction is asserted. Each record references at most one instructor because i_id is a single-valued column.</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/advisor"/>
+    <rdfs:subClassOf rdf:nodeID="N04f2c3ff2e2f47dd9d96d1402993ec6c"/>
+    <rdfs:subClassOf rdf:nodeID="N38ceb327599e49dba32d4f1ffb891188"/>
+    <rdfs:subClassOf rdf:nodeID="Nda6ac2a8c47f4d759050f0f25956d4d7"/>
+    <rdfs:label xml:lang="en">Advisor</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7cb53cbd45ec482aa8b69e26b7d1eb49">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_semester"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Naa415ef23c514868bf22d819e228658a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#time_slot_start_hr"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2926bb41751d4220aa18b61c3c917ffa">
+    <rdf:first rdf:resource="http://example.org/ontology#classroom_building"/>
+    <rdf:rest rdf:nodeID="Nd50aa91b7f9d4a05ade57ef8d529cffc"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N14cebecf8f1a423eae793ecc383e00a4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#department_dept_name"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne8a0ec6adc9e46259d8a8c01196c95cd">
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_year"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Naf5b023ba3f840298e4b46c56a913c82">
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_hasStudent"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onClass rdf:resource="http://example.org/ontology#Student"/>
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf9c55720bc0845a9bdf0c37ac8ea03f8">
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_course_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8b2217d853a8436f983064f241e45a64">
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_sec_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb9d7738c45d946688b1c3674e6efc7af">
+    <owl:onProperty rdf:resource="http://example.org/ontology#time_slot_end_min"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb18cc1b064494afba3f67d9e6b2224c1">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#instructor_name"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N814ddc02b31240e5bf5c5eb8e76a6158">
+    <rdf:first rdf:resource="http://example.org/ontology#prereq_hasPrereq"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8461cf5664b144cd8e28900c6bb4cf29">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_sec_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9221a9521a7846b9b1a434d47a0e2747">
+    <owl:onProperty rdf:resource="http://example.org/ontology#instructor_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N838ddb42cc4846d18749db00f67cbfae">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#student_name"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndefe7bdc5987400eb4382f8f8f458813">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#time_slot_start_min"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd7607c1254e54604ab9b402b485041fc">
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_year"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndef2f0fc4c9242438b4afd5c84384b2a">
+    <rdf:rest rdf:nodeID="N620500db04764156ab870ffb33cb79ed"/>
+    <rdf:first rdf:resource="http://example.org/ontology#section_semester"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf3aac300a4164dd6b0706e929e15e702">
+    <rdf:rest rdf:nodeID="Na68edfad799647e79351d718e0ecbdbf"/>
+    <rdf:first rdf:resource="http://example.org/ontology#time_slot_day"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbc10bf03bf5344e9abdb462952452abd">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#time_slot_end_hr"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb2c78a0bcb5f4dd286494d72975e5459">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_year"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndbd690434fb041f29572d4874b0ff093">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Student"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_hasStudent"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf3a3403a9ce64e818439dd553890be5e">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_year"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5a9499e3d60746bc8475862a0462018e">
+    <rdf:first rdf:resource="http://example.org/ontology#time_slot_start_min"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N924018d9b28645998369f8d5f21fa4a7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#student_id"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nace56fd772c5487d8a4b124dbe9efed4">
+    <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#classroom_room_number"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne0ccfcb4161847a997db9491ba393490">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#instructor_name"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4a14f5cd6e2042769674f1504b5716cd">
+    <owl:onProperty rdf:resource="http://example.org/ontology#time_slot_time_slot_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N22bb5ad7296b4e1396fad49ca4d7ce3e">
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_semester"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na836a9f4c73243629796fd4d06d3801b">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_sec_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N27f4a3d2a6b14de68483673ad81f22f0">
+    <rdf:first rdf:resource="http://example.org/ontology#course_course_id"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N68b88010b1d7424cb2f2844848c2c699">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_hasSection"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Section"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6408b212d908419fb8a165537f56a427">
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_hasStudent"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Student"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N38ceb327599e49dba32d4f1ffb891188">
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onClass rdf:resource="http://example.org/ontology#Instructor"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#advisor_hasI"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N022e2603764a41e18ccd219676d8715d">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_sec_id"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nda71dbd5fa89420e9b6c17620f8156d4">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#department_dept_name"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb8c1650cca0446f4bc2c03d533dad639">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Classroom"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_hasClassroom"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nac80213e6f5f4444bf14f3628a62329a">
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Instructor"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_hasInstructor"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2240f05420634797bc003dd920897fc5">
+    <rdf:rest rdf:nodeID="N80bbb32269274c8487712905e162bb64"/>
+    <rdf:first rdf:resource="http://example.org/ontology#teaches_hasInstructor"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N34bb9e3e81734d97836565fe4a4aad40">
+    <rdf:first rdf:resource="http://example.org/ontology#section_sec_id"/>
+    <rdf:rest rdf:nodeID="N3a77e55ba8344431a8402667ed654bdd"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N074cb80cd5ef4007840ba1bd198f333f">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#instructor_id"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf4a8340a7ed64cbc81a87d2fa7c6c317">
+    <rdf:first rdf:resource="http://example.org/ontology#takes_course_id"/>
+    <rdf:rest rdf:nodeID="N9882eef8905b4ca68fa1f0b001a2eb8b"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd47349511e134617b809bc40c0fe9438">
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Course"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_hasCourse"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb52053ea4a2c4ca48ab6e231fafde860">
+    <rdf:rest rdf:nodeID="N34bb9e3e81734d97836565fe4a4aad40"/>
+    <rdf:first rdf:resource="http://example.org/ontology#section_hasCourse"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd75a81737cbe4a73997806ad81060049">
+    <rdf:first rdf:resource="http://example.org/ontology#takes_year"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N099da04ac88846bb9cca207e218a96db">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#time_slot_time_slot_id"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6587969688ed410d9ec841bab638f9d4">
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_building"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Necbe48487dc54453b4593233e4750385">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#course_course_id"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N806bb44c2ee541ae9022f27d5aeb00a8">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_sec_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2067ac86d4474f9e978f0d040659c8f2">
+    <rdf:first rdf:resource="http://example.org/ontology#takes_year"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N30e58827c48945a0b3d06134642d0c54">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#classroom_building"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N80bbb32269274c8487712905e162bb64">
+    <rdf:rest rdf:nodeID="Nae9230f40fda417da92b0c23ac32afd3"/>
+    <rdf:first rdf:resource="http://example.org/ontology#teaches_course_id"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4dc3c7e34ecf4204a6489b7d6c4e2490">
+    <rdf:first rdf:resource="http://example.org/ontology#takes_hasStudent"/>
+    <rdf:rest rdf:nodeID="N1374ad7cd0a44976b3da7238e3762702"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N702eec68b1884957be30d42283eedc0a">
+    <owl:onProperty rdf:resource="http://example.org/ontology#time_slot_day"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfc76eeb94bb2413a850611a1aa75c1de">
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_course_id"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndacd8135a2fc4fa0ae14b8917d1ff98a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_grade"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N951e26e70eaa4ed0a81a75396e711455">
+    <rdf:first rdf:resource="http://example.org/ontology#classroom_room_number"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nde2d708ff86c4804b19da7fc0b6b0de8">
+    <owl:onProperty rdf:resource="http://example.org/ontology#student_tot_cred"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nda6ac2a8c47f4d759050f0f25956d4d7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Instructor"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#advisor_hasI"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc25806cd836f459584073f959bc9f1cb">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_semester"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb54bcac9f3884e4c9f4cb6ea08352567">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_course_id"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N53174645d11b4bb7b9c75465f04a2e1d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#teaches_year"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndf07f482a469466081fea9e5a8ee1ba0">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_room_number"/>
+    <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N43f0efa64e25448e9b7afc497934fcda">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#instructor_name"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N58a93c77bf9840818bcd045fd3678a33">
+    <rdf:rest rdf:nodeID="N2067ac86d4474f9e978f0d040659c8f2"/>
+    <rdf:first rdf:resource="http://example.org/ontology#takes_semester"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ned0c908469034b3e9a21fcee41e86ad4">
+    <rdf:rest rdf:nodeID="N3c6f0a2165e0411e959fa4fe82c80362"/>
+    <rdf:first rdf:resource="http://example.org/ontology#time_slot_time_slot_id"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne87dfd63ef8045a98b119e5daac7a80e">
+    <rdf:first rdf:resource="http://example.org/ontology#takes_semester"/>
+    <rdf:rest rdf:nodeID="Nd75a81737cbe4a73997806ad81060049"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N620500db04764156ab870ffb33cb79ed">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://example.org/ontology#section_year"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndf41d23b0caa4e3bb2c697464edaa49e">
+    <rdf:first rdf:resource="http://example.org/ontology#student_id"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na68edfad799647e79351d718e0ecbdbf">
+    <rdf:rest rdf:nodeID="N95690439bdd9401893884ba50b543fd0"/>
+    <rdf:first rdf:resource="http://example.org/ontology#time_slot_start_hr"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N38e3697b57b04b93a527f958d41f52e7">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#takes_semester"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4dc2918b198c44d39aa333c9e405854a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#instructor_id"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7dfdd1d316854daf8b7d9b37e9882560">
+    <owl:onProperty rdf:resource="http://example.org/ontology#section_building"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2222d456b71d405f8f136e98a43bd8b6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#department_building"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8455b93b56b44bf7a539a7d8b5ef17df">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://example.org/ontology#section_year"/>
+  </rdf:Description>
+</rdf:RDF>

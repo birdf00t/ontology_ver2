@@ -24,6 +24,7 @@ from rdflib import Graph, OWL, RDF, RDFS, URIRef
 from rdflib.namespace import PROV
 
 from ontology_ver2.connector.oracle import build_schema
+from ontology_ver2.rdf import load_graph
 
 HERE = Path(__file__).resolve().parent
 RR = "http://www.w3.org/ns/r2rml#"
@@ -34,13 +35,14 @@ OK_XSD = {   # RIGOR 스키마 타입(connector.oracle.build_schema 가 쓰는 �
     "DOUBLE": {"double", "float", "decimal"},
     "TEXT": {"string", "date", "dateTime"}, "VARCHAR": {"string", "date", "dateTime"},
     "CHAR": {"string"}, "DATE": {"date"}, "BOOLEAN": {"boolean"},
-    "TIMESTAMP": {"dateTime"},
+    "TIMESTAMP": {"dateTime"}, "ORACLE_DATE": {"dateTime"},
+    "TIMESTAMP WITH TIME ZONE": {"dateTime"}, "TIMESTAMP WITH LOCAL TIME ZONE": {"dateTime"},
+    "TIME": {"time"}, "BLOB": {"base64Binary"},
 }
 
 
-def db_meta(db: str):
+def db_meta(raw: dict):
     """Oracle 에 직접 붙어 컬럼 타입·FK·복합 FK 를 읽는다 (connector.oracle.build_schema, JSON 파일 없음)."""
-    raw = build_schema(db)
     cols, fks, cfks = {}, [], []
     for t, tb in raw.items():
         cols[t] = {c: v["type"] for c, v in tb["columns"].items()}
@@ -64,14 +66,13 @@ def prov_of(g, e):
     return out
 
 
-def main(db: str, owl: Path | None = None, r2rml: Path | None = None) -> list[str]:
+def main(db: str, owl: Path | None = None, r2rml: Path | None = None, *, raw: dict | None = None) -> list[str]:
     """점검하고 발견한 문제 목록을 돌려준다 (app.py가 'check: true' 설정일 때 이 함수를 직접 불러 쓴다).
     owl / r2rml 을 안 주면 이 폴더의 <db>.owl / <db>.r2rml."""
     owl = Path(owl) if owl else HERE / f"{db}.owl"
     r2rml_path = Path(r2rml) if r2rml else HERE / f"{db}.r2rml"
-    cols, fks, cfks = db_meta(db)
-    g = Graph()
-    g.parse(owl, format="xml" if owl.suffix == ".owl" else "turtle")
+    cols, fks, cfks = db_meta(raw if raw is not None else build_schema(db))
+    g = load_graph(owl)
     fk_cols = {(t, c) for t, c, _ in fks}
     problems, notes = [], []
     iri = lambda e: str(e).split("#")[-1]
@@ -99,8 +100,10 @@ def main(db: str, owl: Path | None = None, r2rml: Path | None = None) -> list[st
                         problems.append(f"도메인 불일치: {iri(e)} 의 도메인이 {t} 클래스가 아님 {[iri(d) for d in dom]}")
                     rng = {iri(r) for r in g.objects(e, RDFS.range)}
                     allowed = OK_XSD.get(dt)
-                    if allowed and rng and not (rng & allowed):
-                        notes.append(f"범위 확인: {t}.{c} DB 타입 {dt} ↔ 온톨로지 xsd:{','.join(rng)}")
+                    if allowed is None:
+                        notes.append(f"검사 기준 없음: {t}.{c} DB 타입 {dt}")
+                    elif not rng or not rng <= allowed:
+                        problems.append(f"범위 불일치: {t}.{c} DB 타입 {dt} ↔ 온톨로지 {sorted(rng)}")
     # [CHANGED composite FK] 복합 FK 마다 객체 속성 하나 (prov = (<테이블>, __fk__<컬럼>+<컬럼>))
     cfk_prov = {(t, cfk_key(fc)): (t, fc, rt) for t, fc, rt in cfks}
     for (t, k), (_, fc, rt) in cfk_prov.items():
@@ -142,5 +145,10 @@ if __name__ == "__main__":
     ap.add_argument("--db", required=True, help="예: works_cycles")
     ap.add_argument("--owl", type=Path, help="기본: 이 폴더의 <db>.owl")
     ap.add_argument("--r2rml", type=Path, help="기본: 이 폴더의 <db>.r2rml")
+    ap.add_argument("--service")
+    ap.add_argument("--owner")
+    ap.add_argument("--tables", nargs="+")
+    ap.add_argument("--sqlite")
     a = ap.parse_args()
-    sys.exit(1 if main(a.db, a.owl, a.r2rml) else 0)
+    raw = build_schema(a.db, service=a.service, owner=a.owner, tables=a.tables, sqlite_path=a.sqlite)
+    sys.exit(1 if main(a.db, a.owl, a.r2rml, raw=raw) else 0)
