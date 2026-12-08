@@ -17,9 +17,13 @@ dependencies = [
     "numpy>=2.5.5",
     "oracledb>=26.2.0",
     "python-dotenv>=1.2.4",
+    "pyyaml>=6.0",
     "rdflib>=7.6.0",
     "sentence-transformers>=6.3.0",
 ]
+
+[project.optional-dependencies]
+r2rml-validation = ["morph-kgc", "sqlalchemy"]
 
 [project.scripts]
 ontology-ver2 = "ontology_ver2:main"

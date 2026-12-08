@@ -1,19 +1,18 @@
 import os
-import subprocess
-import tempfile
 from pathlib import Path
 
 from dotenv import load_dotenv
 from rdflib import BNode, Graph, Literal, URIRef
 from rdflib.namespace import OWL, PROV, RDF, RDFS, XSD
 
-from ontology_ver2.connector.oracle import run_sql as oracle_run_sql
+from ontology_ver2.connector.oracle import DATA_DIR, run_sql as oracle_run_sql
+from ontology_ver2.rdf import load_graph
 
 load_dotenv()  # .env 의 DB_NAME (없으면 아래 기본값)
 
 DB_NAME = os.getenv("DB_NAME", "works_cycles")  # 평가할 DB 이름 (Oracle 스키마의 테이블 묶음, 예: works_cycles)
 
-DATA_DIR = Path("data")
+ONTOLOGY_DIR = Path(__file__).resolve().parents[1] / "gen ontology"
 MAX_ROWS = 50
 TIMEOUT_SEC = 120
 
@@ -32,13 +31,13 @@ def run_sql(query: str) -> str:
 # ---------------------------------------------------------------- 온톨로지 (OWL, rdflib)
 
 def ontology_file() -> Path:
-    """data/<DB>.owl 또는 data/<DB>/<DB>.owl (.ttl 도 허용) 중 있는 것을 쓴다."""
-    for folder in (DATA_DIR, DATA_DIR / DB_NAME):
+    """Prefer the generated ontology, then fall back to legacy data paths."""
+    for folder in (ONTOLOGY_DIR, DATA_DIR, DATA_DIR / DB_NAME):
         for ext in (".owl", ".ttl"):
             p = folder / f"{DB_NAME}{ext}"
             if p.exists():
                 return p
-    return DATA_DIR / f"{DB_NAME}.owl"
+    return ONTOLOGY_DIR / f"{DB_NAME}.owl"
 
 
 _graph = None
@@ -49,9 +48,7 @@ def load_ontology() -> Graph:
     global _graph
     if _graph is None:
         path = ontology_file()
-        g = Graph()
-        g.parse(path, format="turtle" if path.suffix == ".ttl" else "xml")
-        _graph = g
+        _graph = load_graph(path)
     return _graph
 
 
