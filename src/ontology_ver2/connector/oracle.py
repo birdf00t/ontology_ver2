@@ -247,12 +247,16 @@ def infer_number_types(cur, schema):
 
 
 def infer_date_types(cur, schema):
-    """Infer text date types from non-NULL values, excluding all FK members and primary keys."""
+    """Infer text date types from non-NULL values, excluding all FK members.
+
+    Primary keys are value-checked too: history tables often key on a start date
+    (e.g. EmployeePayHistory.RateChangeDate), which should still be typed as a date.
+    """
     for name, table in schema.items():
         fk_cols = {column for column, _, _ in foreign_key_columns(table)}
         for column, meta in table["columns"].items():
             if (meta["type"] not in TEXT_TYPES or meta["oracle_type"] in {"LONG", "XMLTYPE"}
-                    or meta["primary_key"] or column in fk_cols):
+                    or column in fk_cols):
                 continue
             sql_column = quote_identifier(column)
             source = qualified_table(name, table)
