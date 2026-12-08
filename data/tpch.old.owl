@@ -1,0 +1,2311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:prov="http://www.w3.org/ns/prov#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://example.org/ontology#nation_n_nationkey">
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/nation/n_nationkey"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Nation"/>
+    <rdfs:label xml:lang="en">n nationkey</rdfs:label>
+    <rdfs:label xml:lang="en">nation key</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'nation.n_nationkey' with range xsd:integer.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Primary-key identifier of a nation (column nation.n_nationkey, xsd:integer). It is mandatory and unique for every nation. It is a surrogate identifier, not a categorical or ordinal code.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#part_p_type">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'part.p_type' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Type or category of the part (column part.p_type; xsd:string; not null). Categorical textual classification.</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/part/p_type"/>
+    <rdfs:label xml:lang="en">p type</rdfs:label>
+    <rdfs:label xml:lang="en">part type</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Part"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#lineitem_l_tax">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Lineitem"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/lineitem/l_tax"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'lineitem.l_tax' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Tax rate applied to the discounted price, expressed as a fraction (for example, 0.08 means 8 percent). Not null. Source column lineitem.l_tax, of type xsd:decimal.</rdfs:comment>
+    <rdfs:label xml:lang="en">l tax</rdfs:label>
+    <rdfs:label xml:lang="en">tax rate</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#customer_c_mktsegment">
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/customer/c_mktsegment"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'customer.c_mktsegment' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Market segment to which the customer belongs (column customer.c_mktsegment, xsd:string, NOT NULL). This is a categorical attribute. In TPC-H style data the typical values are AUTOMOBILE, BUILDING, FURNITURE, HOUSEHOLD and MACHINERY; these values are not enforced as a closed enumeration.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Customer"/>
+    <rdfs:label xml:lang="en">c mktsegment</rdfs:label>
+    <rdfs:label xml:lang="en">customer market segment</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc6d326235f884b40b7bc96e91a6a169e">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_ps_comment"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#supplier_s_address">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Supplier"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'supplier.s_address' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Postal or street address of the supplier (column supplier.s_address, xsd:string, not null).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">s address</rdfs:label>
+    <rdfs:label xml:lang="en">supplier address</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/supplier/s_address"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#Part">
+    <rdfs:subClassOf rdf:nodeID="Nba6a88601b8f4cee9cdad728638026c7"/>
+    <rdfs:subClassOf rdf:nodeID="N2d9bee2059f44b0ebc67fb5bd830d43c"/>
+    <rdfs:subClassOf rdf:nodeID="N76569e5d0ad74889ae5bbfb1e5164e70"/>
+    <rdfs:subClassOf rdf:nodeID="N3fac0529362f4454a03e5217fffbd7cc"/>
+    <rdfs:subClassOf rdf:nodeID="Nd10ce0421f5548cb90277a21d6c9caa9"/>
+    <rdfs:subClassOf rdf:nodeID="Nbcc78daf9be94567991b460de03d7326"/>
+    <rdfs:subClassOf rdf:nodeID="N4f0bdeddca5044a4babf6937188c6c99"/>
+    <rdfs:subClassOf rdf:nodeID="Nca1cabd83f814fa29b5194bd4cf8d801"/>
+    <rdfs:subClassOf rdf:nodeID="Ncc26ab39deaf435387861367e6589dcd"/>
+    <rdfs:subClassOf rdf:nodeID="Ne2c9ac36ba844632b1beaa0a70d8c8c7"/>
+    <rdfs:subClassOf rdf:nodeID="N268ee08f13a2448e9aae0ce34054dce3"/>
+    <rdfs:subClassOf rdf:nodeID="N887f02dd5a2d47369c95eb53c45491c1"/>
+    <rdfs:subClassOf rdf:nodeID="Nd82f4f8d94ba40eaa6545eeff0f92419"/>
+    <rdfs:subClassOf rdf:nodeID="N9021f530befe40f5b439a302ca3b04db"/>
+    <rdfs:subClassOf rdf:nodeID="N6d8d813dca464fa1917d0306e3bff2be"/>
+    <rdfs:subClassOf rdf:nodeID="Nb7ec2dd530f440cb918ad33f8ab7d8de"/>
+    <rdfs:subClassOf rdf:nodeID="N7c599b8806fb403a87971aa720e72217"/>
+    <rdfs:subClassOf rdf:nodeID="Na51241c434be4d32b94c98d6c537cf30"/>
+    <rdfs:subClassOf rdf:nodeID="N773419fc75524f16be1a5e9fd0d0257d"/>
+    <rdfs:subClassOf rdf:nodeID="N4f0b9cb1118042468496c35599dce100"/>
+    <rdfs:subClassOf rdf:nodeID="N5730062a00ee43e2822f5ff7368b859e"/>
+    <rdfs:subClassOf rdf:nodeID="N108e4ace8dae42ac94c0c410fcddb98b"/>
+    <rdfs:subClassOf rdf:nodeID="N2bef4a4ef9404770b92b22d930a65963"/>
+    <rdfs:subClassOf rdf:nodeID="N66e5acb50d174b55967aa8e90262c2d1"/>
+    <rdfs:subClassOf rdf:nodeID="Nd0e81f049bb54683ae534ed21a98ac6b"/>
+    <rdfs:subClassOf rdf:nodeID="N2a34e38ca79d4da2a4f265cb8473664b"/>
+    <rdfs:subClassOf rdf:nodeID="Ne326bf5c7b054978802f34cd396e0a13"/>
+    <rdfs:subClassOf rdf:nodeID="Nb84b81035f4f4df690d0baad4ab3eb91"/>
+    <rdfs:subClassOf rdf:nodeID="Ne53717c2b5a549b1840892979957c013"/>
+    <rdfs:subClassOf rdf:nodeID="Ndcb777b3c6e6426189c3206fd31ed5ea"/>
+    <rdfs:subClassOf rdf:nodeID="N31e941ceee1d4ea9ba8c2147839a0d3e"/>
+    <rdfs:subClassOf rdf:nodeID="N258f801ad34243069e4b16bb6085d9f7"/>
+    <rdfs:subClassOf rdf:nodeID="N2adf16bae1364fa78e92c1cc64788cd8"/>
+    <rdfs:subClassOf rdf:nodeID="N437fcb37e6344860a7f88ef3f847164b"/>
+    <rdfs:subClassOf rdf:nodeID="Nae558f33a80947249124a18c8e457888"/>
+    <rdfs:subClassOf rdf:nodeID="Na63d6e36d694456e80f741330e43de69"/>
+    <rdfs:subClassOf rdf:nodeID="Ndf63a5d596bd48f5859ab08999b2f6a0"/>
+    <rdfs:label xml:lang="en">Part</rdfs:label>
+    <owl:hasKey rdf:nodeID="Ne4652f7f028647dda582b40f0d053ced"/>
+    <owl:hasKey rdf:nodeID="Nb780cace322b4420a931f8b2ce9d2ad6"/>
+    <rdfs:comment xml:lang="en">Class generated from source table 'part'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A part (product item) that can be supplied and ordered, as recorded in source table 'part'. Each part is uniquely identified by its part key and described by name, manufacturer, brand, type, size, container and retail price.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/part"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2de8e051ce234c44b91b6f7b3dab970d">
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_ps_supplycost"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N16ee927d28a94086abffc547698bd66e">
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_suppkey"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#lineitem_l_shipmode">
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/lineitem/l_shipmode"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'lineitem.l_shipmode' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Categorical mode of transport used to ship the line item. In TPC-H style data, the values are 'REG AIR', 'AIR', 'RAIL', 'SHIP', 'TRUCK', 'MAIL' and 'FOB'. Not null. Source column lineitem.l_shipmode, of type xsd:string.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Lineitem"/>
+    <rdfs:label xml:lang="en">l shipmode</rdfs:label>
+    <rdfs:label xml:lang="en">ship mode</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N76569e5d0ad74889ae5bbfb1e5164e70">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_size"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#Lineitem">
+    <rdfs:subClassOf rdf:nodeID="Nf85a275b1f2c44c4b639a35e9b8d1d4d"/>
+    <rdfs:subClassOf rdf:nodeID="N8fb7ec6f9af74982aae93644160fdbe0"/>
+    <rdfs:subClassOf rdf:nodeID="N1976b874254f4a4dbbeba66085c6083a"/>
+    <rdfs:subClassOf rdf:nodeID="N18412ea799ba42329c04617eef17ad0d"/>
+    <rdfs:subClassOf rdf:nodeID="N68d0dc83c4c3491ea366c729ca8454cc"/>
+    <rdfs:subClassOf rdf:nodeID="N8e55995734db4553a03b12351dfbae46"/>
+    <rdfs:subClassOf rdf:nodeID="N5c1386780feb41329c39519a807513f1"/>
+    <rdfs:subClassOf rdf:nodeID="N334b961aa8ec4801b72449912d4d7466"/>
+    <rdfs:subClassOf rdf:nodeID="Nac3071c7cc9d479f9eb3f44415719630"/>
+    <rdfs:subClassOf rdf:nodeID="Nf60f406d4082494a8b37b192982722df"/>
+    <rdfs:subClassOf rdf:nodeID="Na7c334462abe4d208d0b8fe807a32b7b"/>
+    <rdfs:subClassOf rdf:nodeID="N2a3bee099b4548ddba35382681859495"/>
+    <rdfs:subClassOf rdf:nodeID="N6806f070c8344fdb91cbdc1d42d5d171"/>
+    <rdfs:subClassOf rdf:nodeID="Nef976e182ed94a6fa9932adcc49d77f7"/>
+    <rdfs:subClassOf rdf:nodeID="N9ce7cbceaf0c4754aad8dce2567fdbf5"/>
+    <rdfs:subClassOf rdf:nodeID="N70668e05e7c54cc5b0250b626488fd22"/>
+    <rdfs:subClassOf rdf:nodeID="N687cc8b60ede4f258c522e86a33d7182"/>
+    <rdfs:subClassOf rdf:nodeID="N0b16ba3276354490b3f6d88782899ef0"/>
+    <rdfs:subClassOf rdf:nodeID="Na5a106b1646e46669a1144d24a41a958"/>
+    <rdfs:subClassOf rdf:nodeID="N3aece396b7d4400db6c212bc5401c9f3"/>
+    <rdfs:subClassOf rdf:nodeID="N1c983b842ff64f33b3411c32e6327ccc"/>
+    <rdfs:subClassOf rdf:nodeID="N1c66a1a125dd462e894d24307d88b99e"/>
+    <rdfs:subClassOf rdf:nodeID="Ncc44c46fa3a7435287d9b3f41ec023f5"/>
+    <rdfs:subClassOf rdf:nodeID="Nc819db1e6e5c4941acc42de4154b8028"/>
+    <rdfs:subClassOf rdf:nodeID="Nf43159ec1f694f07bcb76d2945967e7a"/>
+    <rdfs:subClassOf rdf:nodeID="N4d161b8adb4943adbbde8a8b08c2fecb"/>
+    <rdfs:subClassOf rdf:nodeID="Nf4b78aa57dcf4731bc5c4f454378efc7"/>
+    <rdfs:subClassOf rdf:nodeID="N60a4fa4b807949e8844bcb41bace8ce3"/>
+    <rdfs:subClassOf rdf:nodeID="Na6a68b8a538e4e2eb7780d9ccd8fe3ed"/>
+    <rdfs:subClassOf rdf:nodeID="Nc5d3116f8a3a40f7b798156ebdb37fb5"/>
+    <rdfs:subClassOf rdf:nodeID="N48a449d1c5b345d28e9ca7b8d7e36426"/>
+    <rdfs:subClassOf rdf:nodeID="N39020d96274f4a20805f7967f86d61ab"/>
+    <rdfs:subClassOf rdf:nodeID="N3c8fc715f7bd45b8a318d15811a1c146"/>
+    <rdfs:subClassOf rdf:nodeID="Nddb1c04372de4e8a96e2e6562f0f8cb5"/>
+    <rdfs:subClassOf rdf:nodeID="N55c0641d85cf44e6a33f0a66c25c0dc2"/>
+    <rdfs:subClassOf rdf:nodeID="N9500ddbe04c940e68cb52e268c117014"/>
+    <rdfs:subClassOf rdf:nodeID="N238c32fd31c546d0b2a40dfb8293eeaf"/>
+    <rdfs:subClassOf rdf:nodeID="N0808d14d915f46c58d72e9fa9256d5ce"/>
+    <rdfs:subClassOf rdf:nodeID="Nb1c9db1b68b14f60843ef6eafdd7a9df"/>
+    <rdfs:subClassOf rdf:nodeID="N5272f5fdbab74f25b051e7c7144b6015"/>
+    <rdfs:subClassOf rdf:nodeID="N7f97e8221e2b4a618126360c1b5a2de6"/>
+    <rdfs:subClassOf rdf:nodeID="Nf6e5468d3ad6497a80a9be30cfd53746"/>
+    <rdfs:subClassOf rdf:nodeID="N4ed5bebd3b644b0d97b9e98850ba6a29"/>
+    <rdfs:subClassOf rdf:nodeID="Ne7be6caa28324370b9b87099ce4f3c01"/>
+    <rdfs:subClassOf rdf:nodeID="N5bf5120c650c48d5a1643d102bb56b29"/>
+    <rdfs:subClassOf rdf:nodeID="N5ed1d52e23494b4d807d984f96d145ad"/>
+    <rdfs:subClassOf rdf:nodeID="Nb2853c527b6b4451a93ee35f3bbb4e60"/>
+    <rdfs:subClassOf rdf:nodeID="Na3991d6ad3114073b83cc46af10ead86"/>
+    <rdfs:subClassOf rdf:nodeID="Nb571a52873154d18b646cfa56dbb71ad"/>
+    <rdfs:subClassOf rdf:nodeID="N5e8b8cc21c8445d68e2983d9bb8bfd76"/>
+    <rdfs:subClassOf rdf:nodeID="Nc58d6605d5ad44ba817beb96e65d963e"/>
+    <rdfs:subClassOf rdf:nodeID="N34b284b75aec4094afc080ff6c942820"/>
+    <rdfs:subClassOf rdf:nodeID="N61056906a29949e7855ad34f080ff8f0"/>
+    <rdfs:subClassOf rdf:nodeID="Na0290a4c7b664e6a893456bf74a24b71"/>
+    <rdfs:subClassOf rdf:nodeID="Ne8ae0d41ac0a41668cc621adc9a01c91"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment xml:lang="en">Class generated from source table 'lineitem'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A single line of a customer order. Each line item records one part supplied by one supplier, with its quantity, pricing, discount, tax, shipping dates, shipping logistics and return or status flags. A line item is identified by its parent order together with its line number. Derived from source table 'lineitem'.</rdfs:comment>
+    <owl:hasKey rdf:nodeID="N0e19d7bb94b34796847818a625190d5c"/>
+    <owl:hasKey rdf:nodeID="N645d085bd8954ae0ae8157bd5e03bc82"/>
+    <rdfs:label xml:lang="en">Lineitem</rdfs:label>
+    <rdfs:label xml:lang="en">Line Item</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/lineitem"/>
+    <owl:disjointWith rdf:resource="http://example.org/ontology#Partsupp"/>
+    <owl:disjointWith rdf:resource="http://example.org/ontology#Part"/>
+    <owl:disjointWith rdf:resource="http://example.org/ontology#Supplier"/>
+    <owl:disjointWith rdf:resource="http://example.org/ontology#Orders"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#Customer">
+    <rdfs:subClassOf rdf:nodeID="N8bf0000f55a348489feb4a321d507588"/>
+    <rdfs:subClassOf rdf:nodeID="N09902b86ebee47edb18d0aa5434273a6"/>
+    <rdfs:subClassOf rdf:nodeID="N61bfb09bd3f545be9a1eb19aa53aa957"/>
+    <rdfs:subClassOf rdf:nodeID="Nf9f5824589344d8e88733612a0ec8ccd"/>
+    <rdfs:subClassOf rdf:nodeID="N16fa609d55db4eba9be047797f8aba19"/>
+    <rdfs:subClassOf rdf:nodeID="N7e7d630349fa404e8bd8960214fb11b6"/>
+    <rdfs:subClassOf rdf:nodeID="N50252125ce4d433c89f20a30bad4785d"/>
+    <rdfs:subClassOf rdf:nodeID="N6f54e1a90a774f3aac5fb8e3a6fb500d"/>
+    <rdfs:subClassOf rdf:nodeID="Na695d2e8eaf94abfad15d61778b4ceea"/>
+    <rdfs:subClassOf rdf:nodeID="Nb8e0931005d744649daab8aae68f683a"/>
+    <rdfs:subClassOf rdf:nodeID="N7f7aea55aeac401dbcd50bdf96a9862d"/>
+    <rdfs:subClassOf rdf:nodeID="N88d50a5b904c4808948831ea104bcabc"/>
+    <rdfs:subClassOf rdf:nodeID="N43647f8853544cdcbf5f4be070a96868"/>
+    <rdfs:subClassOf rdf:nodeID="Ncda786c17ba04a0bbf94976a2116defb"/>
+    <rdfs:subClassOf rdf:nodeID="N9e196fb9f7554e97bd40b16a27780098"/>
+    <rdfs:subClassOf rdf:nodeID="Nf547de58beaa427fa5bd0c7f258ac9b0"/>
+    <rdfs:subClassOf rdf:nodeID="N8e69270a2b2a4428bd3e7317806aa20e"/>
+    <rdfs:subClassOf rdf:nodeID="Nce501aef6f8d49a8a8145c1f9b192dc6"/>
+    <rdfs:subClassOf rdf:nodeID="N50912ea67ed54f38b06985fae548e52a"/>
+    <rdfs:subClassOf rdf:nodeID="Nd531f6b1692c4c7686282ef2d0897823"/>
+    <rdfs:subClassOf rdf:nodeID="Nba6329e9bc9043eeb520e5fc8f04ed32"/>
+    <rdfs:subClassOf rdf:nodeID="N044a05ba90954227b8643f6b381cee0e"/>
+    <rdfs:subClassOf rdf:nodeID="N568d7954a8594e718898a42f4a88d5a9"/>
+    <rdfs:subClassOf rdf:nodeID="N60db2c0409c04b1d909049d803595668"/>
+    <rdfs:subClassOf rdf:nodeID="N289ad5fe29aa4e389fa1f2751a1f201c"/>
+    <rdfs:subClassOf rdf:nodeID="N896866c7aa4741a3b21d5a386a07edbc"/>
+    <rdfs:subClassOf rdf:nodeID="N3e0a99147e9d4266a307aaf5ee7a1a02"/>
+    <rdfs:subClassOf rdf:nodeID="N4bc41076d9fa497f9e0f94c76dfbd8df"/>
+    <rdfs:subClassOf rdf:nodeID="Nd66eac6add5f4e8393acc6453a26663a"/>
+    <rdfs:subClassOf rdf:nodeID="N2b0183c003ce4c57a3643a6ffa676cc4"/>
+    <rdfs:subClassOf rdf:nodeID="N92502507d5fb48da8cf85fad3ec4f77e"/>
+    <rdfs:subClassOf rdf:nodeID="N198b51f8c6354e808fe18ee40d858dfe"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/customer"/>
+    <rdfs:label xml:lang="en">Customer</rdfs:label>
+    <rdfs:comment xml:lang="en">Class generated from source table 'customer'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A customer that places orders. Each customer is identified by a unique customer key (c_custkey), is located in exactly one nation, and belongs to a market segment. Derived from source table 'customer'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A customer who places orders. Instances are derived from rows of the source table 'customer' and identified by customer.c_custkey.</rdfs:comment>
+    <owl:hasKey rdf:nodeID="N2395bfa72dbc4f0b9f6dbe1034100d65"/>
+    <owl:hasKey rdf:nodeID="Nb5850d92945d4ed2abf6b2fb483a9a86"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8bf0000f55a348489feb4a321d507588">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_comment"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#Orders">
+    <rdfs:subClassOf rdf:nodeID="N595071598a734429bc62dec28eeb54d0"/>
+    <rdfs:subClassOf rdf:nodeID="Ne1ab59e2e56a45b39b1c96e223f63f73"/>
+    <rdfs:subClassOf rdf:nodeID="Nc61b57d40d76439f903410e77a77878e"/>
+    <rdfs:subClassOf rdf:nodeID="N4b9237feeae544ac89dc38617394f67c"/>
+    <rdfs:subClassOf rdf:nodeID="N1cbd79a0d12b4aec9802b59d59a39bb3"/>
+    <rdfs:subClassOf rdf:nodeID="N99faa480f900455c8467ca786f950859"/>
+    <rdfs:subClassOf rdf:nodeID="N6c771de1091946f2b9b49156ab3f1e5a"/>
+    <rdfs:subClassOf rdf:nodeID="N5ee47a5002384078ae3204350050e066"/>
+    <rdfs:subClassOf rdf:nodeID="N2a16a116d8bf49168074c8d13f1e2c23"/>
+    <rdfs:subClassOf rdf:nodeID="Nc816679c201245da94a9d94337445744"/>
+    <rdfs:subClassOf rdf:nodeID="Na8a8ae1d4d58444eab2e7f7453b23831"/>
+    <rdfs:subClassOf rdf:nodeID="Na11e7c6f802e4614bd704d8101430fe2"/>
+    <rdfs:subClassOf rdf:nodeID="N9542dac99ebb45e4bbcd01ed7d70415b"/>
+    <rdfs:subClassOf rdf:nodeID="Nb2c4ae96ca33403da781ebe9a42a96dd"/>
+    <rdfs:subClassOf rdf:nodeID="N85525be1e635409e81df9ad47722a524"/>
+    <rdfs:subClassOf rdf:nodeID="N33264c6d7ca445bd8be2e8533d3cb4ef"/>
+    <rdfs:subClassOf rdf:nodeID="N48224bb03a6e435198d1858017e60c61"/>
+    <rdfs:subClassOf rdf:nodeID="Naaa529f037824a1b837e3f6341e28154"/>
+    <rdfs:subClassOf rdf:nodeID="N35829a7cad574035905045162c5a1bc8"/>
+    <rdfs:subClassOf rdf:nodeID="Nfa317080627e4d039560bfaf4c181e04"/>
+    <rdfs:subClassOf rdf:nodeID="N52ac131908b148aa994af9ecfefe2462"/>
+    <rdfs:subClassOf rdf:nodeID="N061d92c5ab7d4a718283ea4908be4b68"/>
+    <rdfs:subClassOf rdf:nodeID="Nf9d798b8550e4de5902725e3b96c8e46"/>
+    <rdfs:subClassOf rdf:nodeID="N992cf8b050be4a6b82717ba3306cdbba"/>
+    <rdfs:subClassOf rdf:nodeID="N7ff7999f192346518ceec4f364a72ece"/>
+    <rdfs:subClassOf rdf:nodeID="N71cda0377d824be1aad667e7a076cb66"/>
+    <rdfs:subClassOf rdf:nodeID="N657e7e1cb2b14d8299ee4b31814a4211"/>
+    <rdfs:subClassOf rdf:nodeID="N134583d30fc841b9b2cd251ff7a574f7"/>
+    <rdfs:subClassOf rdf:nodeID="Ncb321005230342cd931efdabbc08cbb3"/>
+    <rdfs:subClassOf rdf:nodeID="Nb8559f7641794ab48c646b1a99df2cb6"/>
+    <rdfs:subClassOf rdf:nodeID="Nf3c8ed304f1d4509861ea4b94a16de1f"/>
+    <rdfs:subClassOf rdf:nodeID="N5d9e2a2a0a144d6e9cdcd8dd6a14da21"/>
+    <rdfs:subClassOf rdf:nodeID="Nf0120f2d10004f278c22eb354ab24df2"/>
+    <rdfs:subClassOf rdf:nodeID="Nbdd566b8945843bbb1616333bdce1b4d"/>
+    <rdfs:subClassOf rdf:nodeID="Nf186efa04acc4733be4410faeaa86b63"/>
+    <rdfs:subClassOf rdf:nodeID="N7e5600c2afd0420b844fa49babf06a0d"/>
+    <rdfs:subClassOf rdf:nodeID="Nc5ff89dad3f24a7d9dd96163650338c2"/>
+    <rdfs:subClassOf rdf:nodeID="N54e333e185b5430bae6541f304fb9d43"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment xml:lang="en">Class generated from source table 'orders'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A customer order. Each instance corresponds to one row of the source table 'orders' and is uniquely identified by the primary key o_orderkey. Each order is placed by exactly one customer and has a status, total price, order date, order priority, clerk, shipping priority, and free-text comment.</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/orders"/>
+    <owl:hasKey rdf:nodeID="N058bbb70beb44743bbbe7649f66489b3"/>
+    <owl:hasKey rdf:nodeID="Na01aea87167f4a628b16f0e159455d78"/>
+    <rdfs:label xml:lang="en">Orders</rdfs:label>
+    <rdfs:label xml:lang="en">Order</rdfs:label>
+    <owl:disjointWith rdf:resource="http://example.org/ontology#Customer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#orders_o_orderstatus">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Orders"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">o orderstatus</rdfs:label>
+    <rdfs:label xml:lang="en">order status</rdfs:label>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'orders.o_orderstatus' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Status of the order (column orders.o_orderstatus, xsd:string, not null). Categorical code; in TPC-H style data typically 'O' (open), 'F' (fulfilled), or 'P' (partially fulfilled). No enumeration is enforced because no documentation was retrieved.</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/orders/o_orderstatus"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4d161b8adb4943adbbde8a8b08c2fecb">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_tax"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#customer_c_phone">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'customer.c_phone' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Telephone number of the customer (column customer.c_phone, xsd:string, NOT NULL).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Customer"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/customer/c_phone"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">c phone</rdfs:label>
+    <rdfs:label xml:lang="en">customer phone number</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#partsupp_ps_availqty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'partsupp.ps_availqty' with range xsd:integer.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The quantity of the part that the supplier currently has available. This is a numeric count, not a categorical or ordinal code. Not nullable. Source column partsupp.ps_availqty; datatype xsd:integer.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Partsupp"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/partsupp/ps_availqty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">ps availqty</rdfs:label>
+    <rdfs:label xml:lang="en">partsupp ps availqty</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#region_r_regionkey">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'region.r_regionkey' with range xsd:integer.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Primary key of the region. This is a surrogate integer identifier that uniquely identifies a region. It is an identifier, not a categorical or ordinal code. Source column region.r_regionkey (xsd:integer, NOT NULL, PRIMARY KEY).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Region"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/region/r_regionkey"/>
+    <rdfs:label xml:lang="en">r regionkey</rdfs:label>
+    <rdfs:label xml:lang="en">region key</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N87533b2f2bef4a728901d789c74495f2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_hasPart"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Part"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#Supplier">
+    <owl:hasKey rdf:nodeID="N19ef9f2dbdfa48e4938f096fab99f947"/>
+    <owl:hasKey rdf:nodeID="N3b5fc19cd67646a0a75db28888484e7f"/>
+    <rdfs:subClassOf rdf:nodeID="N16ee927d28a94086abffc547698bd66e"/>
+    <rdfs:subClassOf rdf:nodeID="N570aaaf6380f4197969acefb73f719c6"/>
+    <rdfs:subClassOf rdf:nodeID="Nc71b35d4a6dd4e47bf0682d68a0ea3e1"/>
+    <rdfs:subClassOf rdf:nodeID="N045284d91865439c96953185003e3008"/>
+    <rdfs:subClassOf rdf:nodeID="N62875d17eee9405bb914287a0d736dc5"/>
+    <rdfs:subClassOf rdf:nodeID="N28195aa3822242efbbfbfd727c72d7ea"/>
+    <rdfs:subClassOf rdf:nodeID="Na63555a023154fd589188562d8b4606c"/>
+    <rdfs:subClassOf rdf:nodeID="Nb4b8399726c64ebabb57cb9ccd8ad1d0"/>
+    <rdfs:subClassOf rdf:nodeID="Nd152db140d924daa8b0cdb0712e4b034"/>
+    <rdfs:subClassOf rdf:nodeID="Neef58508d51445afb1b30856aaaacfda"/>
+    <rdfs:subClassOf rdf:nodeID="N1ed9e0d85ca1492db9938a79ec739a7b"/>
+    <rdfs:subClassOf rdf:nodeID="N11a78ae780f348e9b099659088cd8ad7"/>
+    <rdfs:subClassOf rdf:nodeID="N4fa5d83aa36e4d3e8bff6209843c42b0"/>
+    <rdfs:subClassOf rdf:nodeID="Neb49c462693b43e199386ab9b8b1033a"/>
+    <rdfs:subClassOf rdf:nodeID="N4ced79fac943425f8393bc615305529a"/>
+    <rdfs:subClassOf rdf:nodeID="N548ad145f3644d92b1fe76807b2c00fa"/>
+    <rdfs:subClassOf rdf:nodeID="Na1d494e00ae34a08b51c9349329b0e80"/>
+    <rdfs:subClassOf rdf:nodeID="N91caabaa51d5443f96da869b522c5bef"/>
+    <rdfs:subClassOf rdf:nodeID="N10ebb34ff2bb4320bdb1caf772166370"/>
+    <rdfs:subClassOf rdf:nodeID="N88ce84a4f22c43d0913d288f394d7c23"/>
+    <rdfs:subClassOf rdf:nodeID="N862e975318b24a999bcb152e900a9c06"/>
+    <rdfs:subClassOf rdf:nodeID="Nacaade98bb9b408ba83e777225d2c980"/>
+    <rdfs:subClassOf rdf:nodeID="Nfb6e8eb4a3fc472da413dd657e7fe4a2"/>
+    <rdfs:subClassOf rdf:nodeID="Nce0f22cd63784220b06e73b8eaeefcc7"/>
+    <rdfs:subClassOf rdf:nodeID="N3ac391b271b145539834a98f198bf652"/>
+    <rdfs:subClassOf rdf:nodeID="N04debb9b13bf4245b1ef4e86d118f99b"/>
+    <rdfs:subClassOf rdf:nodeID="N1da856c6660048e785791d014fd16482"/>
+    <rdfs:subClassOf rdf:nodeID="Nddf55e4237ea47ffa63d9875507a22d2"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/supplier"/>
+    <rdfs:comment xml:lang="en">Class generated from source table 'supplier'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A supplier: a business entity that supplies parts. Each supplier is identified by the primary key s_suppkey. It has a name, address, phone number, account balance and free-text comment, and it is located in exactly one nation. Generated from source table 'supplier'.</rdfs:comment>
+    <rdfs:label xml:lang="en">Supplier</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#orders_o_orderdate">
+    <rdfs:label xml:lang="en">o orderdate</rdfs:label>
+    <rdfs:label xml:lang="en">order date</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/orders/o_orderdate"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Orders"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'orders.o_orderdate' with range xsd:date.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Calendar date on which the order was placed (column orders.o_orderdate, xsd:date, not null).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbb0c310ca1d64c0eb77ae91922f1a1dd">
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Region"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#nation_hasRegion"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#Nation">
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/nation"/>
+    <rdfs:comment xml:lang="en">Class generated from source table 'nation'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A nation (country) recorded in the source table 'nation'. Each nation is identified by a unique integer nation key, has a mandatory name, belongs to exactly one geographic region, and may carry a free-text comment.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A nation (country) referenced by customers through the foreign key customer.c_nationkey to nation.n_nationkey.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A nation (country) referenced by suppliers through the foreign key supplier.s_nationkey -&gt; nation.n_nationkey. Generated from source table 'nation'.</rdfs:comment>
+    <rdfs:subClassOf rdf:nodeID="N39bce2a1a4f14689a1caf61f10054a5a"/>
+    <rdfs:subClassOf rdf:nodeID="Nfee0b5cec7be479596271e9ce1cdebfe"/>
+    <rdfs:subClassOf rdf:nodeID="N564d75eb8bd44c11a0679a0ce0af46da"/>
+    <rdfs:subClassOf rdf:nodeID="N286b830154224adc83c29dfad3187e43"/>
+    <rdfs:subClassOf rdf:nodeID="Ne12a49f7564b422eb93c17ce80ad853c"/>
+    <rdfs:subClassOf rdf:nodeID="Nd3755f08c9e044aabb049353affdcb3e"/>
+    <rdfs:subClassOf rdf:nodeID="Ndfa1e91f56e643f18de55fe2d11744bc"/>
+    <rdfs:subClassOf rdf:nodeID="N6f09892ca47d4b4aa9cea90ae34f55ba"/>
+    <rdfs:subClassOf rdf:nodeID="N8715c3638e514191a2d923b169d938e4"/>
+    <rdfs:subClassOf rdf:nodeID="N328dc7c81446498faa33777271569661"/>
+    <rdfs:subClassOf rdf:nodeID="Nbb0c310ca1d64c0eb77ae91922f1a1dd"/>
+    <rdfs:subClassOf rdf:nodeID="N17ed18154b104e118d6b6b9ffa2a2555"/>
+    <rdfs:subClassOf rdf:nodeID="Nef91e538537e4760a50115214ca91734"/>
+    <rdfs:subClassOf rdf:nodeID="Na7becdb38d2640929b6e52e12521be3c"/>
+    <owl:hasKey rdf:nodeID="N6dbba465f6f64b69bcf9646d6eec8556"/>
+    <owl:hasKey rdf:nodeID="Nfa6e96efe4dc4dc18f1b289b7e74cb08"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Nation</rdfs:label>
+    <owl:disjointWith rdf:resource="http://example.org/ontology#Region"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#orders_o_comment">
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/orders/o_comment"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'orders.o_comment' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Free-text comment attached to the order (column orders.o_comment, xsd:string, not null).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Orders"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">o comment</rdfs:label>
+    <rdfs:label xml:lang="en">order comment</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#partsupp_hasSupplier">
+    <rdfs:range rdf:resource="http://example.org/ontology#Supplier"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/partsupp/ps_suppkey"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Partsupp"/>
+    <rdfs:comment xml:lang="en">Object property generated from foreign key 'partsupp.ps_suppkey' referencing 'supplier.s_suppkey'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a part-supplier offer to the supplier that provides the part. Derived from the foreign key partsupp.ps_suppkey referencing supplier.s_suppkey. This column is part of the composite primary key, so it is mandatory and single-valued.</rdfs:comment>
+    <rdfs:label xml:lang="en">partsupp has Supplier</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#lineitem_hasSupplier">
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/lineitem/l_suppkey"/>
+    <rdfs:comment xml:lang="en">Object property generated from foreign key 'lineitem.l_suppkey' referencing 'supplier.s_suppkey'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a line item to the supplier fulfilling it. Derived from the foreign key lineitem.l_suppkey referencing supplier.s_suppkey. Not null, so each line item refers to exactly one supplier.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Lineitem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://example.org/ontology#Supplier"/>
+    <rdfs:label xml:lang="en">lineitem has Supplier</rdfs:label>
+    <rdfs:label xml:lang="en">has supplier</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#lineitem_l_shipinstruct">
+    <rdfs:label xml:lang="en">l shipinstruct</rdfs:label>
+    <rdfs:label xml:lang="en">shipping instruction</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Lineitem"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'lineitem.l_shipinstruct' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Categorical shipping instruction for the line item. In TPC-H style data, the values are 'DELIVER IN PERSON', 'COLLECT COD', 'NONE' and 'TAKE BACK RETURN'. Not null. Source column lineitem.l_shipinstruct, of type xsd:string.</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/lineitem/l_shipinstruct"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na3991d6ad3114073b83cc46af10ead86">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_shipinstruct"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#customer_c_acctbal">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'customer.c_acctbal' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Current account balance of the customer as a monetary amount (column customer.c_acctbal, xsd:decimal, NOT NULL). The value may be negative, which indicates a debit balance.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">c acctbal</rdfs:label>
+    <rdfs:label xml:lang="en">customer account balance</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Customer"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/customer/c_acctbal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N70668e05e7c54cc5b0250b626488fd22">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_quantity"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc71b35d4a6dd4e47bf0682d68a0ea3e1">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_comment"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N60db2c0409c04b1d909049d803595668">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_hasNation"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Nation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#Region">
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/region"/>
+    <rdfs:subClassOf rdf:nodeID="N0b2b4e245ea34678a730b56aefd5fba7"/>
+    <rdfs:subClassOf rdf:nodeID="N6dd9a379fa824d11af276155464c33b9"/>
+    <rdfs:subClassOf rdf:nodeID="N5b74ab060d464a12a69d80196546660f"/>
+    <rdfs:subClassOf rdf:nodeID="N47c6e245c4bd4f2081fd07970547374a"/>
+    <rdfs:subClassOf rdf:nodeID="Nba36274c6c3c46ea8400613a1c43c42d"/>
+    <rdfs:subClassOf rdf:nodeID="Nd24dda632caa40058f4884e652f082c1"/>
+    <rdfs:subClassOf rdf:nodeID="N697d543d009c4be68e660a23e556e32d"/>
+    <rdfs:subClassOf rdf:nodeID="Ndf9fa32b320142b3b01385e1c7adf41f"/>
+    <rdfs:subClassOf rdf:nodeID="N297c4f515d8845139bc8ca0b5c3adc6e"/>
+    <rdfs:subClassOf rdf:nodeID="Ncf0170401c6d43548ad11e7440b46d2c"/>
+    <rdfs:subClassOf rdf:nodeID="Nc979de4586424d58b669c24617b9ecd8"/>
+    <rdfs:subClassOf rdf:nodeID="N9faca15b91ff483fa7ad543e8315d1a4"/>
+    <rdfs:subClassOf rdf:nodeID="N44a7515ea2264b12b04ff2d6f137b9e1"/>
+    <rdfs:comment xml:lang="en">Class generated from source table 'region'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A geographic region, such as a continent or major world area, used to group nations. Each instance corresponds to one row of the source table 'region' and is uniquely identified by its region key (r_regionkey).</rdfs:comment>
+    <rdfs:comment xml:lang="en">A geographic region recorded in the source table 'region'. Each region is identified by a unique integer region key and groups one or more nations.</rdfs:comment>
+    <rdfs:label xml:lang="en">Region</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:hasKey rdf:nodeID="N322243e0e5944c03a9ec348d204cc4dd"/>
+    <owl:hasKey rdf:nodeID="N01dede2400e94b7b8b235e992b370604"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4bc41076d9fa497f9e0f94c76dfbd8df">
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_name"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#orders_o_orderkey">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Orders"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'orders.o_orderkey' with range xsd:integer.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Primary key of the order (column orders.o_orderkey, xsd:integer, not null). Uniquely identifies an order and serves as the OWL key for the class Orders.</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/orders/o_orderkey"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label xml:lang="en">o orderkey</rdfs:label>
+    <rdfs:label xml:lang="en">order key</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1ed9e0d85ca1492db9938a79ec739a7b">
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_phone"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0e19d7bb94b34796847818a625190d5c">
+    <rdf:rest rdf:nodeID="N8ca7ca8922fc4328bcd7c7be1d339417"/>
+    <rdf:first rdf:resource="http://example.org/ontology#lineitem_hasOrders"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N297c4f515d8845139bc8ca0b5c3adc6e">
+    <owl:onProperty rdf:resource="http://example.org/ontology#region_r_name"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc5ff89dad3f24a7d9dd96163650338c2">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_comment"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#part_p_container">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Part"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/part/p_container"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'part.p_container' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Container or packaging type in which the part is shipped (column part.p_container; xsd:string; not null). Categorical value.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">p container</rdfs:label>
+    <rdfs:label xml:lang="en">part container</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#supplier_hasNation">
+    <rdfs:comment xml:lang="en">Object property generated from foreign key 'supplier.s_nationkey' referencing 'nation.n_nationkey'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a supplier to the nation in which it is located. Derived from the foreign key supplier.s_nationkey -&gt; nation.n_nationkey (not null). Each supplier has exactly one nation.</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/supplier/s_nationkey"/>
+    <rdfs:label xml:lang="en">supplier has Nation</rdfs:label>
+    <rdfs:label xml:lang="en">supplier has nation</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://example.org/ontology#Nation"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Supplier"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#nation_n_name">
+    <rdfs:label xml:lang="en">n name</rdfs:label>
+    <rdfs:label xml:lang="en">nation name</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'nation.n_name' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Name of the nation (column nation.n_name, xsd:string). The value is mandatory, and each nation has exactly one name.</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/nation/n_name"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Nation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#part_p_size">
+    <rdfs:label xml:lang="en">p size</rdfs:label>
+    <rdfs:label xml:lang="en">part size</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/part/p_size"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Part"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'part.p_size' with range xsd:integer.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Size of the part (column part.p_size; xsd:integer; not null). Numeric magnitude measure, not a categorical code; no unit is documented in the source.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6f54e1a90a774f3aac5fb8e3a6fb500d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_mktsegment"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3aece396b7d4400db6c212bc5401c9f3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Orders"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_hasOrders"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#supplier_s_comment">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Supplier"/>
+    <rdfs:label xml:lang="en">s comment</rdfs:label>
+    <rdfs:label xml:lang="en">supplier comment</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/supplier/s_comment"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'supplier.s_comment' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Free-text remark about the supplier (column supplier.s_comment, xsd:string, not null).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#nation_hasRegion">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Nation"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/nation/n_regionkey"/>
+    <rdfs:label xml:lang="en">nation has Region</rdfs:label>
+    <rdfs:label xml:lang="en">nation has region</rdfs:label>
+    <rdfs:range rdf:resource="http://example.org/ontology#Region"/>
+    <rdfs:comment xml:lang="en">Object property generated from foreign key 'nation.n_regionkey' referencing 'region.r_regionkey'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a nation to the geographic region it belongs to. It is derived from the non-null foreign key nation.n_regionkey, which references region.r_regionkey. Every nation belongs to exactly one region.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb59e5c992ce24dd8899e9c93a9187953">
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_hasPart"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Part"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N044a05ba90954227b8643f6b381cee0e">
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_phone"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#Partsupp">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:nodeID="N0ab7180c0f204ca0b935b27863e7d3ad"/>
+    <rdfs:subClassOf rdf:nodeID="N9e78743b243c41538115a5ba812b2045"/>
+    <rdfs:subClassOf rdf:nodeID="N30978268681e4efe8846a6dff87df1db"/>
+    <rdfs:subClassOf rdf:nodeID="Nc6d326235f884b40b7bc96e91a6a169e"/>
+    <rdfs:subClassOf rdf:nodeID="N7097372626974fa1a9a5a92192d57831"/>
+    <rdfs:subClassOf rdf:nodeID="Ndcd7062a15d2491c9cc83b9912cbe060"/>
+    <rdfs:subClassOf rdf:nodeID="Nd35de4c6cace4b5da1d63a31809e0f82"/>
+    <rdfs:subClassOf rdf:nodeID="Nf8a73e7628f747758774512456620871"/>
+    <rdfs:subClassOf rdf:nodeID="N5791fcc54cac4c1484cf12459856ff84"/>
+    <rdfs:subClassOf rdf:nodeID="Nb363cd847a624ab39f8feed0fade21ff"/>
+    <rdfs:subClassOf rdf:nodeID="N87533b2f2bef4a728901d789c74495f2"/>
+    <rdfs:subClassOf rdf:nodeID="Nb59e5c992ce24dd8899e9c93a9187953"/>
+    <rdfs:subClassOf rdf:nodeID="N9ae7c6380a9c48e8b902646f8828d1a2"/>
+    <rdfs:subClassOf rdf:nodeID="N9a7af3a1b8724312ba40f31e39cea4d0"/>
+    <rdfs:subClassOf rdf:nodeID="Nde87354ce53d4e71a4da8db8dd6bd65e"/>
+    <rdfs:subClassOf rdf:nodeID="N09559efaa3944324a64ee35dd817fdd5"/>
+    <rdfs:subClassOf rdf:nodeID="Nba7aed38590a4ae89e71ee1f0469f683"/>
+    <rdfs:subClassOf rdf:nodeID="N2de8e051ce234c44b91b6f7b3dab970d"/>
+    <rdfs:subClassOf rdf:nodeID="N2b47c7372d7a47ef80514418eefdf7d3"/>
+    <rdfs:subClassOf rdf:nodeID="N457f4b2eddda467fb1d696cf70620ed1"/>
+    <rdfs:subClassOf rdf:nodeID="Nfa6f9136ce3b4bacae6d28c391537b22"/>
+    <rdfs:subClassOf rdf:nodeID="N8a5dd13d3da940d990acec37302807d2"/>
+    <rdfs:subClassOf rdf:nodeID="Nc3fabc2499a84cc485cc645f013ae10e"/>
+    <rdfs:subClassOf rdf:nodeID="N569f2e6f0a394010a8b1cd479e8c04d2"/>
+    <rdfs:subClassOf rdf:nodeID="N8d04dd890f004712ae67487b0645c1e7"/>
+    <rdfs:comment xml:lang="en">Class generated from source table 'partsupp'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">An association between a part and a supplier. It records the quantity of the part that the supplier has available and the supplier's unit cost for that part. Each instance is uniquely identified by the combination of its part and its supplier, which together form the composite primary key (ps_partkey, ps_suppkey). Generated from source table 'partsupp'.</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/partsupp"/>
+    <owl:hasKey rdf:nodeID="Nec1d777e78ad499eaa5267759e33f606"/>
+    <owl:hasKey rdf:nodeID="N32a7944cadd742fa8cc7701883445021"/>
+    <rdfs:label xml:lang="en">Partsupp</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N92502507d5fb48da8cf85fad3ec4f77e">
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_address"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3e0a99147e9d4266a307aaf5ee7a1a02">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_mktsegment"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc5d3116f8a3a40f7b798156ebdb37fb5">
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Partsupp"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_hasPartsupp"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N30978268681e4efe8846a6dff87df1db">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_hasPart"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Part"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nef976e182ed94a6fa9932adcc49d77f7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_hasPart"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Part"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N134583d30fc841b9b2cd251ff7a574f7">
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Customer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_hasCustomer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na11e7c6f802e4614bd704d8101430fe2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_comment"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1976b874254f4a4dbbeba66085c6083a">
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_quantity"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6806f070c8344fdb91cbdc1d42d5d171">
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_comment"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndcb777b3c6e6426189c3206fd31ed5ea">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_name"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4ced79fac943425f8393bc615305529a">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_address"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N68d0dc83c4c3491ea366c729ca8454cc">
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Part"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_hasPart"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#lineitem_hasOrders">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Lineitem"/>
+    <rdfs:comment xml:lang="en">Object property generated from foreign key 'lineitem.l_orderkey' referencing 'orders.o_orderkey'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a line item to the order it belongs to. Derived from the foreign key lineitem.l_orderkey referencing orders.o_orderkey. Not null and part of the primary key of lineitem, so every line item belongs to exactly one order.</rdfs:comment>
+    <rdfs:label xml:lang="en">lineitem has Orders</rdfs:label>
+    <rdfs:label xml:lang="en">belongs to order</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/lineitem/l_orderkey"/>
+    <rdfs:range rdf:resource="http://example.org/ontology#Orders"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3c8fc715f7bd45b8a318d15811a1c146">
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_commitdate"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7097372626974fa1a9a5a92192d57831">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_ps_supplycost"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#orders_o_shippriority">
+    <rdfs:label xml:lang="en">o shippriority</rdfs:label>
+    <rdfs:label xml:lang="en">shipping priority</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/orders/o_shippriority"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Orders"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'orders.o_shippriority' with range xsd:integer.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Shipping priority of the order (column orders.o_shippriority, xsd:integer, not null). Integer-coded ordinal priority; in TPC-H style data this is typically 0 for all orders. No documented code list was retrieved.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N35829a7cad574035905045162c5a1bc8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_orderpriority"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nba6329e9bc9043eeb520e5fc8f04ed32">
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Nation"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_hasNation"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndcd7062a15d2491c9cc83b9912cbe060">
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_ps_availqty"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb1c9db1b68b14f60843ef6eafdd7a9df">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_linestatus"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#customer_c_comment">
+    <rdfs:label xml:lang="en">c comment</rdfs:label>
+    <rdfs:label xml:lang="en">customer comment</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Customer"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/customer/c_comment"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'customer.c_comment' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Free-text remark about the customer (column customer.c_comment, xsd:string, NOT NULL).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9ae7c6380a9c48e8b902646f8828d1a2">
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_ps_comment"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6f09892ca47d4b4aa9cea90ae34f55ba">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#nation_n_nationkey"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N10ebb34ff2bb4320bdb1caf772166370">
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_comment"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#part_p_brand">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'part.p_brand' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Brand under which the part is marketed (column part.p_brand; xsd:string; not null). Categorical value.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">p brand</rdfs:label>
+    <rdfs:label xml:lang="en">part brand</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Part"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/part/p_brand"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncc26ab39deaf435387861367e6589dcd">
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_name"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N48224bb03a6e435198d1858017e60c61">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_orderdate"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb8e0931005d744649daab8aae68f683a">
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_acctbal"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#lineitem_l_discount">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Lineitem"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'lineitem.l_discount' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Discount rate applied to the extended price, expressed as a fraction (for example, 0.05 means 5 percent). Not null. Source column lineitem.l_discount, of type xsd:decimal.</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/lineitem/l_discount"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">l discount</rdfs:label>
+    <rdfs:label xml:lang="en">discount</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne326bf5c7b054978802f34cd396e0a13">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_container"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N61bfb09bd3f545be9a1eb19aa53aa957">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_custkey"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#part_p_name">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Part"/>
+    <rdfs:label xml:lang="en">p name</rdfs:label>
+    <rdfs:label xml:lang="en">part name</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/part/p_name"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'part.p_name' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Descriptive name of the part (column part.p_name; xsd:string; not null).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9e78743b243c41538115a5ba812b2045">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_ps_comment"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5c1386780feb41329c39519a807513f1">
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Supplier"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_hasSupplier"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3b5fc19cd67646a0a75db28888484e7f">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://example.org/ontology#supplier_s_suppkey"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#customer_c_name">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">c name</rdfs:label>
+    <rdfs:label xml:lang="en">customer name</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/customer/c_name"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'customer.c_name' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Name of the customer (column customer.c_name, xsd:string, NOT NULL).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Customer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd10ce0421f5548cb90277a21d6c9caa9">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_type"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nddb1c04372de4e8a96e2e6562f0f8cb5">
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_hasPartsupp"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Partsupp"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8a5dd13d3da940d990acec37302807d2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_hasPart"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onClass rdf:resource="http://example.org/ontology#Part"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#region_r_name">
+    <rdfs:label xml:lang="en">r name</rdfs:label>
+    <rdfs:label xml:lang="en">region name</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Region"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'region.r_name' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Human-readable name of the region (for example, a continent or world area). Source column region.r_name (xsd:string, NOT NULL).</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/region/r_name"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9a7af3a1b8724312ba40f31e39cea4d0">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_hasSupplier"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Supplier"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#partsupp_hasPart">
+    <rdfs:comment xml:lang="en">Object property generated from foreign key 'partsupp.ps_partkey' referencing 'part.p_partkey'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a part-supplier offer to the part being supplied. Derived from the foreign key partsupp.ps_partkey referencing part.p_partkey. This column is part of the composite primary key, so it is mandatory and single-valued.</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/partsupp/ps_partkey"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Partsupp"/>
+    <rdfs:label xml:lang="en">partsupp has Part</rdfs:label>
+    <rdfs:range rdf:resource="http://example.org/ontology#Part"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N457f4b2eddda467fb1d696cf70620ed1">
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_ps_supplycost"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0b2b4e245ea34678a730b56aefd5fba7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#region_r_name"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#lineitem_l_linenumber">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'lineitem.l_linenumber' with range xsd:integer.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Ordinal position of the line item within its parent order, starting at 1. Together with the parent order, it forms the primary key of lineitem. Not null. Source column lineitem.l_linenumber, of type xsd:integer.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Lineitem"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/lineitem/l_linenumber"/>
+    <rdfs:label xml:lang="en">l linenumber</rdfs:label>
+    <rdfs:label xml:lang="en">line number</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd24dda632caa40058f4884e652f082c1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#region_r_comment"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne7be6caa28324370b9b87099ce4f3c01">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_receiptdate"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na695d2e8eaf94abfad15d61778b4ceea">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_name"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4fa5d83aa36e4d3e8bff6209843c42b0">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_suppkey"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7c599b8806fb403a87971aa720e72217">
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_retailprice"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6dbba465f6f64b69bcf9646d6eec8556">
+    <rdf:first rdf:resource="http://example.org/ontology#nation_n_nationkey"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9500ddbe04c940e68cb52e268c117014">
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_commitdate"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na1d494e00ae34a08b51c9349329b0e80">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_address"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb363cd847a624ab39f8feed0fade21ff">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_ps_availqty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc58d6605d5ad44ba817beb96e65d963e">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_discount"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N01dede2400e94b7b8b235e992b370604">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://example.org/ontology#region_r_regionkey"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#customer_c_address">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'customer.c_address' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Postal or street address of the customer as free text (column customer.c_address, xsd:string, NOT NULL).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">c address</rdfs:label>
+    <rdfs:label xml:lang="en">customer address</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/customer/c_address"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Customer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9021f530befe40f5b439a302ca3b04db">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_mfgr"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nde87354ce53d4e71a4da8db8dd6bd65e">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_ps_availqty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N99faa480f900455c8467ca786f950859">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_totalprice"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#partsupp_ps_supplycost">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Partsupp"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'partsupp.ps_supplycost' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">The unit cost the supplier charges for the part. Not nullable. Source column partsupp.ps_supplycost; datatype xsd:decimal.</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/partsupp/ps_supplycost"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">ps supplycost</rdfs:label>
+    <rdfs:label xml:lang="en">partsupp ps supplycost</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2b0183c003ce4c57a3643a6ffa676cc4">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_acctbal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd66eac6add5f4e8393acc6453a26663a">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_mktsegment"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9e196fb9f7554e97bd40b16a27780098">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_hasNation"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Nation"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8fb7ec6f9af74982aae93644160fdbe0">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_shipmode"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N55c0641d85cf44e6a33f0a66c25c0dc2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_shipdate"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N887f02dd5a2d47369c95eb53c45491c1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_comment"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd531f6b1692c4c7686282ef2d0897823">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_comment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#lineitem_hasPartsupp">
+    <rdfs:label xml:lang="en">lineitem has Partsupp</rdfs:label>
+    <rdfs:label xml:lang="en">has part-supplier offering</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/lineitem/__fk__l_partkey+l_suppkey"/>
+    <rdfs:comment xml:lang="en">Composite foreign-key relationship: columns (l_partkey, l_suppkey) of lineitem together reference partsupp(ps_partkey, ps_suppkey). The member columns remain data properties.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a line item to the part-supplier offering it was sourced from. Derived from the composite foreign key (lineitem.l_partkey, lineitem.l_suppkey) referencing partsupp(ps_partkey, ps_suppkey). The referenced offering combines the same part and supplier that the line item references individually.</rdfs:comment>
+    <rdfs:range rdf:resource="http://example.org/ontology#Partsupp"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Lineitem"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3ac391b271b145539834a98f198bf652">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_phone"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9faca15b91ff483fa7ad543e8315d1a4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#region_r_regionkey"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#supplier_s_name">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/supplier/s_name"/>
+    <rdfs:label xml:lang="en">s name</rdfs:label>
+    <rdfs:label xml:lang="en">supplier name</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Supplier"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'supplier.s_name' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Name of the supplier (column supplier.s_name, xsd:string, not null).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc3fabc2499a84cc485cc645f013ae10e">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_ps_availqty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#lineitem_l_shipdate">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'lineitem.l_shipdate' with range xsd:date.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Date on which the line item was shipped. Not null. Source column lineitem.l_shipdate, of type xsd:date.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:label xml:lang="en">l shipdate</rdfs:label>
+    <rdfs:label xml:lang="en">ship date</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Lineitem"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/lineitem/l_shipdate"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N50252125ce4d433c89f20a30bad4785d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_name"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#supplier_s_suppkey">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'supplier.s_suppkey' with range xsd:integer.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Primary-key identifier of the supplier (column supplier.s_suppkey, xsd:integer, not null). This is a surrogate identifier, not a categorical or ordinal code.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/supplier/s_suppkey"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Supplier"/>
+    <rdfs:label xml:lang="en">s suppkey</rdfs:label>
+    <rdfs:label xml:lang="en">supplier key</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#lineitem_l_extendedprice">
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/lineitem/l_extendedprice"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Lineitem"/>
+    <rdfs:label xml:lang="en">l extendedprice</rdfs:label>
+    <rdfs:label xml:lang="en">extended price</rdfs:label>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'lineitem.l_extendedprice' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Gross line price before discount and tax, typically the quantity multiplied by the part's retail price. Not null. Source column lineitem.l_extendedprice, of type xsd:decimal.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na51241c434be4d32b94c98d6c537cf30">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_brand"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf43159ec1f694f07bcb76d2945967e7a">
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_receiptdate"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#lineitem_l_receiptdate">
+    <rdfs:label xml:lang="en">l receiptdate</rdfs:label>
+    <rdfs:label xml:lang="en">receipt date</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/lineitem/l_receiptdate"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Lineitem"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'lineitem.l_receiptdate' with range xsd:date.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Date on which the customer received the line item. Not null. Source column lineitem.l_receiptdate, of type xsd:date.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#part_p_partkey">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'part.p_partkey' with range xsd:integer.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Primary key identifier of a part (column part.p_partkey; xsd:integer; not null; primary key). Used as the OWL key for Part.</rdfs:comment>
+    <rdfs:label xml:lang="en">p partkey</rdfs:label>
+    <rdfs:label xml:lang="en">part key</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/part/p_partkey"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Part"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N697d543d009c4be68e660a23e556e32d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#region_r_regionkey"/>
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9ce7cbceaf0c4754aad8dce2567fdbf5">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_returnflag"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb2853c527b6b4451a93ee35f3bbb4e60">
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_hasPartsupp"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Partsupp"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#part_p_comment">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'part.p_comment' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Free-text comment about the part (column part.p_comment; xsd:string; not null).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Part"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/part/p_comment"/>
+    <rdfs:label xml:lang="en">p comment</rdfs:label>
+    <rdfs:label xml:lang="en">part comment</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6dd9a379fa824d11af276155464c33b9">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#region_r_regionkey"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#region_r_comment">
+    <rdfs:label xml:lang="en">r comment</rdfs:label>
+    <rdfs:label xml:lang="en">region comment</rdfs:label>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'region.r_comment' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Optional free-text remark describing the region. Source column region.r_comment (xsd:string, nullable).</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/region/r_comment"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Region"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N66e5acb50d174b55967aa8e90262c2d1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_partkey"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N33264c6d7ca445bd8be2e8533d3cb4ef">
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_orderpriority"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N687cc8b60ede4f258c522e86a33d7182">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_hasOrders"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Orders"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#orders_hasCustomer">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Orders"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:comment xml:lang="en">Object property generated from foreign key 'orders.o_custkey' referencing 'customer.c_custkey'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links an order to the customer who placed it. Derived from the foreign key orders.o_custkey referencing customer.c_custkey (not null), so every order has exactly one customer.</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/orders/o_custkey"/>
+    <rdfs:range rdf:resource="http://example.org/ontology#Customer"/>
+    <rdfs:label xml:lang="en">orders has Customer</rdfs:label>
+    <rdfs:label xml:lang="en">has customer</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2d9bee2059f44b0ebc67fb5bd830d43c">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_retailprice"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#lineitem_l_returnflag">
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/lineitem/l_returnflag"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'lineitem.l_returnflag' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Categorical single-character code giving the return status of the line item. In TPC-H style data, 'R' means returned, 'A' means accepted and 'N' means not yet returned or not applicable. Not null. Source column lineitem.l_returnflag, of type xsd:string.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Lineitem"/>
+    <rdfs:label xml:lang="en">l returnflag</rdfs:label>
+    <rdfs:label xml:lang="en">return flag</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na63d6e36d694456e80f741330e43de69">
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_container"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2bef4a4ef9404770b92b22d930a65963">
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_partkey"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+    <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#nation_n_comment">
+    <rdfs:label xml:lang="en">n comment</rdfs:label>
+    <rdfs:label xml:lang="en">nation comment</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/nation/n_comment"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Nation"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'nation.n_comment' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Optional free-text comment describing the nation (column nation.n_comment, xsd:string). The value is nullable, so no existential restriction applies.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#lineitem_hasPart">
+    <rdfs:comment xml:lang="en">Object property generated from foreign key 'lineitem.l_partkey' referencing 'part.p_partkey'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a line item to the part being ordered. Derived from the foreign key lineitem.l_partkey referencing part.p_partkey. Not null, so each line item refers to exactly one part.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Lineitem"/>
+    <rdfs:range rdf:resource="http://example.org/ontology#Part"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/lineitem/l_partkey"/>
+    <rdfs:label xml:lang="en">lineitem has Part</rdfs:label>
+    <rdfs:label xml:lang="en">has part</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N88d50a5b904c4808948831ea104bcabc">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_comment"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N61056906a29949e7855ad34f080ff8f0">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_tax"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#lineitem_l_commitdate">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'lineitem.l_commitdate' with range xsd:date.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Date by which delivery of the line item was committed or promised. Not null. Source column lineitem.l_commitdate, of type xsd:date.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Lineitem"/>
+    <rdfs:label xml:lang="en">l commitdate</rdfs:label>
+    <rdfs:label xml:lang="en">commit date</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/lineitem/l_commitdate"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N18412ea799ba42329c04617eef17ad0d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_shipinstruct"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N569f2e6f0a394010a8b1cd479e8c04d2">
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Supplier"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_hasSupplier"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2a16a116d8bf49168074c8d13f1e2c23">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_orderstatus"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#part_p_retailprice">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Part"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/part/p_retailprice"/>
+    <rdfs:label xml:lang="en">p retailprice</rdfs:label>
+    <rdfs:label xml:lang="en">part retail price</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'part.p_retailprice' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Retail (list) price of the part (column part.p_retailprice; xsd:decimal; not null). Currency is not documented in the source.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nec1d777e78ad499eaa5267759e33f606">
+    <rdf:rest rdf:nodeID="N69e2cb5ddc124c488e167182c33b0f67"/>
+    <rdf:first rdf:resource="http://example.org/ontology#partsupp_hasPart"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N43647f8853544cdcbf5f4be070a96868">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_phone"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd35de4c6cace4b5da1d63a31809e0f82">
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Part"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_hasPart"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf60f406d4082494a8b37b192982722df">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_shipdate"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#orders_o_orderpriority">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/orders/o_orderpriority"/>
+    <rdfs:label xml:lang="en">o orderpriority</rdfs:label>
+    <rdfs:label xml:lang="en">order priority</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Orders"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'orders.o_orderpriority' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Priority of the order (column orders.o_orderpriority, xsd:string, not null). Ordinal categorical value; in TPC-H style data typically one of '1-URGENT', '2-HIGH', '3-MEDIUM', '4-NOT SPECIFIED', '5-LOW', where a lower leading number means higher priority.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#partsupp_ps_comment">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'partsupp.ps_comment' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">A free-text remark about the part-supplier offer. Not nullable. Source column partsupp.ps_comment; datatype xsd:string.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">ps comment</rdfs:label>
+    <rdfs:label xml:lang="en">partsupp ps comment</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/partsupp/ps_comment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Partsupp"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nce0f22cd63784220b06e73b8eaeefcc7">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_phone"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2a3bee099b4548ddba35382681859495">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_receiptdate"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N568d7954a8594e718898a42f4a88d5a9">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_address"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb4b8399726c64ebabb57cb9ccd8ad1d0">
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_hasNation"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Nation"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N09902b86ebee47edb18d0aa5434273a6">
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_custkey"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#supplier_s_phone">
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/supplier/s_phone"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Supplier"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">s phone</rdfs:label>
+    <rdfs:label xml:lang="en">supplier phone number</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'supplier.s_phone' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Telephone number of the supplier (column supplier.s_phone, xsd:string, not null).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#customer_hasNation">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Customer"/>
+    <rdfs:label xml:lang="en">customer has Nation</rdfs:label>
+    <rdfs:label xml:lang="en">customer has nation</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://example.org/ontology#Nation"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/customer/c_nationkey"/>
+    <rdfs:comment xml:lang="en">Object property generated from foreign key 'customer.c_nationkey' referencing 'nation.n_nationkey'.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Links a customer to the nation in which the customer is located. Derived from the foreign key customer.c_nationkey, which references nation.n_nationkey (NOT NULL). Each customer has exactly one nation.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#lineitem_l_linestatus">
+    <rdfs:label xml:lang="en">l linestatus</rdfs:label>
+    <rdfs:label xml:lang="en">line status</rdfs:label>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/lineitem/l_linestatus"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'lineitem.l_linestatus' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Categorical single-character code giving the fulfilment status of the line item. In TPC-H style data, 'O' means open (not yet shipped) and 'F' means fulfilled (shipped). Not null. Source column lineitem.l_linestatus, of type xsd:string.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Lineitem"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3fac0529362f4454a03e5217fffbd7cc">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_type"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N39bce2a1a4f14689a1caf61f10054a5a">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#nation_n_comment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#supplier_s_acctbal">
+    <rdfs:domain rdf:resource="http://example.org/ontology#Supplier"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'supplier.s_acctbal' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Monetary account balance of the supplier (column supplier.s_acctbal, xsd:decimal, not null). The value may be negative.</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/supplier/s_acctbal"/>
+    <rdfs:label xml:lang="en">s acctbal</rdfs:label>
+    <rdfs:label xml:lang="en">supplier account balance</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4b9237feeae544ac89dc38617394f67c">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_totalprice"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf85a275b1f2c44c4b639a35e9b8d1d4d">
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_returnflag"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7ff7999f192346518ceec4f364a72ece">
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_orderkey"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na5596af7db7842fe9a33414e27547c92">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://example.org/ontology#lineitem_l_linenumber"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncf0170401c6d43548ad11e7440b46d2c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+    <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#region_r_name"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5272f5fdbab74f25b051e7c7144b6015">
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_hasPart"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Part"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N437fcb37e6344860a7f88ef3f847164b">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_size"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne2c9ac36ba844632b1beaa0a70d8c8c7">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_container"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#part_p_mfgr">
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/part/p_mfgr"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Part"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'part.p_mfgr' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Manufacturer of the part (column part.p_mfgr; xsd:string; not null). Categorical code-like value identifying the manufacturer.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">p mfgr</rdfs:label>
+    <rdfs:label xml:lang="en">part manufacturer</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N238c32fd31c546d0b2a40dfb8293eeaf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_hasOrders"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Orders"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N09559efaa3944324a64ee35dd817fdd5">
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_ps_comment"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N91caabaa51d5443f96da869b522c5bef">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_name"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N31e941ceee1d4ea9ba8c2147839a0d3e">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_type"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8d04dd890f004712ae67487b0645c1e7">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_ps_comment"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbdd566b8945843bbb1616333bdce1b4d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_orderdate"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N11a78ae780f348e9b099659088cd8ad7">
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_address"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N71cda0377d824be1aad667e7a076cb66">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_orderpriority"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N992cf8b050be4a6b82717ba3306cdbba">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_comment"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1da856c6660048e785791d014fd16482">
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Nation"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_hasNation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#orders_o_totalprice">
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/orders/o_totalprice"/>
+    <rdfs:label xml:lang="en">o totalprice</rdfs:label>
+    <rdfs:label xml:lang="en">total price</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'orders.o_totalprice' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Total monetary price of the order (column orders.o_totalprice, xsd:decimal, not null).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Orders"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2b47c7372d7a47ef80514418eefdf7d3">
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_ps_supplycost"/>
+    <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N322243e0e5944c03a9ec348d204cc4dd">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://example.org/ontology#region_r_regionkey"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6c771de1091946f2b9b49156ab3f1e5a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_clerk"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1c66a1a125dd462e894d24307d88b99e">
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_extendedprice"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4f0bdeddca5044a4babf6937188c6c99">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_partkey"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <prov:generatedAtTime rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-06T13:04:44.090226+00:00</prov:generatedAtTime>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfb6e8eb4a3fc472da413dd657e7fe4a2">
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Nation"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_hasNation"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne53717c2b5a549b1840892979957c013">
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_type"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncda786c17ba04a0bbf94976a2116defb">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_address"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#orders_o_clerk">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'orders.o_clerk' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Identifier of the clerk who processed the order (column orders.o_clerk, xsd:string, not null), for example 'Clerk#000000001'. This is a plain string, not a foreign key.</rdfs:comment>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/orders/o_clerk"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Orders"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label xml:lang="en">o clerk</rdfs:label>
+    <rdfs:label xml:lang="en">clerk</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd3755f08c9e044aabb049353affdcb3e">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#nation_n_nationkey"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7e7d630349fa404e8bd8960214fb11b6">
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_acctbal"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N19ef9f2dbdfa48e4938f096fab99f947">
+    <rdf:first rdf:resource="http://example.org/ontology#supplier_s_suppkey"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc979de4586424d58b669c24617b9ecd8">
+    <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#region_r_comment"/>
+    <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na63555a023154fd589188562d8b4606c">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_comment"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncb321005230342cd931efdabbc08cbb3">
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_orderkey"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N54e333e185b5430bae6541f304fb9d43">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_orderkey"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf0120f2d10004f278c22eb354ab24df2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Customer"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_hasCustomer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7f7aea55aeac401dbcd50bdf96a9862d">
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_mktsegment"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5ed1d52e23494b4d807d984f96d145ad">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_quantity"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc61b57d40d76439f903410e77a77878e">
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_orderkey"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nba7aed38590a4ae89e71ee1f0469f683">
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_ps_availqty"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na7c334462abe4d208d0b8fe807a32b7b">
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_linestatus"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5e8b8cc21c8445d68e2983d9bb8bfd76">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_comment"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb571a52873154d18b646cfa56dbb71ad">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Orders"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_hasOrders"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na01aea87167f4a628b16f0e159455d78">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://example.org/ontology#orders_o_orderkey"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N058bbb70beb44743bbbe7649f66489b3">
+    <rdf:first rdf:resource="http://example.org/ontology#orders_o_orderkey"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na6a68b8a538e4e2eb7780d9ccd8fe3ed">
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Supplier"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_hasSupplier"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc819db1e6e5c4941acc42de4154b8028">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_comment"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N286b830154224adc83c29dfad3187e43">
+    <owl:onProperty rdf:resource="http://example.org/ontology#nation_hasRegion"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Region"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N198b51f8c6354e808fe18ee40d858dfe">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_name"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndfa1e91f56e643f18de55fe2d11744bc">
+    <owl:onProperty rdf:resource="http://example.org/ontology#nation_hasRegion"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Region"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N289ad5fe29aa4e389fa1f2751a1f201c">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_phone"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#lineitem_l_comment">
+    <rdfs:label xml:lang="en">l comment</rdfs:label>
+    <rdfs:label xml:lang="en">line item comment</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Lineitem"/>
+    <rdfs:comment xml:lang="en">Data property generated from source column 'lineitem.l_comment' with range xsd:string.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Free-text comment attached to the line item. Not null. Source column lineitem.l_comment, of type xsd:string.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/lineitem/l_comment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#customer_c_custkey">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'customer.c_custkey' with range xsd:integer.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Primary key of the customer (column customer.c_custkey, xsd:integer, NOT NULL). Uniquely identifies a customer; used as the OWL key of the Customer class.</rdfs:comment>
+    <rdfs:label xml:lang="en">c custkey</rdfs:label>
+    <rdfs:label xml:lang="en">customer key</rdfs:label>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Customer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/customer/c_custkey"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nae558f33a80947249124a18c8e457888">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_size"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nacaade98bb9b408ba83e777225d2c980">
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_name"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N04debb9b13bf4245b1ef4e86d118f99b">
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_acctbal"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8e55995734db4553a03b12351dfbae46">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_linenumber"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf9d798b8550e4de5902725e3b96c8e46">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_orderstatus"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N34b284b75aec4094afc080ff6c942820">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_linenumber"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nef91e538537e4760a50115214ca91734">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#nation_n_name"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb7ec2dd530f440cb918ad33f8ab7d8de">
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_name"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nce501aef6f8d49a8a8145c1f9b192dc6">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_acctbal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb8559f7641794ab48c646b1a99df2cb6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_totalprice"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9542dac99ebb45e4bbcd01ed7d70415b">
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_shippriority"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc816679c201245da94a9d94337445744">
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_orderkey"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd152db140d924daa8b0cdb0712e4b034">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_address"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Naaa529f037824a1b837e3f6341e28154">
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_hasCustomer"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Customer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nba6a88601b8f4cee9cdad728638026c7">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_size"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb2c4ae96ca33403da781ebe9a42a96dd">
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_orderpriority"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf6e5468d3ad6497a80a9be30cfd53746">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_hasPart"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Part"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5d9e2a2a0a144d6e9cdcd8dd6a14da21">
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_shippriority"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne12a49f7564b422eb93c17ce80ad853c">
+    <owl:onProperty rdf:resource="http://example.org/ontology#nation_n_name"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N52ac131908b148aa994af9ecfefe2462">
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_clerk"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N548ad145f3644d92b1fe76807b2c00fa">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_acctbal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd0e81f049bb54683ae534ed21a98ac6b">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_partkey"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7f97e8221e2b4a618126360c1b5a2de6">
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_hasPartsupp"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Partsupp"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfa6e96efe4dc4dc18f1b289b7e74cb08">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://example.org/ontology#nation_n_nationkey"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne1ab59e2e56a45b39b1c96e223f63f73">
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_clerk"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0808d14d915f46c58d72e9fa9256d5ce">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_extendedprice"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfa6f9136ce3b4bacae6d28c391537b22">
+    <owl:onClass rdf:resource="http://example.org/ontology#Supplier"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_hasSupplier"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N39020d96274f4a20805f7967f86d61ab">
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_discount"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N657e7e1cb2b14d8299ee4b31814a4211">
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_orderstatus"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1cbd79a0d12b4aec9802b59d59a39bb3">
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_comment"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfee0b5cec7be479596271e9ce1cdebfe">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#nation_n_nationkey"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nac3071c7cc9d479f9eb3f44415719630">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_tax"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na5a106b1646e46669a1144d24a41a958">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_shipdate"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N595071598a734429bc62dec28eeb54d0">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_shippriority"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N328dc7c81446498faa33777271569661">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#nation_n_nationkey"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://example.org/ontology#lineitem_l_quantity">
+    <rdfs:comment xml:lang="en">Data property generated from source column 'lineitem.l_quantity' with range xsd:decimal.</rdfs:comment>
+    <rdfs:comment xml:lang="en">Number of units of the part ordered on this line. Not null. Source column lineitem.l_quantity, of type xsd:decimal.</rdfs:comment>
+    <rdfs:label xml:lang="en">l quantity</rdfs:label>
+    <rdfs:label xml:lang="en">quantity</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://example.org/ontology#Lineitem"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <prov:wasDerivedFrom rdf:resource="http://example.org/ontology/provenance/lineitem/l_quantity"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb84b81035f4f4df690d0baad4ab3eb91">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_mfgr"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N108e4ace8dae42ac94c0c410fcddb98b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_name"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N268ee08f13a2448e9aae0ce34054dce3">
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_partkey"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbcc78daf9be94567991b460de03d7326">
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_mfgr"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf3c8ed304f1d4509861ea4b94a16de1f">
+    <owl:onClass rdf:resource="http://example.org/ontology#Customer"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_hasCustomer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nddf55e4237ea47ffa63d9875507a22d2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_suppkey"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf4b78aa57dcf4731bc5c4f454378efc7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_linestatus"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nba36274c6c3c46ea8400613a1c43c42d">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#region_r_regionkey"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5ee47a5002384078ae3204350050e066">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Customer"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_hasCustomer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5b74ab060d464a12a69d80196546660f">
+    <owl:onProperty rdf:resource="http://example.org/ontology#region_r_name"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8ca7ca8922fc4328bcd7c7be1d339417">
+    <rdf:first rdf:resource="http://example.org/ontology#lineitem_l_linenumber"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N16fa609d55db4eba9be047797f8aba19">
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_hasNation"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Nation"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N773419fc75524f16be1a5e9fd0d0257d">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_brand"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5bf5120c650c48d5a1643d102bb56b29">
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_hasSupplier"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Supplier"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncc44c46fa3a7435287d9b3f41ec023f5">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_shipinstruct"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N44a7515ea2264b12b04ff2d6f137b9e1">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#region_r_regionkey"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8e69270a2b2a4428bd3e7317806aa20e">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_custkey"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4f0b9cb1118042468496c35599dce100">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_mfgr"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nca1cabd83f814fa29b5194bd4cf8d801">
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_brand"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd82f4f8d94ba40eaa6545eeff0f92419">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_comment"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf547de58beaa427fa5bd0c7f258ac9b0">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_address"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na0290a4c7b664e6a893456bf74a24b71">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Supplier"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_hasSupplier"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf186efa04acc4733be4410faeaa86b63">
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_orderdate"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4ed5bebd3b644b0d97b9e98850ba6a29">
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_shipmode"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N62875d17eee9405bb914287a0d736dc5">
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_acctbal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na8a8ae1d4d58444eab2e7f7453b23831">
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_orderstatus"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N17ed18154b104e118d6b6b9ffa2a2555">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#nation_hasRegion"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Region"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2395bfa72dbc4f0b9f6dbe1034100d65">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://example.org/ontology#customer_c_custkey"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N47c6e245c4bd4f2081fd07970547374a">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#region_r_comment"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2a34e38ca79d4da2a4f265cb8473664b">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_retailprice"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Neb49c462693b43e199386ab9b8b1033a">
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_name"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N48a449d1c5b345d28e9ca7b8d7e36426">
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_extendedprice"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N88ce84a4f22c43d0913d288f394d7c23">
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_comment"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf8a73e7628f747758774512456620871">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_ps_supplycost"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N334b961aa8ec4801b72449912d4d7466">
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_shipmode"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N258f801ad34243069e4b16bb6085d9f7">
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_comment"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0ab7180c0f204ca0b935b27863e7d3ad">
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_hasSupplier"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://example.org/ontology#Supplier"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndf9fa32b320142b3b01385e1c7adf41f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#region_r_name"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf9f5824589344d8e88733612a0ec8ccd">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_phone"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N28195aa3822242efbbfbfd727c72d7ea">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_phone"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2adf16bae1364fa78e92c1cc64788cd8">
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_comment"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N32a7944cadd742fa8cc7701883445021">
+    <rdf:rest rdf:nodeID="Ndd53f360040e4182bdaa393d8211c0f8"/>
+    <rdf:first rdf:resource="http://example.org/ontology#partsupp_hasPart"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndf63a5d596bd48f5859ab08999b2f6a0">
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_retailprice"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N896866c7aa4741a3b21d5a386a07edbc">
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_custkey"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N69e2cb5ddc124c488e167182c33b0f67">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://example.org/ontology#partsupp_hasSupplier"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N0b16ba3276354490b3f6d88782899ef0">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_commitdate"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N061d92c5ab7d4a718283ea4908be4b68">
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_shippriority"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6d8d813dca464fa1917d0306e3bff2be">
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_container"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N564d75eb8bd44c11a0679a0ce0af46da">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#nation_n_name"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N50912ea67ed54f38b06985fae548e52a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#customer_c_comment"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N85525be1e635409e81df9ad47722a524">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_orderdate"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N60a4fa4b807949e8844bcb41bace8ce3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_linenumber"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne8ae0d41ac0a41668cc621adc9a01c91">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_returnflag"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N045284d91865439c96953185003e3008">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_hasNation"/>
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Nation"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne4652f7f028647dda582b40f0d053ced">
+    <rdf:first rdf:resource="http://example.org/ontology#part_p_partkey"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Neef58508d51445afb1b30856aaaacfda">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_acctbal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb5850d92945d4ed2abf6b2fb483a9a86">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://example.org/ontology#customer_c_custkey"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5791fcc54cac4c1484cf12459856ff84">
+    <owl:allValuesFrom rdf:resource="http://example.org/ontology#Supplier"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#partsupp_hasSupplier"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb780cace322b4420a931f8b2ce9d2ad6">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://example.org/ontology#part_p_partkey"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfa317080627e4d039560bfaf4c181e04">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_totalprice"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ndd53f360040e4182bdaa393d8211c0f8">
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    <rdf:first rdf:resource="http://example.org/ontology#partsupp_hasSupplier"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N862e975318b24a999bcb152e900a9c06">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_suppkey"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1c983b842ff64f33b3411c32e6327ccc">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#lineitem_l_discount"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8715c3638e514191a2d923b169d938e4">
+    <owl:onProperty rdf:resource="http://example.org/ontology#nation_n_comment"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N645d085bd8954ae0ae8157bd5e03bc82">
+    <rdf:first rdf:resource="http://example.org/ontology#lineitem_hasOrders"/>
+    <rdf:rest rdf:nodeID="Na5596af7db7842fe9a33414e27547c92"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5730062a00ee43e2822f5ff7368b859e">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#part_p_brand"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7e5600c2afd0420b844fa49babf06a0d">
+    <owl:onProperty rdf:resource="http://example.org/ontology#orders_o_clerk"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na7becdb38d2640929b6e52e12521be3c">
+    <owl:onProperty rdf:resource="http://example.org/ontology#nation_n_name"/>
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N570aaaf6380f4197969acefb73f719c6">
+    <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <owl:onProperty rdf:resource="http://example.org/ontology#supplier_s_name"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+  </rdf:Description>
+</rdf:RDF>

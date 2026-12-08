@@ -59,6 +59,9 @@ from rdflib import Graph, Literal, Namespace, OWL, RDF, RDFS, URIRef, XSD
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+from ontology_ver2.connector.oracle import connection_settings, qualified_table, quote_identifier
+from ontology_ver2.rdf import load_graph
+
 import app  # noqa: E402  (naming functions only, unmodified)
 
 PROV = Namespace("http://www.w3.org/ns/prov#")
@@ -67,12 +70,13 @@ RES = "http://example.org/{db}/resource/"
 MAP = "http://example.org/{db}/mapping#"
 
 
-def default_db_url(db: str) -> str:
-    # the same database the schema is read from (.env ORACLE_*); db is unused (one Oracle schema)
+def default_db_url(service=None) -> str:
     from urllib.parse import quote_plus
-    from ontology_ver2.connector.oracle import ORACLE_HOST, ORACLE_PASSWORD, ORACLE_PORT, ORACLE_SERVICE, ORACLE_USER
-    return (f"oracle+oracledb://{quote_plus(ORACLE_USER)}:{quote_plus(ORACLE_PASSWORD)}@{ORACLE_HOST}:{ORACLE_PORT}"
-            f"/?service_name={ORACLE_SERVICE}")
+    cfg = connection_settings(service)
+    return (
+        f"oracle+oracledb://{quote_plus(cfg['user'])}:{quote_plus(cfg['password'])}"
+        f"@{cfg['host']}:{cfg['port']}/?service_name={quote_plus(cfg['service_name'])}"
+    )
 
 
 # ---------------------------------------------------------------------------------------------------- generate
@@ -85,20 +89,19 @@ def esc(s: str) -> str:
 # to UPPER case, so an unquoted "rowguid" would be looked up as ROWGUID. A quoted name is matched exactly.
 # Tables without a primary key get a row id = md5 of all values, served through an rr:sqlQuery (see rowid_expr).
 def q(name: str) -> str:
-    return f'"{name}"'
+    return quote_identifier(name)
 
 
 def rowid_expr(cols) -> str:
     # md5 of all values as hex + counter. STANDARD_HASH gives RAW -> RAWTOHEX; in Oracle NULL || 'x' = 'x'
-    h = "STANDARD_HASH(" + " || '|' || ".join(f'TO_CHAR(\"{c}\")' for c in cols) + ", 'MD5')"
+    h = "STANDARD_HASH(" + " || '|' || ".join(f"TO_CHAR({q(c)})" for c in cols) + ", 'MD5')"
     return f"RAWTOHEX({h}) || '_' || TO_CHAR(ROW_NUMBER() OVER (PARTITION BY {h} ORDER BY NULL))"   # identical rows stay separate
 
 
 def build(schema: dict, raw: dict, onto_path: Path, db: str) -> tuple[str, dict]:
     res, mapns = RES.format(db=db), MAP.format(db=db)
     sch = schema
-    g = Graph()
-    g.parse(str(onto_path), format="xml")
+    g = load_graph(onto_path)
     props = {str(p) for p in g.subjects(RDF.type, OWL.DatatypeProperty)} | {str(p) for p in g.subjects(RDF.type, OWL.ObjectProperty)}
     classes = {str(c) for c in g.subjects(RDF.type, OWL.Class)}
     rng = lambda p: next((str(o) for o in g.objects(URIRef(p), RDFS.range)), None)
@@ -107,13 +110,43 @@ def build(schema: dict, raw: dict, onto_path: Path, db: str) -> tuple[str, dict]
     keys = lambda t: pk[t] or ["_rowid"]
     tmpl = lambda t, cols=None: res + t + "/" + "/".join("{%s}" % q(c) for c in (cols or keys(t)))
 
+    def source(t):
+        return qualified_table(t, raw[t])
+
     def logical(t: str) -> str:
         if t not in keyless:
-            return f'[ rr:tableName "{esc(q(t))}" ]'   # quoted, see q()
-        return f'[ rr:sqlQuery "SELECT t.*, {esc(rowid_expr(sch[t].columns))} AS \\"_rowid\\" FROM \\"{esc(t)}\\" t" ]'   # t.*: Oracle needs the alias with other columns
+            return f'[ rr:tableName "{esc(source(t))}" ]'
+        return f'[ rr:sqlQuery "{esc(row_source(t))}" ]'
+
+    def row_source(t):
+        return f'SELECT t.*, {rowid_expr(sch[t].columns)} AS {q("_rowid")} FROM {source(t)} t'
+
+    def date_expression(t, c, dt):
+        column = q(c)
+        meta = raw[t]["columns"][c]
+        native = meta.get("oracle_type")
+        if dt == str(XSD.dateTime):
+            if native == "DATE":
+                return f"""TO_CHAR({column}, 'YYYY-MM-DD"T"HH24:MI:SS')"""
+            if native == "TIMESTAMP":
+                return f"""TO_CHAR({column}, 'YYYY-MM-DD"T"HH24:MI:SS.FF')"""
+            if native == "TIMESTAMP WITH TIME ZONE":
+                return f"""TO_CHAR({column}, 'YYYY-MM-DD"T"HH24:MI:SS.FFTZH:TZM')"""
+            if native == "TIMESTAMP WITH LOCAL TIME ZONE":
+                return f"""TO_CHAR(({column} AT TIME ZONE '+00:00'), 'YYYY-MM-DD"T"HH24:MI:SS.FFTZH:TZM')"""
+            if meta.get("type_inferred"):
+                return f"REPLACE({column}, ' ', 'T')"
+        if native in {"INTERVAL YEAR TO MONTH", "INTERVAL DAY TO SECOND"}:
+            return f"TO_CHAR({column})"
+        if native == "XMLTYPE":
+            return f"XMLSERIALIZE(CONTENT {column} AS CLOB)"
+        return None
+
+    def matches_parent_key(fk):
+        return pk.get(fk.references_table) == [fk.references_column]
 
     report = {"triples_maps": 0, "dm_predicates": 0, "missing_in_ontology": [], "llm_alias": [], "llm_inverse": [],
-              "llm_not_mapped": [], "datatypes": {}, "iso_datetime_columns": []}
+              "llm_not_mapped": [], "fk_not_mapped": [], "datatypes": {}, "iso_datetime_columns": []}
     # [CHANGED composite FK] "composite_fk" / "composite_fk_not_mapped" are added only when used, so the report of a
     # database without composite FKs is unchanged
     out = ["@prefix rr: <http://www.w3.org/ns/r2rml#> .", "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .",
@@ -141,14 +174,33 @@ def build(schema: dict, raw: dict, onto_path: Path, db: str) -> tuple[str, dict]
             if c in fks:
                 fk = fks[c]
                 dm = str(app.uri(fk_names[fk]))
+                if not matches_parent_key(fk):
+                    report["fk_not_mapped"].append(
+                        f"{t}.{c} -> {fk.references_table}.{fk.references_column}: "
+                        "parent's entire primary key is required by the IRI template"
+                    )
+                    continue
                 obj = f'[ rr:template "{esc(tmpl(fk.references_table, [c]))}" ; rr:termType rr:IRI ]'
             else:
                 dm = str(app.uri(app.data_property_name(t, c)))
                 dt = rng(dm) or str(col.xsd_type)
                 report["datatypes"][f"{t}.{c}"] = dt.split("#")[-1]
-                if dt == str(XSD.dateTime) and "type_inferred" in raw[t]["columns"][c]:
-                    iso.append((c, dm, dt))
-                    report["iso_datetime_columns"].append(f"{t}.{c}")
+                expression = date_expression(t, c, dt)
+                if expression:
+                    iso.append((c, dm, dt, expression))
+                    if dt == str(XSD.dateTime):
+                        report["iso_datetime_columns"].append(f"{t}.{c}")
+                    for p in sorted(prov_cols.get((t, c), set()) - {dm}):
+                        if (URIRef(p), RDF.type, OWL.DatatypeProperty) in g:
+                            alias_dt = rng(p) or dt
+                            alias_expr = date_expression(t, c, alias_dt)
+                            if alias_expr:
+                                iso.append((c, p, alias_dt, alias_expr))
+                                report["llm_alias"].append(f"{t}.{c} -> {p.split('#')[-1]}")
+                            else:
+                                report["llm_not_mapped"].append(f"{t}.{c} -> {p.split('#')[-1]} (incompatible type)")
+                        else:
+                            report["llm_not_mapped"].append(f"{t}.{c} -> {p.split('#')[-1]} (ObjectProperty on non-FK)")
                     if dm not in props:
                         report["missing_in_ontology"].append(dm)
                     report["dm_predicates"] += 1
@@ -209,17 +261,23 @@ def build(schema: dict, raw: dict, onto_path: Path, db: str) -> tuple[str, dict]
             for p in sorted(p for p in props if p != dm and (URIRef(p), PROV.wasDerivedFrom, src) in g):
                 report["llm_not_mapped"].append(f"{t}{list(cfk.columns)} -> {p.split('#')[-1]} (derived from a composite FK)")
             report["dm_predicates"] += 1
-        for c, dm, dt in iso:
-            sel = ", ".join(f'\\"{k}\\"' for k in pk[t]) if t not in keyless else f'{esc(rowid_expr(sch[t].columns))} AS \\"_rowid\\"'
-            sql = f'SELECT {sel}, replace(\\"{c}\\", \' \', \'T\') AS \\"{c}__iso\\" FROM \\"{t}\\" WHERE \\"{c}\\" IS NOT NULL'
+        for c, predicate, dt, expression in iso:
+            keys_sql = ", ".join(q(k) for k in keys(t))
+            table_sql = source(t) if t not in keyless else f"({row_source(t)})"
+            alias = q("_value_" if "_value" in keys(t) else "_value")
+            sql = f"SELECT {keys_sql}, {expression} AS {alias} FROM {table_sql} WHERE {q(c)} IS NOT NULL"
+            local = app.safe_local_name(predicate.rsplit("#", 1)[-1])
             extra_maps.append(
-                f"map:TM_{t}__datetime__{c} a rr:TriplesMap ;\n"
-                f"    rr:logicalTable [ rr:sqlQuery \"{sql}\" ] ;\n"
-                f"    rr:subjectMap [ rr:template \"{esc(tmpl(t))}\" ] ;\n"
-                f"    rr:predicateObjectMap [ rr:predicate <{dm}> ; rr:objectMap [ rr:column \"{esc(q(c + '__iso'))}\" ; rr:datatype <{dt}> ] ] .\n")
+                f'map:TM_{t}__value__{local} a rr:TriplesMap ;\n'
+                f'    rr:logicalTable [ rr:sqlQuery "{esc(sql)}" ] ;\n'
+                f'    rr:subjectMap [ rr:template "{esc(tmpl(t))}" ] ;\n'
+                f'    rr:predicateObjectMap [ rr:predicate <{predicate}> ; '
+                f'rr:objectMap [ rr:column "{esc(alias)}" ; rr:datatype <{dt}> ] ] .\n'
+            )
         logical_t = logical(t)
         out.append(f"map:TM_{t} a rr:TriplesMap ;\n    rr:logicalTable {logical_t} ;\n"
-                   f"    rr:subjectMap [ rr:template \"{esc(tmpl(t))}\" ; rr:class <{cls}> ] ;\n" + " ;\n".join(poms) + " .\n")
+                   f"    rr:subjectMap [ rr:template \"{esc(tmpl(t))}\" ; rr:class <{cls}> ]"
+                   + (" ;\n" + " ;\n".join(poms) if poms else "") + " .\n")
         out += extra_maps
         report["triples_maps"] += 1 + len(extra_maps)
 
@@ -234,8 +292,8 @@ def build(schema: dict, raw: dict, onto_path: Path, db: str) -> tuple[str, dict]
         if len(pv) != 1 or pv[0] not in sch or not dom or not rgs:
             continue
         t = pv[0]
-        to_dom = [fk.column for fk in sch[t].foreign_keys if fk.references_table == dom]
-        to_rng = [fk.column for fk in sch[t].foreign_keys if fk.references_table == rgs]
+        to_dom = [fk.column for fk in sch[t].foreign_keys if fk.references_table == dom and matches_parent_key(fk)]
+        to_rng = [fk.column for fk in sch[t].foreign_keys if fk.references_table == rgs and matches_parent_key(fk)]
         name = p.split("#")[-1]
         if dom != rgs and len(to_dom) == 1 and len(to_rng) == 1:
             out.append(f"map:TM_{t}__link__{name} a rr:TriplesMap ;\n"
@@ -263,21 +321,21 @@ def generate(db: str, onto_path: Path, out_p: Path, schema: dict, raw: dict) -> 
 
 # ---------------------------------------------------------------------------------------------------- validate
 
-def validate(onto_path: Path, mapping: Path, out_nt: Path, raw: dict, db_url: str) -> None:
+def validate(onto_path: Path, mapping: Path, out_nt: Path, raw: dict, db_url: str, *, validation_report: Path | None = None) -> None:
     import morph_kgc  # imported here so that `generate` works without morph-kgc / SQLAlchemy (morph-kgc needs Python >= 3.10)
     import sqlalchemy
     cfg = f"[CONFIGURATION]\nnumber_of_processes=1\n\n[DataSource1]\nmappings={mapping}\ndb_url={db_url}\n"
     data = morph_kgc.materialize(cfg)
     data.serialize(out_nt, format="nt")
 
-    onto = Graph(); onto.parse(str(onto_path), format="xml")
+    onto = load_graph(onto_path)
     o_props = set(onto.subjects(RDF.type, OWL.DatatypeProperty)) | set(onto.subjects(RDF.type, OWL.ObjectProperty))
     o_cls = set(onto.subjects(RDF.type, OWL.Class))
     schema = raw
 
     engine = sqlalchemy.create_engine(db_url)
     with engine.connect() as conn:
-        rows = {t: conn.execute(sqlalchemy.text(f'select count(*) from "{t}"')).scalar() for t in schema}
+        rows = {t: conn.execute(sqlalchemy.text(f'SELECT COUNT(*) FROM {qualified_table(t, schema[t])}')).scalar() for t in schema}
     engine.dispose()
 
     inst = Counter(o for o in data.objects(None, RDF.type))
@@ -310,7 +368,8 @@ def validate(onto_path: Path, mapping: Path, out_nt: Path, raw: dict, db_url: st
     rep["dangling_links"] = dict(dangling)
     rep["ill_typed"] = {p.split("#")[-1]: {"count": n, "example": ill_ex[p]} for p, n in ill.most_common()}
     rep["domain_violations"] = {p.split("#")[-1]: n for p, n in dom_bad.most_common()}
-    Path(out_nt).with_suffix(".validation.json").write_text(json.dumps(rep, indent=2))
+    report_path = validation_report or Path(out_nt).with_suffix(".validation.json")
+    report_path.write_text(json.dumps(rep, indent=2), encoding="utf-8")
 
     ok_rows = all(v["ok"] for v in rep["rows_vs_instances"].values())
     print(f"triples {rep['triples']} -> {out_nt}")
@@ -322,6 +381,8 @@ def validate(onto_path: Path, mapping: Path, out_nt: Path, raw: dict, db_url: st
     for p, v in list(rep["ill_typed"].items())[:12]:
         print(f"   {p:28} {v['count']:6}  e.g. {v['example']}")
     print(f"domain violations {sum(dom_bad.values())} {rep['domain_violations'] if dom_bad else ''}")
+    if not ok_rows or rep["unknown_predicates"] or rep["unknown_classes"] or dangling or ill or dom_bad:
+        raise ValueError(f"R2RML validation failed. See {report_path}.")
 
 
 # ---------------------------------------------------------------------------------------------------- CLI
@@ -333,6 +394,9 @@ def main() -> None:
     def common(p):
         p.add_argument("--db", required=True, help="which database to use (reads it live from Oracle, no schema JSON)")
         p.add_argument("--service", help="Oracle service name (default: .env ORACLE_SERVICE)")
+        p.add_argument("--owner", help="Oracle source table owner")
+        p.add_argument("--tables", nargs="+", help="Oracle table names to include")
+        p.add_argument("--sqlite", help="Optional SQLite file supplying the table names")
 
     g = sub.add_parser("generate", help="ontology + live DB schema -> R2RML mapping (.ttl)")
     common(g); g.add_argument("ontology", type=Path); g.add_argument("out_ttl", type=Path)
@@ -345,13 +409,13 @@ def main() -> None:
     a = ap.parse_args()
 
     from ontology_ver2.connector.oracle import build_schema
-    raw = build_schema(a.db, service=a.service)
+    raw = build_schema(a.db, service=a.service, owner=a.owner, tables=a.tables, sqlite_path=a.sqlite)
     schema = app.schema_from_raw(raw)
     if a.cmd in ("generate", "all"):
         generate(a.db, a.ontology, a.out_ttl, schema, raw)
     if a.cmd in ("validate", "all"):
         validate(a.ontology, a.mapping if a.cmd == "validate" else a.out_ttl, a.out_nt, raw,
-                 a.db_url or default_db_url(a.db))
+                 a.db_url or default_db_url(a.service))
 
 
 if __name__ == "__main__":
